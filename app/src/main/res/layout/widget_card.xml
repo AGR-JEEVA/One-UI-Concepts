@@ -40,6 +40,28 @@
         android:paddingTop="7dp" />
 
     <TextView
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_two"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <TextView
         android:id="@+id/widget_footer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
