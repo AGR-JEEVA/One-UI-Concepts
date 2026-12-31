@@ -160,12 +160,12 @@ class MainActivity : Activity() {
         root.addView(section)
         root.addView(space(12))
 
-        root.addView(widgetTile("✓", "My Tasks", "A simple interactive checklist", "4 × 2", purple) {
-            launchWidgetPicker()
+        root.addView(widgetTile("✓", "My Tasks", "Edit your task names and checklist", "EDIT", purple) {
+            editSection = "tasks"; activeTab = TAB_EDIT; renderScreen()
         })
         root.addView(space(10))
-        root.addView(widgetTile("₹", "Spending", "Monthly spending overview · Demo data", "4 × 2", green) {
-            launchWidgetPicker()
+        root.addView(widgetTile("₹", "Spending", "Set the amount and monthly note", "EDIT", green) {
+            editSection = "spending"; activeTab = TAB_EDIT; renderScreen()
         })
         root.addView(space(10))
         root.addView(widgetTile("12", "Bubble Clock", "Colourful digital clock display", "4 × 2", teal) {
