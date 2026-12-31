@@ -326,7 +326,7 @@ class MainActivity : Activity() {
             setPadding(dp(14), dp(12), dp(14), dp(12))
             background = rounded(softColor, 14)
             minHeight = dp(52)
-            singleLine = true
+            isSingleLine = true
         }
         wrapper.addView(field)
         return field
