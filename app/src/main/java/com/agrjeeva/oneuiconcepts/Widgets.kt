@@ -384,17 +384,30 @@ private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, he
             })
         }
         canvas.drawPath(path, outline)
-        fills.color = palette.fills[index]
+        val base = palette.fills[index]
+        fun tone(factor: Float): Int = android.graphics.Color.rgb(
+            (android.graphics.Color.red(base) * factor).toInt().coerceIn(0, 255),
+            (android.graphics.Color.green(base) * factor).toInt().coerceIn(0, 255),
+            (android.graphics.Color.blue(base) * factor).toInt().coerceIn(0, 255)
+        )
+        fills.shader = android.graphics.LinearGradient(
+            x, y, x + 95f, y + 145f,
+            intArrayOf(tone(1.22f), base, tone(0.78f)),
+            floatArrayOf(0f, 0.56f, 1f),
+            android.graphics.Shader.TileMode.CLAMP
+        )
+        fills.strokeWidth = 54f
         canvas.drawPath(path, fills)
+        fills.shader = null
 
-        // A restrained highlight stroke gives each rounded glyph a soft, inflated finish.
+        // Short, soft specular accents follow the rounded upper contours.
         val highlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            strokeWidth = 7f
+            strokeWidth = 5.5f
             strokeCap = Paint.Cap.ROUND
             strokeJoin = Paint.Join.ROUND
             color = android.graphics.Color.WHITE
-            alpha = 105
+            alpha = 82
         }
         val highlightPath = bubbleDigitHighlightPath(digit).apply {
             transform(android.graphics.Matrix().apply {
