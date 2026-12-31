@@ -147,7 +147,7 @@ class TasksWidgetReceiver : AdaptiveWidgetProvider() {
 }
 
 class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val prefs = context.getSharedPreferences("widget_spending", Context.MODE_PRIVATE)
         val rawAmount = prefs.getString("amount", "12450") ?: "12450"
         val amount = try {
@@ -158,6 +158,7 @@ class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
             note, "Spending overview",
             R.drawable.widget_spending_bg, R.color.widget_text_primary,
             R.color.widget_text_secondary)
+    }
 }
 
 private data class ClockPalette(val fills: IntArray, val outline: Int)
