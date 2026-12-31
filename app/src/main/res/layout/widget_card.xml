@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center_vertical"
-    android:padding="0dp"
+    android:padding="16dp"
     android:background="@drawable/widget_tasks_bg">
 
     <TextView
@@ -24,7 +24,7 @@
         android:layout_height="wrap_content"
         android:text="Preview"
         android:textColor="@color/widget_text_primary"
-        android:textSize="30sp"
+        android:textSize="27sp"
         android:textStyle="bold"
         android:fontFamily="sans"
         android:includeFontPadding="false"
