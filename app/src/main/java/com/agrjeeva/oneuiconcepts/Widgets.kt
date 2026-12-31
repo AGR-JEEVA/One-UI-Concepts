@@ -302,7 +302,7 @@ private fun bubbleDigitPath(digit: Char): Path {
         '1' -> { p.moveTo(22f, 38f); p.cubicTo(35f, 30f, 47f, 19f, 58f, 8f); p.cubicTo(62f, 5f, 70f, 8f, 70f, 14f); p.lineTo(70f, 119f); p.cubicTo(70f, 128f, 64f, 132f, 56f, 132f); p.cubicTo(48f, 132f, 43f, 127f, 43f, 119f); p.lineTo(43f, 42f); p.cubicTo(37f, 47f, 31f, 51f, 24f, 54f); p.cubicTo(17f, 56f, 12f, 52f, 10f, 46f); p.cubicTo(8f, 41f, 14f, 35f, 22f, 38f); p.close() }
         '2' -> { p.moveTo(14f, 34f); p.cubicTo(18f, 8f, 42f, 2f, 62f, 8f); p.cubicTo(94f, 16f, 92f, 48f, 68f, 68f); p.lineTo(18f, 122f); p.cubicTo(42f, 126f, 66f, 126f, 88f, 120f) }
         '3' -> { p.moveTo(18f, 20f); p.cubicTo(38f, 4f, 78f, 4f, 84f, 30f); p.cubicTo(90f, 52f, 70f, 66f, 48f, 68f); p.cubicTo(76f, 66f, 92f, 82f, 86f, 108f); p.cubicTo(80f, 138f, 38f, 142f, 14f, 120f) }
-        '4' -> { p.moveTo(68f, 132f); p.lineTo(68f, 10f); p.lineTo(12f, 88f); p.lineTo(92f, 88f) }
+        '4' -> { p.moveTo(66f, 128f); p.cubicTo(66f, 104f, 66f, 78f, 66f, 14f); p.cubicTo(66f, 8f, 59f, 5f, 55f, 11f); p.cubicTo(42f, 30f, 23f, 58f, 12f, 78f); p.cubicTo(8f, 86f, 13f, 94f, 22f, 94f); p.lineTo(91f, 94f) }
         '5' -> { p.moveTo(82f, 10f); p.lineTo(30f, 10f); p.lineTo(24f, 58f); p.cubicTo(40f, 46f, 70f, 48f, 84f, 68f); p.cubicTo(106f, 102f, 78f, 136f, 42f, 130f); p.cubicTo(28f, 128f, 18f, 122f, 12f, 114f) }
         '6' -> { p.moveTo(76f, 12f); p.cubicTo(38f, 2f, 12f, 38f, 12f, 78f); p.cubicTo(12f, 118f, 34f, 136f, 58f, 130f); p.cubicTo(92f, 124f, 96f, 82f, 70f, 68f); p.cubicTo(48f, 56f, 24f, 72f, 14f, 92f) }
         '7' -> { p.moveTo(12f, 12f); p.lineTo(90f, 12f); p.lineTo(38f, 132f) }
