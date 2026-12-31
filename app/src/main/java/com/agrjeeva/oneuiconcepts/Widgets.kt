@@ -48,6 +48,8 @@ private fun render(
         views.setViewVisibility(R.id.widget_detail, android.view.View.VISIBLE)
         views.setViewVisibility(R.id.task_one, android.view.View.GONE)
         views.setViewVisibility(R.id.task_two, android.view.View.GONE)
+        views.setViewVisibility(R.id.spending_stats, android.view.View.GONE)
+        views.setViewVisibility(R.id.spending_progress, android.view.View.GONE)
         views.setInt(R.id.widget_card_root, "setBackgroundResource", background)
         views.setTextColor(R.id.widget_title, primary)
         views.setTextColor(R.id.widget_main, primary)
@@ -149,15 +151,44 @@ class TasksWidgetReceiver : AdaptiveWidgetProvider() {
 class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val prefs = context.getSharedPreferences("widget_spending", Context.MODE_PRIVATE)
-        val rawAmount = prefs.getString("amount", "12450") ?: "12450"
-        val amount = try {
-            "₹" + java.text.NumberFormat.getNumberInstance(Locale("en", "IN")).format(rawAmount.toLong())
-        } catch (_: Exception) { "₹12,450" }
-        val note = prefs.getString("note", "Total spending · Personal") ?: "Total spending · Personal"
-        render(context, manager, ids, "THIS MONTH", amount,
-            note, "Spending overview",
-            R.drawable.widget_spending_bg, R.color.widget_text_primary,
-            R.color.widget_text_secondary)
+        val budget = prefs.getString("budget", "30000")?.toLongOrNull() ?: 30000L
+        val transactions = try { org.json.JSONArray(prefs.getString("transactions", "[]") ?: "[]") } catch (_: Exception) { org.json.JSONArray() }
+        var spent = 0L
+        for (i in 0 until transactions.length()) spent += transactions.optJSONObject(i)?.optLong("amount", 0L) ?: 0L
+        val remaining = (budget - spent).coerceAtLeast(0L)
+        val pct = if (budget > 0L) ((spent * 100L) / budget).toInt().coerceAtMost(100) else 0
+        val formatter = java.text.NumberFormat.getNumberInstance(Locale("en", "IN"))
+        val main = "₹" + formatter.format(spent)
+        val stats = "Left ₹" + formatter.format(remaining) + "  ·  Budget ₹" + formatter.format(budget)
+        ids.forEach { id ->
+            val views = RemoteViews(context.packageName, R.layout.widget_card)
+            views.setTextViewText(R.id.widget_title, "SPENDING THIS MONTH")
+            views.setTextViewText(R.id.widget_main, main)
+            views.setTextViewText(R.id.widget_detail, "Spent so far")
+            views.setTextViewText(R.id.spending_stats, stats)
+            views.setProgressBar(R.id.spending_progress, 100, pct, false)
+            views.setTextViewText(R.id.widget_footer, "$pct% of monthly budget used  ·  + Add expense")
+            views.setViewVisibility(R.id.widget_title, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.widget_main, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.widget_detail, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.widget_footer, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.task_one, android.view.View.GONE)
+            views.setViewVisibility(R.id.task_two, android.view.View.GONE)
+            views.setViewVisibility(R.id.bubble_clock_art, android.view.View.GONE)
+            views.setViewVisibility(R.id.spending_stats, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.spending_progress, android.view.View.VISIBLE)
+            views.setInt(R.id.widget_card_root, "setBackgroundResource", R.drawable.widget_spending_bg)
+            views.setTextColor(R.id.widget_title, context.getColor(R.color.widget_text_primary))
+            views.setTextColor(R.id.widget_main, context.getColor(R.color.widget_text_primary))
+            views.setTextColor(R.id.widget_detail, context.getColor(R.color.widget_text_secondary))
+            views.setTextColor(R.id.spending_stats, context.getColor(R.color.widget_text_secondary))
+            views.setTextColor(R.id.widget_footer, context.getColor(R.color.widget_text_secondary))
+            val open = Intent(context, SpendingActivity::class.java)
+            val pending = PendingIntent.getActivity(context, id + 7000, open,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            views.setOnClickPendingIntent(R.id.widget_card_root, pending)
+            manager.updateAppWidget(id, views)
+        }
     }
 }
 
