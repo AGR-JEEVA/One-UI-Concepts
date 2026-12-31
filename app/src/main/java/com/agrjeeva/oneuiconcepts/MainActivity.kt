@@ -272,11 +272,9 @@ class MainActivity : Activity() {
         panel.addView(space(16))
         val firstValue = if (tasks) prefs.getString("task_one_text", "Review priorities") ?: "Review priorities" else prefs.getString("amount", "12450") ?: "12450"
         val secondValue = if (tasks) prefs.getString("task_two_text", "Plan the day") ?: "Plan the day" else prefs.getString("note", "Total spending · Personal") ?: "Total spending · Personal"
-        val first = editorField(if (tasks) "Task 1" else "Amount in INR", firstValue, if (tasks) "e.g. Review priorities" else "e.g. 12450", if (tasks) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES else InputType.TYPE_CLASS_NUMBER)
-        val second = editorField(if (tasks) "Task 2" else "Subtitle", secondValue, if (tasks) "e.g. Plan the day" else "e.g. Total spending · Personal", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
-        panel.addView(first)
+        val first = editorField(panel, if (tasks) "Task 1" else "Amount in INR", firstValue, if (tasks) "e.g. Review priorities" else "e.g. 12450", if (tasks) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES else InputType.TYPE_CLASS_NUMBER)
         panel.addView(space(12))
-        panel.addView(second)
+        val second = editorField(panel, if (tasks) "Task 2" else "Subtitle", secondValue, if (tasks) "e.g. Plan the day" else "e.g. Total spending · Personal", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
         root.addView(panel)
         root.addView(space(14))
         val save = actionButton("Save changes", accent, Color.WHITE)
@@ -312,7 +310,7 @@ class MainActivity : Activity() {
         root.addView(infoCard("TIP", if (tasks) "Tap either task on the home-screen widget to mark it complete." else "This is a manual display amount; it is not connected to your bank or payment apps.", "i", null))
     }
 
-    private fun editorField(title: String, value: String, hint: String, inputType: Int): EditText {
+    private fun editorField(parent: LinearLayout, title: String, value: String, hint: String, inputType: Int): EditText {
         val wrapper = column()
         wrapper.addView(label(title, 13f, textColor, true))
         wrapper.addView(space(6))
@@ -329,6 +327,7 @@ class MainActivity : Activity() {
             isSingleLine = true
         }
         wrapper.addView(field)
+        parent.addView(wrapper)
         return field
     }
 
