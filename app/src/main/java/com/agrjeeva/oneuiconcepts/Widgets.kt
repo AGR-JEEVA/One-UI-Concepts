@@ -107,7 +107,7 @@ class BubbleClockWidget : GlanceAppWidget() {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("☀️", style = TextStyle(fontSize = if (compact) 16.sp else 22.sp))
                         Spacer(GlanceModifier.width(5.dp))
-                        Text("28°", style = TextStyle(color = navy, fontSize = if (compact) 14.sp else 18.sp, fontWeight = FontWeight.SemiBold))
+                        Text("28°", style = TextStyle(color = navy, fontSize = if (compact) 14.sp else 18.sp, fontWeight = FontWeight.Medium))
                     }
                     Text(time, style = TextStyle(color = navy, fontSize = if (compact) 29.sp else 43.sp, fontWeight = FontWeight.Medium))
                     if (!compact) {
