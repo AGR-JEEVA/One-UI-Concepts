@@ -90,14 +90,15 @@ class SpendingActivity : Activity() {
         }
         if(visible.isEmpty()) recent.addView(text("No matching expenses. Change the filter or add an expense.",14f,muted))
         else visible.forEach { (index,o) ->
+            val sourceIndex=(0 until all.length()).firstOrNull { all.optJSONObject(it) === o } ?: index
             val line=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(0,dp(5),0,dp(5)) }
             val words=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
             words.addView(text(o.optString("category","Other"),14f,fg,true))
             val note=o.optString("note","")
             words.addView(text(if(note.isBlank()) o.optString("date","") else note+" · "+o.optString("date",""),11f,muted))
             line.addView(words,LinearLayout.LayoutParams(0,-2,1f)); line.addView(text(money(o.optLong("amount",0L)),14f,fg,true))
-            line.setOnClickListener { editExpense(index) }
-            line.setOnLongClickListener { confirmDelete(index); true }
+            line.setOnClickListener { editExpense(sourceIndex) }
+            line.setOnLongClickListener { confirmDelete(sourceIndex); true }
             recent.addView(line); recent.addView(space(4))
         }
         recent.addView(text("Tap a transaction to edit · Long-press to delete",11f,muted))
