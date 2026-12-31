@@ -9,6 +9,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.Typeface
 import android.widget.RemoteViews
 import org.json.JSONObject
@@ -294,35 +295,59 @@ private fun clockPalette(name: String): ClockPalette = when (name) {
     else -> ClockPalette(intArrayOf(0xFF087C7C.toInt(), 0xFF00D9D5.toInt(), 0xFFB4D0FF.toInt(), 0xFF087C8B.toInt()), 0xFF063F49.toInt())
 }
 
+private fun bubbleDigitPath(digit: Char): Path {
+    val p = Path()
+    when (digit) {
+        '0' -> { p.moveTo(50f, 8f); p.cubicTo(18f, 8f, 10f, 28f, 10f, 70f); p.cubicTo(10f, 112f, 22f, 132f, 50f, 132f); p.cubicTo(80f, 132f, 90f, 110f, 90f, 70f); p.cubicTo(90f, 28f, 78f, 8f, 50f, 8f); p.close() }
+        '1' -> { p.moveTo(30f, 35f); p.cubicTo(42f, 28f, 48f, 18f, 56f, 10f); p.lineTo(56f, 130f) }
+        '2' -> { p.moveTo(14f, 34f); p.cubicTo(18f, 8f, 42f, 2f, 62f, 8f); p.cubicTo(94f, 16f, 92f, 48f, 68f, 68f); p.lineTo(18f, 122f); p.cubicTo(42f, 126f, 66f, 126f, 88f, 120f) }
+        '3' -> { p.moveTo(18f, 20f); p.cubicTo(38f, 4f, 78f, 4f, 84f, 30f); p.cubicTo(90f, 52f, 70f, 66f, 48f, 68f); p.cubicTo(76f, 66f, 92f, 82f, 86f, 108f); p.cubicTo(80f, 138f, 38f, 142f, 14f, 120f) }
+        '4' -> { p.moveTo(68f, 132f); p.lineTo(68f, 10f); p.lineTo(12f, 88f); p.lineTo(92f, 88f) }
+        '5' -> { p.moveTo(82f, 10f); p.lineTo(30f, 10f); p.lineTo(24f, 58f); p.cubicTo(40f, 46f, 70f, 48f, 84f, 68f); p.cubicTo(106f, 102f, 78f, 136f, 42f, 130f); p.cubicTo(28f, 128f, 18f, 122f, 12f, 114f) }
+        '6' -> { p.moveTo(76f, 12f); p.cubicTo(38f, 2f, 12f, 38f, 12f, 78f); p.cubicTo(12f, 118f, 34f, 136f, 58f, 130f); p.cubicTo(92f, 124f, 96f, 82f, 70f, 68f); p.cubicTo(48f, 56f, 24f, 72f, 14f, 92f) }
+        '7' -> { p.moveTo(12f, 12f); p.lineTo(90f, 12f); p.lineTo(38f, 132f) }
+        '8' -> { p.moveTo(50f, 68f); p.cubicTo(18f, 68f, 12f, 48f, 16f, 28f); p.cubicTo(22f, 2f, 78f, 2f, 84f, 28f); p.cubicTo(90f, 48f, 82f, 68f, 50f, 68f); p.cubicTo(14f, 68f, 8f, 92f, 16f, 112f); p.cubicTo(26f, 140f, 76f, 140f, 86f, 112f); p.cubicTo(94f, 90f, 84f, 68f, 50f, 68f) }
+        '9' -> { p.moveTo(84f, 62f); p.cubicTo(72f, 84f, 44f, 88f, 24f, 70f); p.cubicTo(2f, 50f, 12f, 10f, 46f, 8f); p.cubicTo(80f, 6f, 92f, 34f, 88f, 70f); p.cubicTo(84f, 104f, 68f, 126f, 34f, 132f) }
+    }
+    return p
+}
+
 private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
     val prefs = context.getSharedPreferences(CLOCK_PREFS, Context.MODE_PRIVATE)
     val palette = clockPalette(prefs.getString(CLOCK_PALETTE, "ocean") ?: "ocean")
     val bitmap = Bitmap.createBitmap(640, 440, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
-    val positions = arrayOf(Pair(185f, 205f), Pair(455f, 205f), Pair(185f, 408f), Pair(455f, 408f))
-    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        typeface = Typeface.create("sans-serif-rounded", Typeface.BOLD)
-        textSize = 270f
-        textAlign = Paint.Align.CENTER
-        strokeJoin = Paint.Join.ROUND
+    val positions = arrayOf(
+        Pair(125f, 8f), Pair(345f, 8f),
+        Pair(125f, 205f), Pair(345f, 205f)
+    )
+    val fills = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 17f
+        strokeWidth = 34f
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+    }
+    val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 11f
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
         color = palette.outline
     }
     digits.take(4).forEachIndexed { index, digit ->
         val (x, y) = positions[index]
-        paint.style = Paint.Style.FILL
-        paint.color = palette.fills[index]
-        canvas.drawText(digit.toString(), x, y, paint)
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = 22f
-        paint.color = palette.outline
-        canvas.drawText(digit.toString(), x, y, paint)
-        paint.style = Paint.Style.FILL
+        val path = bubbleDigitPath(digit).apply {
+            transform(android.graphics.Matrix().apply {
+                setScale(1.55f, 1.48f)
+                postTranslate(x, y)
+            })
+        }
+        fills.color = palette.fills[index]
+        canvas.drawPath(path, fills)
+        canvas.drawPath(path, outline)
     }
     return bitmap
 }
-
 class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val now = LocalDateTime.now()
