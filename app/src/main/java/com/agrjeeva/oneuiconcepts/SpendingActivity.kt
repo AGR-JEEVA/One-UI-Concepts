@@ -1,0 +1,91 @@
+package com.agrjeeva.oneuiconcepts
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.os.Bundle
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
+import android.content.Intent
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import org.json.JSONArray
+import org.json.JSONObject
+import java.text.NumberFormat
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+class SpendingActivity : Activity() {
+    private val prefs by lazy { getSharedPreferences("widget_spending", MODE_PRIVATE) }
+    private val categories = listOf("Food", "Travel", "Shopping", "Bills", "Other")
+    private val dark get() = (resources.configuration.uiMode and 0x30) == 0x20
+    private val bg get() = if (dark) Color.rgb(12,15,24) else Color.rgb(244,246,251)
+    private val cardBg get() = if (dark) Color.rgb(27,32,46) else Color.WHITE
+    private val fg get() = if (dark) Color.rgb(246,247,251) else Color.rgb(27,31,42)
+    private val muted get() = if (dark) Color.rgb(170,180,198) else Color.rgb(105,113,128)
+    private val accent = Color.rgb(36,151,116)
+    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); render() }
+    private fun transactions(): JSONArray = try { JSONArray(prefs.getString("transactions", "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
+    private fun budget(): Long = prefs.getString("budget", "30000")?.toLongOrNull() ?: 30000L
+    private fun total(): Long { var sum=0L; val a=transactions(); for(i in 0 until a.length()) sum += a.optJSONObject(i)?.optLong("amount",0) ?: 0; return sum }
+    private fun money(v: Long) = "₹" + NumberFormat.getNumberInstance(Locale("en","IN")).format(v)
+    private fun panel(): LinearLayout = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(18),dp(17),dp(18),dp(17)); background=rounded(cardBg,22) }
+    private fun text(s:String,size:Float,color:Int,bold:Boolean=false)=TextView(this).apply { text=s; textSize=size; setTextColor(color); if(bold) setTypeface(typeface,android.graphics.Typeface.BOLD) }
+    private fun space(h:Int)=android.view.View(this).apply { layoutParams=LinearLayout.LayoutParams(1,dp(h)) }
+    private fun dp(v:Int)=(v*resources.displayMetrics.density).toInt()
+    private fun rounded(color:Int,r:Int)=GradientDrawable().apply { setColor(color); cornerRadius=dp(r).toFloat() }
+    private fun button(s:String, action:()->Unit)=TextView(this).apply { text=s; textSize=15f; setTextColor(Color.WHITE); gravity=Gravity.CENTER; setPadding(dp(15),dp(14),dp(15),dp(14)); background=rounded(accent,16); setOnClickListener{action()} }
+
+    private fun render() {
+        val scroll=ScrollView(this).apply { setBackgroundColor(bg); isFillViewport=true }
+        val page=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(20),dp(22),dp(20),dp(24)) }
+        page.addView(text("PERSONAL FINANCE",11f,accent,true)); page.addView(text("Spending",28f,fg,true)); page.addView(text("Your monthly money overview",14f,muted)); page.addView(space(18))
+        val spent=total(); val limit=budget(); val remaining=(limit-spent).coerceAtLeast(0); val pct=if(limit>0) ((spent*100)/limit).toInt().coerceAtMost(100) else 0
+        val summary=panel()
+        summary.addView(text("TOTAL SPENT THIS MONTH",11f,muted,true)); summary.addView(space(5)); summary.addView(text(money(spent),30f,fg,true)); summary.addView(space(8))
+        summary.addView(text("$pct% of ${money(limit)} budget used",13f,muted))
+        val bar=android.widget.ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply { max=100; progress=pct; progressTintList=android.content.res.ColorStateList.valueOf(accent); progressBackgroundTintList=android.content.res.ColorStateList.valueOf(if(dark) Color.rgb(55,64,78) else Color.rgb(225,232,235)) }
+        summary.addView(bar,LinearLayout.LayoutParams(-1,dp(8)).apply { topMargin=dp(10) })
+        summary.addView(space(12))
+        val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
+        val left=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; addView(text("REMAINING",10f,muted,true)); addView(text(money(remaining),19f,if(spent>limit) Color.rgb(235,115,100) else accent,true)) }
+        val right=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; gravity=Gravity.END; addView(text("MONTHLY BUDGET",10f,muted,true)); addView(text(money(limit),19f,fg,true)) }
+        row.addView(left,LinearLayout.LayoutParams(0,-2,1f)); row.addView(right,LinearLayout.LayoutParams(0,-2,1f)); summary.addView(row); page.addView(summary); page.addView(space(14))
+        page.addView(button("+  Add an expense") { addExpense() }); page.addView(space(10))
+        val budgetBtn=TextView(this).apply { text="Edit monthly budget"; textSize=14f; setTextColor(accent); setPadding(dp(4),dp(10),dp(4),dp(10)); setOnClickListener{editBudget()} }; page.addView(budgetBtn); page.addView(space(8))
+        val breakdown=panel(); breakdown.addView(text("CATEGORY BREAKDOWN",11f,muted,true)); breakdown.addView(space(8))
+        val a=transactions()
+        categories.forEach { cat -> var amount=0L; for(i in 0 until a.length()){val o=a.optJSONObject(i); if(o?.optString("category")==cat) amount+=o.optLong("amount",0)}
+            val line=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL }
+            line.addView(text(cat,14f,fg,true),LinearLayout.LayoutParams(0,-2,1f)); line.addView(text(money(amount),14f,fg,true)); breakdown.addView(line); breakdown.addView(space(7))
+        }
+        page.addView(breakdown); page.addView(space(14))
+        val recent=panel(); recent.addView(text("RECENT EXPENSES",11f,muted,true)); recent.addView(space(8))
+        if(a.length()==0) recent.addView(text("No expenses yet. Add your first expense to get started.",14f,muted))
+        else for(i in (a.length()-1 downTo maxOf(0,a.length()-5))) { val o=a.optJSONObject(i) ?: continue; val line=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL}; val words=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL}; words.addView(text(o.optString("category","Other"),14f,fg,true)); val note=o.optString("note",""); words.addView(text(if(note.isBlank()) o.optString("date","") else note+" · "+o.optString("date",""),11f,muted)); line.addView(words,LinearLayout.LayoutParams(0,-2,1f)); line.addView(text("−"+money(o.optLong("amount",0)),14f,fg,true)); recent.addView(line); recent.addView(space(10)) }
+        page.addView(recent); page.addView(space(14)); page.addView(text("Stored on this device only · No bank connection",12f,muted))
+        scroll.addView(page); setContentView(scroll)
+    }
+    private fun addExpense() {
+        val box=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(dp(20),dp(8),dp(20),0)}
+        val amount=EditText(this).apply{hint="Amount in rupees";inputType=android.text.InputType.TYPE_CLASS_NUMBER}
+        val note=EditText(this).apply{hint="Note (optional)"}
+        box.addView(amount); box.addView(note); var selected=0
+        AlertDialog.Builder(this).setTitle("Add expense").setView(box).setSingleChoiceItems(categories.toTypedArray(),0){_,which->selected=which}
+            .setPositiveButton("Save"){_,_-> val value=amount.text.toString().toLongOrNull(); if(value==null||value<=0){Toast.makeText(this,"Enter a valid amount",Toast.LENGTH_SHORT).show();return@setPositiveButton}
+                val arr=transactions(); arr.put(JSONObject().put("amount",value).put("category",categories[selected]).put("note",note.text.toString().trim()).put("date",SimpleDateFormat("d MMM",Locale.getDefault()).format(Date())))
+                prefs.edit().putString("transactions",arr.toString()).apply(); refreshWidget(); render()
+            }.setNegativeButton("Cancel",null).show()
+    }
+    private fun editBudget() {
+        val field=EditText(this).apply{inputType=android.text.InputType.TYPE_CLASS_NUMBER;setText(budget().toString());hint="Monthly budget in rupees"}
+        AlertDialog.Builder(this).setTitle("Monthly budget").setView(field).setPositiveButton("Save"){_,_->val v=field.text.toString().toLongOrNull();if(v!=null&&v>0){prefs.edit().putString("budget",v.toString()).apply();refreshWidget();render()}else Toast.makeText(this,"Enter a valid budget",Toast.LENGTH_SHORT).show()}.setNegativeButton("Cancel",null).show()
+    }
+    private fun refreshWidget(){val manager=AppWidgetManager.getInstance(this);val ids=manager.getAppWidgetIds(ComponentName(this,SpendingWidgetReceiver::class.java));if(ids.isNotEmpty())sendBroadcast(Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).setComponent(ComponentName(this,SpendingWidgetReceiver::class.java)).putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS,ids))}
+}
