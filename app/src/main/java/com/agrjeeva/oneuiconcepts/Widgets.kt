@@ -298,16 +298,16 @@ private fun clockPalette(name: String): ClockPalette = when (name) {
 private fun bubbleDigitPath(digit: Char): Path {
     val p = Path()
     when (digit) {
-        '0' -> { p.moveTo(50f, 8f); p.cubicTo(18f, 8f, 10f, 28f, 10f, 70f); p.cubicTo(10f, 112f, 22f, 132f, 50f, 132f); p.cubicTo(80f, 132f, 90f, 110f, 90f, 70f); p.cubicTo(90f, 28f, 78f, 8f, 50f, 8f); p.close() }
+        '0' -> { p.moveTo(48f, 7f); p.cubicTo(18f, 5f, 7f, 27f, 9f, 69f); p.cubicTo(10f, 111f, 22f, 134f, 51f, 132f); p.cubicTo(81f, 131f, 94f, 108f, 91f, 68f); p.cubicTo(89f, 27f, 77f, 9f, 48f, 7f); p.close() }
         '1' -> { p.moveTo(22f, 38f); p.cubicTo(35f, 30f, 47f, 19f, 58f, 8f); p.cubicTo(62f, 5f, 70f, 8f, 70f, 14f); p.lineTo(70f, 119f); p.cubicTo(70f, 128f, 64f, 132f, 56f, 132f); p.cubicTo(48f, 132f, 43f, 127f, 43f, 119f); p.lineTo(43f, 42f); p.cubicTo(37f, 47f, 31f, 51f, 24f, 54f); p.cubicTo(17f, 56f, 12f, 52f, 10f, 46f); p.cubicTo(8f, 41f, 14f, 35f, 22f, 38f); p.close() }
         '2' -> { p.moveTo(14f, 34f); p.cubicTo(18f, 8f, 42f, 2f, 62f, 8f); p.cubicTo(94f, 16f, 92f, 48f, 68f, 68f); p.lineTo(18f, 122f); p.cubicTo(42f, 126f, 66f, 126f, 88f, 120f) }
-        '3' -> { p.moveTo(18f, 20f); p.cubicTo(38f, 4f, 78f, 4f, 84f, 30f); p.cubicTo(90f, 52f, 70f, 66f, 48f, 68f); p.cubicTo(76f, 66f, 92f, 82f, 86f, 108f); p.cubicTo(80f, 138f, 38f, 142f, 14f, 120f) }
+        '3' -> { p.moveTo(17f, 22f); p.cubicTo(32f, 5f, 68f, 1f, 83f, 23f); p.cubicTo(98f, 45f, 78f, 64f, 53f, 68f); p.cubicTo(78f, 65f, 96f, 83f, 88f, 109f); p.cubicTo(80f, 139f, 42f, 145f, 15f, 119f); p.cubicTo(10f, 114f, 13f, 105f, 20f, 105f); p.cubicTo(38f, 119f, 62f, 119f, 68f, 105f) }
         '4' -> { p.moveTo(66f, 128f); p.cubicTo(66f, 104f, 66f, 78f, 66f, 14f); p.cubicTo(66f, 8f, 59f, 5f, 55f, 11f); p.cubicTo(42f, 30f, 23f, 58f, 12f, 78f); p.cubicTo(8f, 86f, 13f, 94f, 22f, 94f); p.lineTo(91f, 94f) }
         '5' -> { p.moveTo(82f, 10f); p.lineTo(30f, 10f); p.lineTo(24f, 58f); p.cubicTo(40f, 46f, 70f, 48f, 84f, 68f); p.cubicTo(106f, 102f, 78f, 136f, 42f, 130f); p.cubicTo(28f, 128f, 18f, 122f, 12f, 114f) }
-        '6' -> { p.moveTo(76f, 12f); p.cubicTo(38f, 2f, 12f, 38f, 12f, 78f); p.cubicTo(12f, 118f, 34f, 136f, 58f, 130f); p.cubicTo(92f, 124f, 96f, 82f, 70f, 68f); p.cubicTo(48f, 56f, 24f, 72f, 14f, 92f) }
+        '6' -> { p.moveTo(77f, 12f); p.cubicTo(49f, 1f, 20f, 23f, 13f, 58f); p.cubicTo(5f, 94f, 17f, 128f, 49f, 133f); p.cubicTo(78f, 138f, 96f, 116f, 92f, 88f); p.cubicTo(89f, 62f, 66f, 51f, 45f, 62f); p.cubicTo(29f, 70f, 20f, 85f, 18f, 99f) }
         '7' -> { p.moveTo(12f, 12f); p.lineTo(90f, 12f); p.lineTo(38f, 132f) }
-        '8' -> { p.moveTo(50f, 68f); p.cubicTo(18f, 68f, 12f, 48f, 16f, 28f); p.cubicTo(22f, 2f, 78f, 2f, 84f, 28f); p.cubicTo(90f, 48f, 82f, 68f, 50f, 68f); p.cubicTo(14f, 68f, 8f, 92f, 16f, 112f); p.cubicTo(26f, 140f, 76f, 140f, 86f, 112f); p.cubicTo(94f, 90f, 84f, 68f, 50f, 68f) }
-        '9' -> { p.moveTo(84f, 62f); p.cubicTo(72f, 84f, 44f, 88f, 24f, 70f); p.cubicTo(2f, 50f, 12f, 10f, 46f, 8f); p.cubicTo(80f, 6f, 92f, 34f, 88f, 70f); p.cubicTo(84f, 104f, 68f, 126f, 34f, 132f) }
+        '8' -> { p.moveTo(51f, 69f); p.cubicTo(20f, 69f, 9f, 50f, 15f, 27f); p.cubicTo(21f, 2f, 77f, 1f, 85f, 27f); p.cubicTo(93f, 51f, 80f, 69f, 51f, 69f); p.cubicTo(19f, 69f, 7f, 91f, 15f, 115f); p.cubicTo(24f, 143f, 78f, 141f, 87f, 113f); p.cubicTo(95f, 89f, 82f, 69f, 51f, 69f) }
+        '9' -> { p.moveTo(82f, 65f); p.cubicTo(69f, 85f, 41f, 88f, 22f, 69f); p.cubicTo(1f, 48f, 12f, 10f, 46f, 7f); p.cubicTo(80f, 4f, 96f, 32f, 91f, 68f); p.cubicTo(87f, 103f, 70f, 127f, 35f, 133f); p.cubicTo(27f, 134f, 22f, 128f, 24f, 121f) }
     }
     return p
 }
