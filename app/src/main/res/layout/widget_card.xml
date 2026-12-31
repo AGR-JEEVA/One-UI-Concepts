@@ -61,6 +61,15 @@
         android:paddingBottom="2dp"
         android:visibility="gone" />
 
+    <ImageView
+        android:id="@+id/bubble_clock_art"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scaleType="fitCenter"
+        android:contentDescription="Pixel-inspired digital bubble clock"
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/widget_footer"
         android:layout_width="match_parent"
