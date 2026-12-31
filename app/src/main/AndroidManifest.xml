@@ -12,19 +12,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <receiver android:name=".WeatherWidgetReceiver" android:exported="false">
+        <receiver android:name=".WeatherWidgetReceiver" android:exported="true" android:permission="android.permission.BIND_APPWIDGET">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/weather_widget_info" />
         </receiver>
-        <receiver android:name=".TasksWidgetReceiver" android:exported="false">
+        <receiver android:name=".TasksWidgetReceiver" android:exported="true" android:permission="android.permission.BIND_APPWIDGET">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tasks_widget_info" />
         </receiver>
-        <receiver android:name=".SpendingWidgetReceiver" android:exported="false">
+        <receiver android:name=".SpendingWidgetReceiver" android:exported="true" android:permission="android.permission.BIND_APPWIDGET">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/spending_widget_info" />
         </receiver>
-        <receiver android:name=".BubbleClockWidgetReceiver" android:exported="false">
+        <receiver android:name=".BubbleClockWidgetReceiver" android:exported="true" android:permission="android.permission.BIND_APPWIDGET">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/bubble_clock_widget_info" />
         </receiver>
