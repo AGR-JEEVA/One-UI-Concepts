@@ -5,7 +5,6 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
-import android.content.BroadcastReceiver
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -13,8 +12,6 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Typeface
 import android.widget.RemoteViews
-import android.os.Handler
-import android.os.Looper
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -27,7 +24,6 @@ private const val EXTRA_TASK_INDEX = "task_index"
 private const val CLOCK_PREFS = "bubble_clock_settings"
 private const val CLOCK_PALETTE = "palette"
 private const val CLOCK_24H = "24_hour"
-private const val CLOCK_WOBBLE_FRAME = "wobble_frame"
 
 private fun render(
     context: Context,
@@ -208,7 +204,7 @@ private fun bubbleDigitHighlightPath(digit: Char): Path {
     return p
 }
 
-private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, heightPx: Int, wobbleFrame: Int = -1): Bitmap {
+private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, heightPx: Int): Bitmap {
     val prefs = context.getSharedPreferences(CLOCK_PREFS, Context.MODE_PRIVATE)
     val palette = clockPalette(prefs.getString(CLOCK_PALETTE, "ocean") ?: "ocean")
     val width = widthPx.coerceIn(160, 1600)
@@ -263,13 +259,6 @@ private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, he
     }
     digits.take(4).forEachIndexed { index, digit ->
         val (x, y) = positions[index]
-        val wobbleAngle = if (wobbleFrame in 0..6) {
-            val progress = wobbleFrame / 6f
-            val staggered = progress * (Math.PI * 2.0) - index * 0.62
-            (kotlin.math.sin(staggered) * kotlin.math.sin(progress * Math.PI) * 5.0).toFloat()
-        } else 0f
-        canvas.save()
-        canvas.rotate(wobbleAngle, x + 63f, y + 84f)
         val path = bubbleDigitPath(digit).apply {
             transform(android.graphics.Matrix().apply {
                 setScale(1.30f, 1.25f)
@@ -306,7 +295,6 @@ private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, he
             })
         }
         canvas.drawPath(highlightPath, highlight)
-        canvas.restore()
     }
     canvas.restore()
     return bitmap
@@ -345,9 +333,7 @@ class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
             ).coerceAtLeast(72)
             val widthPx = (widthDp * density).toInt()
             val heightPx = (heightDp * density).toInt()
-            val wobbleFrame = prefs.getInt(CLOCK_WOBBLE_FRAME, -1)
-            views.setImageViewBitmap(R.id.bubble_clock_art,
-                bubbleClockBitmap(context, digits, widthPx, heightPx, wobbleFrame))
+            views.setImageViewBitmap(R.id.bubble_clock_art, bubbleClockBitmap(context, digits, widthPx, heightPx))
 
             // Tapping the transparent clock opens this app directly in Clock Studio.
             // Prefer Samsung's native Clock package on Galaxy devices.
@@ -388,46 +374,3 @@ class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
     }
 }
 
-/**
- * A short, staggered digit wobble when the user returns from the lock screen.
- * Home-screen widgets cannot render inside Samsung AOD; this animation plays
- * as the device returns to the unlocked/home-screen experience.
- */
-class ClockWakeReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != Intent.ACTION_USER_PRESENT) return
-        val pending = goAsync()
-        val appContext = context.applicationContext
-        val manager = AppWidgetManager.getInstance(appContext)
-        val ids = manager.getAppWidgetIds(
-            ComponentName(appContext, BubbleClockWidgetReceiver::class.java)
-        )
-        if (ids.isEmpty()) {
-            pending.finish()
-            return
-        }
-        val prefs = appContext.getSharedPreferences(CLOCK_PREFS, Context.MODE_PRIVATE)
-        val handler = Handler(Looper.getMainLooper())
-        var frame = 0
-        val animation = object : Runnable {
-            override fun run() {
-                try {
-                    if (frame <= 6) {
-                        prefs.edit().putInt(CLOCK_WOBBLE_FRAME, frame).apply()
-                        BubbleClockWidgetReceiver().onUpdate(appContext, manager, ids)
-                        frame++
-                        handler.postDelayed(this, 75L)
-                    } else {
-                        prefs.edit().putInt(CLOCK_WOBBLE_FRAME, -1).apply()
-                        BubbleClockWidgetReceiver().onUpdate(appContext, manager, ids)
-                        pending.finish()
-                    }
-                } catch (_: Exception) {
-                    prefs.edit().putInt(CLOCK_WOBBLE_FRAME, -1).apply()
-                    pending.finish()
-                }
-            }
-        }
-        handler.post(animation)
-    }
-}
