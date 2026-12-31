@@ -6,6 +6,10 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Typeface
 import android.widget.RemoteViews
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -26,6 +30,9 @@ private const val WEATHER_CODE = "weather_code"
 private const val WEATHER_HIGH = "high"
 private const val WEATHER_LOW = "low"
 private const val WEATHER_UPDATED = "updated"
+private const val CLOCK_PREFS = "bubble_clock_settings"
+private const val CLOCK_PALETTE = "palette"
+private const val CLOCK_24H = "24_hour"
 
 private data class WeatherSnapshot(
     val temperature: Int,
@@ -277,14 +284,65 @@ class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
             R.color.widget_text_secondary)
 }
 
+private data class ClockPalette(val fills: IntArray, val outline: Int)
+
+private fun clockPalette(name: String): ClockPalette = when (name) {
+    "sunset" -> ClockPalette(intArrayOf(0xFFFFB36B.toInt(), 0xFFFF7895.toInt(), 0xFFFFD18A.toInt(), 0xFFFF8D6E.toInt()), 0xFF572B42.toInt())
+    "lavender" -> ClockPalette(intArrayOf(0xFFC5B8FF.toInt(), 0xFF8C9EFF.toInt(), 0xFFE0C8FF.toInt(), 0xFFA9B8FF.toInt()), 0xFF34345F.toInt())
+    "mint" -> ClockPalette(intArrayOf(0xFF9AF0CF.toInt(), 0xFF55CBB5.toInt(), 0xFFB9F3D8.toInt(), 0xFF72D9C2.toInt()), 0xFF174D4B.toInt())
+    "mono" -> ClockPalette(intArrayOf(0xFFFFFFFF.toInt(), 0xFFD8DDE8.toInt(), 0xFFF2F4F8.toInt(), 0xFFBBC4D3.toInt()), 0xFF3A4251.toInt())
+    else -> ClockPalette(intArrayOf(0xFF087C7C.toInt(), 0xFF00D9D5.toInt(), 0xFFB4D0FF.toInt(), 0xFF087C8B.toInt()), 0xFF063F49.toInt())
+}
+
+private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
+    val prefs = context.getSharedPreferences(CLOCK_PREFS, Context.MODE_PRIVATE)
+    val palette = clockPalette(prefs.getString(CLOCK_PALETTE, "ocean") ?: "ocean")
+    val bitmap = Bitmap.createBitmap(640, 440, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+    val positions = arrayOf(Pair(165f, 195f), Pair(475f, 195f), Pair(165f, 415f), Pair(475f, 415f))
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = Typeface.create("sans-serif-rounded", Typeface.BOLD)
+        textSize = 245f
+        textAlign = Paint.Align.CENTER
+        strokeJoin = Paint.Join.ROUND
+        style = Paint.Style.STROKE
+        strokeWidth = 17f
+        color = palette.outline
+    }
+    digits.take(4).forEachIndexed { index, digit ->
+        val (x, y) = positions[index]
+        canvas.drawText(digit.toString(), x, y, paint)
+        paint.style = Paint.Style.FILL
+        paint.color = palette.fills[index]
+        canvas.drawText(digit.toString(), x, y, paint)
+        paint.style = Paint.Style.STROKE
+        paint.color = palette.outline
+    }
+    return bitmap
+}
+
 class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val now = LocalDateTime.now()
-        val time = now.format(DateTimeFormatter.ofPattern("h:mm", Locale.getDefault()))
+        val prefs = context.getSharedPreferences(CLOCK_PREFS, Context.MODE_PRIVATE)
+        val is24Hour = prefs.getBoolean(CLOCK_24H, false)
+        val digits = if (is24Hour) now.format(DateTimeFormatter.ofPattern("HHmm", Locale.getDefault()))
+            else now.format(DateTimeFormatter.ofPattern("hhmm", Locale.getDefault()))
         val date = now.format(DateTimeFormatter.ofPattern("EEE, d MMM", Locale.getDefault()))
-        render(context, manager, ids, "BUBBLE CLOCK", time, "☀  28°", date,
-            R.drawable.widget_clock_bg, R.color.widget_clock_text,
-            R.color.widget_clock_secondary)
+        ids.forEach { id ->
+            val views = RemoteViews(context.packageName, R.layout.widget_card)
+            views.setInt(R.id.widget_card_root, "setBackgroundResource", R.drawable.widget_clock_bg)
+            views.setViewVisibility(R.id.widget_title, android.view.View.GONE)
+            views.setViewVisibility(R.id.widget_main, android.view.View.GONE)
+            views.setViewVisibility(R.id.widget_detail, android.view.View.GONE)
+            views.setViewVisibility(R.id.task_one, android.view.View.GONE)
+            views.setViewVisibility(R.id.task_two, android.view.View.GONE)
+            views.setViewVisibility(R.id.bubble_clock_art, android.view.View.VISIBLE)
+            views.setImageViewBitmap(R.id.bubble_clock_art, bubbleClockBitmap(context, digits))
+            views.setTextViewText(R.id.widget_footer, date)
+            views.setTextColor(R.id.widget_footer, context.getColor(R.color.widget_clock_secondary))
+            manager.updateAppWidget(id, views)
+        }
     }
 
     override fun onReceive(context: Context, intent: Intent) {
