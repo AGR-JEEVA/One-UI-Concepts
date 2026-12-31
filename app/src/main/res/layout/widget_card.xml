@@ -70,14 +70,30 @@
         android:contentDescription="Pixel-inspired digital bubble clock"
         android:visibility="gone" />
 
-    <TextView
-        android:id="@+id/spending_stats"
+    <LinearLayout
+        android:id="@+id/spending_insight_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/widget_text_secondary"
-        android:textSize="12sp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:visibility="gone"
-        android:paddingTop="5dp" />
+        android:paddingTop="5dp">
+
+        <TextView
+            android:id="@+id/spending_stats"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:id="@+id/spending_chart"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:contentDescription="Spending by category doughnut chart"
+            android:scaleType="fitCenter" />
+    </LinearLayout>
 
     <ProgressBar
         android:id="@+id/spending_progress"
