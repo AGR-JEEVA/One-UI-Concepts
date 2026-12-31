@@ -65,6 +65,8 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
     val prefs = context.getSharedPreferences(TASK_PREFS, Context.MODE_PRIVATE)
     val oneDone = prefs.getBoolean(TASK_ONE_DONE, false)
     val twoDone = prefs.getBoolean(TASK_TWO_DONE, false)
+    val taskOneText = prefs.getString("task_one_text", "Review priorities") ?: "Review priorities"
+    val taskTwoText = prefs.getString("task_two_text", "Plan the day") ?: "Plan the day"
     val remaining = (if (oneDone) 0 else 1) + (if (twoDone) 0 else 1)
     val titleColor = context.getColor(R.color.widget_tasks_text)
     val secondaryColor = context.getColor(R.color.widget_tasks_secondary)
@@ -81,8 +83,8 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setViewVisibility(R.id.widget_detail, android.view.View.GONE)
         views.setViewVisibility(R.id.task_one, android.view.View.VISIBLE)
         views.setViewVisibility(R.id.task_two, android.view.View.VISIBLE)
-        views.setTextViewText(R.id.task_one, (if (oneDone) "☑  " else "□  ") + "Review priorities")
-        views.setTextViewText(R.id.task_two, (if (twoDone) "☑  " else "□  ") + "Plan the day")
+        views.setTextViewText(R.id.task_one, (if (oneDone) "☑  " else "□  ") + taskOneText)
+        views.setTextViewText(R.id.task_two, (if (twoDone) "☑  " else "□  ") + taskTwoText)
         views.setTextColor(R.id.widget_title, titleColor)
         views.setTextColor(R.id.widget_main, titleColor)
         views.setTextColor(R.id.task_one, secondaryColor)
@@ -150,8 +152,14 @@ class TasksWidgetReceiver : AdaptiveWidgetProvider() {
 
 class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
-        render(context, manager, ids, "THIS MONTH", "₹12,450",
-            "Total spending  ·  Demo data", "Spending overview",
+        val prefs = context.getSharedPreferences("widget_spending", Context.MODE_PRIVATE)
+        val rawAmount = prefs.getString("amount", "12450") ?: "12450"
+        val amount = try {
+            "₹" + java.text.NumberFormat.getNumberInstance(Locale("en", "IN")).format(rawAmount.toLong())
+        } catch (_: Exception) { "₹12,450" }
+        val note = prefs.getString("note", "Total spending · Personal") ?: "Total spending · Personal"
+        render(context, manager, ids, "THIS MONTH", amount,
+            note, "Spending overview",
             R.drawable.widget_spending_bg, R.color.widget_text_primary,
             R.color.widget_text_secondary)
 }
