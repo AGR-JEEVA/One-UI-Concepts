@@ -62,7 +62,7 @@ class MainActivity : Activity() {
         clockCard.addView(space(10))
         val clockPrefs = getSharedPreferences("bubble_clock_settings", MODE_PRIVATE)
         val is24Hour = clockPrefs.getBoolean("24_hour", false)
-        val timePattern = if (is24Hour) "HH\\nmm" else "hh\\nmm"
+        val timePattern = if (is24Hour) "HH\nmm" else "hh\nmm"
         val time = LocalDateTime.now().format(DateTimeFormatter.ofPattern(timePattern, Locale.getDefault()))
         val clockPreview = label(time, 40f, if (dark) Color.WHITE else Color.rgb(30, 43, 78), true)
         clockPreview.typeface = Typeface.create("sans-serif-rounded", Typeface.BOLD)
