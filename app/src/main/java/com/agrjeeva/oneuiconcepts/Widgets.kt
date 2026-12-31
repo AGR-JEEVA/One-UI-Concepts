@@ -312,18 +312,30 @@ private fun bubbleDigitPath(digit: Char): Path {
     return p
 }
 
-private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
+private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, heightPx: Int): Bitmap {
     val prefs = context.getSharedPreferences(CLOCK_PREFS, Context.MODE_PRIVATE)
     val palette = clockPalette(prefs.getString(CLOCK_PALETTE, "ocean") ?: "ocean")
-    val bitmap = Bitmap.createBitmap(640, 440, Bitmap.Config.ARGB_8888)
+    val width = widthPx.coerceIn(160, 1600)
+    val height = heightPx.coerceIn(120, 1200)
+    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
-    // Tighter, staggered placement creates the overlapping Pixel-style bubble composition.
+
+    // Scale the artwork proportionally to the available widget area, then centre it.
+    val baseWidth = 640f
+    val baseHeight = 440f
+    val scale = minOf(width / baseWidth, height / baseHeight)
+    val artWidth = baseWidth * scale
+    val artHeight = baseHeight * scale
+    val offsetX = (width - artWidth) / 2f
+    val offsetY = (height - artHeight) / 2f
+    canvas.save()
+    canvas.translate(offsetX, offsetY)
+    canvas.scale(scale, scale)
+
     val positions = arrayOf(
         Pair(170f, 62f), Pair(330f, 62f),
         Pair(170f, 202f), Pair(330f, 202f)
     )
-    // Build each glyph as a thick coloured body with a distinct outer contour.
-    // Drawing the wider outline first keeps the colour safely inside its edge.
     val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 72f
@@ -349,6 +361,7 @@ private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
         fills.color = palette.fills[index]
         canvas.drawPath(path, fills)
     }
+    canvas.restore()
     return bitmap
 }
 class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
@@ -371,7 +384,11 @@ class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
             views.setViewVisibility(R.id.task_two, android.view.View.GONE)
             views.setViewVisibility(R.id.widget_footer, android.view.View.GONE)
             views.setViewVisibility(R.id.bubble_clock_art, android.view.View.VISIBLE)
-            views.setImageViewBitmap(R.id.bubble_clock_art, bubbleClockBitmap(context, digits))
+            val options = manager.getAppWidgetOptions(id)
+            val density = context.resources.displayMetrics.density
+            val widthPx = (options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250) * density).toInt()
+            val heightPx = (options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110) * density).toInt()
+            views.setImageViewBitmap(R.id.bubble_clock_art, bubbleClockBitmap(context, digits, widthPx, heightPx))
             manager.updateAppWidget(id, views)
         }
     }
