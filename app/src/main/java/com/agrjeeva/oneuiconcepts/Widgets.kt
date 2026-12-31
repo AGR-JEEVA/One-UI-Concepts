@@ -470,13 +470,17 @@ class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
             views.setImageViewBitmap(R.id.bubble_clock_art, bubbleClockBitmap(context, digits, widthPx, heightPx))
 
             // Tapping the transparent clock opens this app directly in Clock Studio.
-            val nativeClockIntent = Intent(android.provider.AlarmClock.ACTION_SHOW_ALARMS).addFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK
-            )
-            val openClockIntent = if (nativeClockIntent.resolveActivity(context.packageManager) != null) {
-                nativeClockIntent
-            } else {
-                Intent(context, MainActivity::class.java).apply {
+            // Prefer Samsung's native Clock package on Galaxy devices.
+            val samsungClockIntent = context.packageManager.getLaunchIntentForPackage(
+                "com.sec.android.app.clockpackage"
+            )?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            val alarmClockIntent = Intent(android.provider.AlarmClock.ACTION_SHOW_ALARMS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            val openClockIntent = when {
+                samsungClockIntent != null -> samsungClockIntent
+                alarmClockIntent.resolveActivity(context.packageManager) != null -> alarmClockIntent
+                else -> Intent(context, MainActivity::class.java).apply {
                     putExtra(MainActivity.EXTRA_OPEN_CLOCK_STUDIO, true)
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                 }
