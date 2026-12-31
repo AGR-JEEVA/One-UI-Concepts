@@ -92,6 +92,22 @@
         android:layout_marginTop="8dp" />
 
     <TextView
+        android:id="@+id/spending_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="+  Add expense"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:background="#2635B58A"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="7dp"
+        android:paddingBottom="7dp"
+        android:layout_marginTop="7dp"
+        android:visibility="gone" />
+
+    <TextView
         android:id="@+id/widget_footer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
