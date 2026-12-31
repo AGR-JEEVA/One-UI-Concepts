@@ -6,7 +6,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.ImageProvider
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.provideContent
@@ -99,7 +98,7 @@ class BubbleClockWidget : GlanceAppWidget() {
         provideContent {
             Box(
                 modifier = GlanceModifier.fillMaxSize()
-                    .background(ImageProvider(R.drawable.bubble_clock_blob))
+                    .background(ColorProvider(Color(0xFFBFE0FF)))
                     .padding(horizontal = if (compact) 8.dp else 18.dp, vertical = 8.dp),
                 contentAlignment = Alignment.Center
             ) {
