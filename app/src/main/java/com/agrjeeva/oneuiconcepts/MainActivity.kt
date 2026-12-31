@@ -118,7 +118,19 @@ class MainActivity : Activity() {
 
     private fun buildWidgetsPage(root: LinearLayout) {
         buildHeader(root, "ONE UI CONCEPTS", "Your widgets", "A calmer home-screen experience")
-        root.addView(space(22))
+        root.addView(space(12))
+        val today = LocalDateTime.now().format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
+        val quickIntro = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            background = rounded(if (darkMode) Color.rgb(34, 42, 64) else Color.rgb(232, 237, 255), 16)
+        }
+        quickIntro.addView(label("✦", 19f, accent, true))
+        quickIntro.addView(label("  $today  ·  3 widgets ready to personalise", 12f, if (darkMode) Color.rgb(205, 214, 255) else accent, true),
+            LinearLayout.LayoutParams(0, -2, 1f))
+        root.addView(quickIntro)
+        root.addView(space(16))
 
         val hero = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
