@@ -319,8 +319,8 @@ private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
     val canvas = Canvas(bitmap)
     // Tighter, staggered placement creates the overlapping Pixel-style bubble composition.
     val positions = arrayOf(
-        Pair(112f, 38f), Pair(292f, 38f),
-        Pair(112f, 184f), Pair(292f, 184f)
+        Pair(170f, 62f), Pair(330f, 62f),
+        Pair(170f, 202f), Pair(330f, 202f)
     )
     // Build each glyph as a thick coloured body with a distinct outer contour.
     // Drawing the wider outline first keeps the colour safely inside its edge.
@@ -341,7 +341,7 @@ private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
         val (x, y) = positions[index]
         val path = bubbleDigitPath(digit).apply {
             transform(android.graphics.Matrix().apply {
-                setScale(1.55f, 1.48f)
+                setScale(1.30f, 1.25f)
                 postTranslate(x, y)
             })
         }
