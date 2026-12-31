@@ -22,6 +22,7 @@ import java.util.Date
 import java.util.Locale
 
 class SpendingActivity : Activity() {
+    companion object { const val EXTRA_OPEN_ADD_EXPENSE = "open_add_expense" }
     private val prefs by lazy { getSharedPreferences("widget_spending", MODE_PRIVATE) }
     private val categories = listOf("Food", "Travel", "Shopping", "Bills", "Other")
     private val dark get() = (resources.configuration.uiMode and 0x30) == 0x20
@@ -30,7 +31,7 @@ class SpendingActivity : Activity() {
     private val fg get() = if (dark) Color.rgb(246,247,251) else Color.rgb(27,31,42)
     private val muted get() = if (dark) Color.rgb(170,180,198) else Color.rgb(105,113,128)
     private val accent = Color.rgb(36,151,116)
-    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); render() }
+    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); render(); if (intent.getBooleanExtra(EXTRA_OPEN_ADD_EXPENSE, false)) { intent.removeExtra(EXTRA_OPEN_ADD_EXPENSE); window.decorView.post { addExpense() } } }
     private fun transactions(): JSONArray = try { JSONArray(prefs.getString("transactions", "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
     private fun budget(): Long = prefs.getString("budget", "30000")?.toLongOrNull() ?: 30000L
     private fun total(): Long { var sum=0L; val a=transactions(); for(i in 0 until a.length()) sum += a.optJSONObject(i)?.optLong("amount",0) ?: 0; return sum }
