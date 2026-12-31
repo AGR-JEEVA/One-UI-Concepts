@@ -12,6 +12,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 import java.time.LocalDateTime
@@ -52,6 +53,12 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
+        val appMark = ImageView(this).apply {
+            setImageResource(R.drawable.ic_brand_mark)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "ONE UI CONCEPTS app icon"
+        }
+        top.addView(appMark, LinearLayout.LayoutParams(dp(58), dp(58)).apply { marginEnd = dp(14) })
         val brand = column()
         brand.addView(label("ONE UI CONCEPTS", 11f, accent, true))
         brand.addView(label("Your widgets", 28f, textColor, true))
