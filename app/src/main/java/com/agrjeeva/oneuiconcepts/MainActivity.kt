@@ -247,6 +247,88 @@ class MainActivity : Activity() {
         root.addView(refresh)
     }
 
+
+    private fun buildEditorPage(root: LinearLayout) {
+        val tasks = editSection == "tasks"
+        buildHeader(root, "WIDGET CONTENT", if (tasks) "My Tasks" else "Spending", "Make the widget feel like yours")
+        root.addView(space(18))
+        val prefs = getSharedPreferences(if (tasks) "widget_tasks" else "widget_spending", MODE_PRIVATE)
+        val panel = card(cardColor, 24)
+        panel.addView(label(if (tasks) "YOUR CHECKLIST" else "MONTHLY SUMMARY", 11f, accent, true))
+        panel.addView(space(8))
+        panel.addView(label(if (tasks) "Edit the two items shown on your widget." else "Enter the amount you want displayed.", 14f, subColor))
+        panel.addView(space(16))
+        val firstValue = if (tasks) prefs.getString("task_one_text", "Review priorities") ?: "Review priorities" else prefs.getString("amount", "12450") ?: "12450"
+        val secondValue = if (tasks) prefs.getString("task_two_text", "Plan the day") ?: "Plan the day" else prefs.getString("note", "Total spending · Personal") ?: "Total spending · Personal"
+        val first = editorField(if (tasks) "Task 1" else "Amount in INR", firstValue, if (tasks) "e.g. Review priorities" else "e.g. 12450", if (tasks) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES else InputType.TYPE_CLASS_NUMBER)
+        val second = editorField(if (tasks) "Task 2" else "Subtitle", secondValue, if (tasks) "e.g. Plan the day" else "e.g. Total spending · Personal", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
+        panel.addView(first)
+        panel.addView(space(12))
+        panel.addView(second)
+        root.addView(panel)
+        root.addView(space(14))
+        val save = actionButton("Save changes", accent, Color.WHITE)
+        save.setOnClickListener {
+            val a = first.text.toString().trim()
+            val b = second.text.toString().trim()
+            if (a.isBlank() || b.isBlank()) {
+                android.widget.Toast.makeText(this, "Please fill in both fields.", android.widget.Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if (tasks) {
+                prefs.edit().putString("task_one_text", a).putString("task_two_text", b).apply()
+                refreshProvider(TasksWidgetReceiver::class.java)
+            } else {
+                val digits = a.filter { it.isDigit() }
+                if (digits.isEmpty()) {
+                    android.widget.Toast.makeText(this, "Enter a valid amount in rupees.", android.widget.Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                prefs.edit().putString("amount", digits).putString("note", b).apply()
+                refreshProvider(SpendingWidgetReceiver::class.java)
+            }
+            android.widget.Toast.makeText(this, "Widget content saved", android.widget.Toast.LENGTH_SHORT).show()
+            activeTab = TAB_WIDGETS
+            renderScreen()
+        }
+        root.addView(save)
+        root.addView(space(9))
+        val back = actionButton("Back to widgets", softColor, textColor)
+        back.setOnClickListener { activeTab = TAB_WIDGETS; renderScreen() }
+        root.addView(back)
+        root.addView(space(14))
+        root.addView(infoCard("TIP", if (tasks) "Tap either task on the home-screen widget to mark it complete." else "This is a manual display amount; it is not connected to your bank or payment apps.", "i", null))
+    }
+
+    private fun editorField(title: String, value: String, hint: String, inputType: Int): EditText {
+        val wrapper = column()
+        wrapper.addView(label(title, 13f, textColor, true))
+        wrapper.addView(space(6))
+        val field = EditText(this).apply {
+            setText(value)
+            this.hint = hint
+            this.inputType = inputType
+            textSize = 16f
+            setTextColor(textColor)
+            setHintTextColor(subColor)
+            setPadding(dp(14), dp(12), dp(14), dp(12))
+            background = rounded(softColor, 14)
+            minHeight = dp(52)
+            singleLine = true
+        }
+        wrapper.addView(field)
+        return field
+    }
+
+    private fun refreshProvider(provider: Class<out android.content.BroadcastReceiver>) {
+        val manager = AppWidgetManager.getInstance(this)
+        val ids = manager.getAppWidgetIds(ComponentName(this, provider))
+        if (ids.isNotEmpty()) sendBroadcast(Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).apply {
+            component = ComponentName(this@MainActivity, provider)
+            putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+        })
+    }
+
     private fun buildAboutPage(root: LinearLayout) {
         buildHeader(root, "ABOUT", "ONE UI CONCEPTS", "Thoughtful widgets for your Galaxy")
         root.addView(space(22))
