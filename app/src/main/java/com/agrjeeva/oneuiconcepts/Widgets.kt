@@ -395,8 +395,18 @@ class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
             views.setViewVisibility(R.id.bubble_clock_art, android.view.View.VISIBLE)
             val options = manager.getAppWidgetOptions(id)
             val density = context.resources.displayMetrics.density
-            val widthPx = (options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250) * density).toInt()
-            val heightPx = (options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110) * density).toInt()
+            // Samsung launchers may report the resized cell bounds in MAX dimensions.
+            // Prefer those bounds so the artwork fills the selected widget area.
+            val widthDp = options.getInt(
+                AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH,
+                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
+            ).coerceAtLeast(160)
+            val heightDp = options.getInt(
+                AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,
+                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
+            ).coerceAtLeast(72)
+            val widthPx = (widthDp * density).toInt()
+            val heightPx = (heightDp * density).toInt()
             views.setImageViewBitmap(R.id.bubble_clock_art, bubbleClockBitmap(context, digits, widthPx, heightPx))
             manager.updateAppWidget(id, views)
         }
