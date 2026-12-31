@@ -321,6 +321,23 @@ private fun bubbleDigitPath(digit: Char): Path {
     return p
 }
 
+private fun bubbleDigitHighlightPath(digit: Char): Path {
+    val p = Path()
+    when (digit) {
+        '0' -> { p.moveTo(17f, 42f); p.cubicTo(19f, 20f, 32f, 12f, 49f, 13f) }
+        '1' -> { p.moveTo(17f, 43f); p.cubicTo(30f, 37f, 43f, 23f, 56f, 12f) }
+        '2' -> { p.moveTo(22f, 32f); p.cubicTo(26f, 15f, 43f, 10f, 58f, 16f) }
+        '3' -> { p.moveTo(22f, 24f); p.cubicTo(37f, 11f, 61f, 10f, 73f, 24f) }
+        '4' -> { p.moveTo(57f, 19f); p.cubicTo(45f, 38f, 29f, 62f, 20f, 79f) }
+        '5' -> { p.moveTo(75f, 17f); p.lineTo(36f, 17f); p.lineTo(31f, 49f) }
+        '6' -> { p.moveTo(69f, 17f); p.cubicTo(46f, 10f, 27f, 29f, 20f, 55f) }
+        '7' -> { p.moveTo(20f, 19f); p.lineTo(77f, 19f) }
+        '8' -> { p.moveTo(25f, 29f); p.cubicTo(29f, 13f, 47f, 10f, 62f, 16f) }
+        '9' -> { p.moveTo(69f, 22f); p.cubicTo(56f, 11f, 36f, 13f, 25f, 27f) }
+    }
+    return p
+}
+
 private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, heightPx: Int): Bitmap {
     val prefs = context.getSharedPreferences(CLOCK_PREFS, Context.MODE_PRIVATE)
     val palette = clockPalette(prefs.getString(CLOCK_PALETTE, "ocean") ?: "ocean")
@@ -369,6 +386,23 @@ private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, he
         canvas.drawPath(path, outline)
         fills.color = palette.fills[index]
         canvas.drawPath(path, fills)
+
+        // A restrained highlight stroke gives each rounded glyph a soft, inflated finish.
+        val highlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 7f
+            strokeCap = Paint.Cap.ROUND
+            strokeJoin = Paint.Join.ROUND
+            color = android.graphics.Color.WHITE
+            alpha = 105
+        }
+        val highlightPath = bubbleDigitHighlightPath(digit).apply {
+            transform(android.graphics.Matrix().apply {
+                setScale(1.30f, 1.25f)
+                postTranslate(x, y)
+            })
+        }
+        canvas.drawPath(highlightPath, highlight)
     }
     canvas.restore()
     return bitmap
