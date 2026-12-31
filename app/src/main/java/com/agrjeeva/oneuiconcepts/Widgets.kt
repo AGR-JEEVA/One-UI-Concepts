@@ -49,6 +49,7 @@ private fun render(
         views.setViewVisibility(R.id.task_one, android.view.View.GONE)
         views.setViewVisibility(R.id.task_two, android.view.View.GONE)
         views.setViewVisibility(R.id.spending_stats, android.view.View.GONE)
+        views.setViewVisibility(R.id.spending_insight_row, android.view.View.GONE)
         views.setViewVisibility(R.id.spending_progress, android.view.View.GONE)
         views.setViewVisibility(R.id.spending_add, android.view.View.GONE)
         views.setInt(R.id.widget_card_root, "setBackgroundResource", background)
@@ -149,6 +150,28 @@ class TasksWidgetReceiver : AdaptiveWidgetProvider() {
     }
 }
 
+private fun spendingDonut(context: Context, values: List<Long>): Bitmap {
+    val size=(52f*context.resources.displayMetrics.density).toInt().coerceAtLeast(52)
+    val bitmap=Bitmap.createBitmap(size,size,Bitmap.Config.ARGB_8888)
+    val canvas=Canvas(bitmap)
+    val colors=intArrayOf(0xFF65C7A5.toInt(),0xFF7EA6E8.toInt(),0xFFC19AE8.toInt(),0xFFE4B66D.toInt(),0xFF8E9AA9.toInt())
+    val total=values.sum().coerceAtLeast(1L).toFloat()
+    val stroke=size*0.19f
+    val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply { style=Paint.Style.STROKE; strokeWidth=stroke; strokeCap=Paint.Cap.BUTT }
+    val inset=stroke/2f+1f
+    val bounds=android.graphics.RectF(inset,inset,size-inset,size-inset)
+    var angle=-90f
+    values.forEachIndexed { index,value ->
+        if(value>0L) {
+            val sweep=(value.toFloat()/total)*360f
+            paint.color=colors[index.coerceAtMost(colors.lastIndex)]
+            canvas.drawArc(bounds,angle,sweep,false,paint)
+            angle+=sweep
+        }
+    }
+    return bitmap
+}
+
 class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val prefs = context.getSharedPreferences("widget_spending", Context.MODE_PRIVATE)
@@ -187,6 +210,7 @@ class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
             views.setTextViewText(R.id.widget_main, main)
             views.setTextViewText(R.id.widget_detail, "Spent so far")
             views.setTextViewText(R.id.spending_stats, stats)
+            views.setImageViewBitmap(R.id.spending_chart, spendingDonut(context, categoryTotals.values.toList()))
             views.setProgressBar(R.id.spending_progress, 100, pct, false)
             views.setTextViewText(R.id.widget_footer, insight)
             views.setViewVisibility(R.id.widget_title, android.view.View.VISIBLE)
@@ -197,6 +221,7 @@ class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
             views.setViewVisibility(R.id.task_two, android.view.View.GONE)
             views.setViewVisibility(R.id.bubble_clock_art, android.view.View.GONE)
             views.setViewVisibility(R.id.spending_stats, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.spending_insight_row, android.view.View.VISIBLE)
             views.setViewVisibility(R.id.spending_progress, android.view.View.VISIBLE)
             views.setViewVisibility(R.id.spending_add, android.view.View.VISIBLE)
             // Use literal colours so launcher wallpaper palettes cannot recolour this card.
