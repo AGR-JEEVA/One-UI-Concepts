@@ -176,8 +176,8 @@ class MainActivity : Activity() {
             editSection = "tasks"; activeTab = TAB_EDIT; renderScreen()
         })
         root.addView(space(10))
-        root.addView(widgetTile("₹", "Spending", "Set the amount and monthly note", "EDIT", green) {
-            editSection = "spending"; activeTab = TAB_EDIT; renderScreen()
+        root.addView(widgetTile("₹", "Spending", "Track budget, expenses and categories", "OPEN", green) {
+            startActivity(Intent(this, SpendingActivity::class.java))
         })
         root.addView(space(10))
         root.addView(widgetTile("12", "Bubble Clock", "Colourful digital clock display", "4 × 2", teal) {
