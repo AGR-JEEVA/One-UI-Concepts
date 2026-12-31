@@ -2,7 +2,7 @@
 <resources>
     <color name="widget_weather_bg">#17466F</color>
     <color name="widget_tasks_bg">#252B33</color>
-    <color name="widget_spending_bg">#104B3A</color>
+    <color name="widget_spending_bg">#191C22</color>
     <color name="widget_clock_bg">#203B55</color>
     <color name="widget_text_primary">#FFF7F9FC</color>
     <color name="widget_text_secondary">#D7E0E9</color>
@@ -10,4 +10,10 @@
     <color name="widget_tasks_secondary">#C2CCD7</color>
     <color name="widget_clock_text">#FFF7F9FC</color>
     <color name="widget_clock_secondary">#C8D8E8</color>
+    <color name="spending_text_primary">#FFF2F4F7</color>
+    <color name="spending_text_secondary">#FFB2BAC5</color>
+    <color name="spending_action_bg">#FF303640</color>
+    <color name="spending_action_text">#FFF2F4F7</color>
+    <color name="spending_progress_fill">#FFD7DCE3</color>
+    <color name="spending_progress_track">#FF414852</color>
 </resources>
