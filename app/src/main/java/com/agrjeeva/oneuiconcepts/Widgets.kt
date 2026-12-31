@@ -165,17 +165,24 @@ private fun renderWeather(context: Context, manager: AppWidgetManager, ids: IntA
         R.color.widget_text_primary, R.color.widget_text_secondary)
 }
 
-private fun refreshChennaiWeather(context: Context, manager: AppWidgetManager, ids: IntArray) {
+private fun refreshChennaiWeather(
+    context: Context,
+    manager: AppWidgetManager,
+    ids: IntArray,
+    pendingResult: android.content.BroadcastReceiver.PendingResult
+) {
     renderWeather(context, manager, ids)
     thread(name = "ChennaiWeatherRefresh") {
         try {
             val fresh = fetchChennaiWeather()
             saveWeather(context, fresh)
+            val currentIds = manager.getAppWidgetIds(ComponentName(context, WeatherWidgetReceiver::class.java))
+            if (currentIds.isNotEmpty()) renderWeather(context, manager, currentIds)
         } catch (_: Exception) {
             // Keep the last successful observation visible when the network is unavailable.
+        } finally {
+            pendingResult.finish()
         }
-        val currentIds = manager.getAppWidgetIds(ComponentName(context, WeatherWidgetReceiver::class.java))
-        if (currentIds.isNotEmpty()) renderWeather(context, manager, currentIds)
     }
 }
 
@@ -237,8 +244,9 @@ abstract class AdaptiveWidgetProvider : AppWidgetProvider() {
 }
 
 class WeatherWidgetReceiver : AdaptiveWidgetProvider() {
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
-        refreshChennaiWeather(context, manager, ids)
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        refreshChennaiWeather(context, manager, ids, goAsync())
+    }
 }
 
 class TasksWidgetReceiver : AdaptiveWidgetProvider() {
