@@ -11,8 +11,8 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import java.time.LocalDateTime
@@ -22,148 +22,357 @@ import java.util.Locale
 class MainActivity : Activity() {
     companion object {
         const val EXTRA_OPEN_CLOCK_STUDIO = "open_clock_studio"
+        private const val TAB_WIDGETS = 0
+        private const val TAB_THEMES = 1
+        private const val TAB_ABOUT = 2
     }
 
+    private var activeTab = TAB_WIDGETS
+    private var darkMode = false
+    private var pageRoot: LinearLayout? = null
+    private var pageScroll: ScrollView? = null
+
     private val ink = Color.rgb(27, 31, 42)
-    private val muted = Color.rgb(103, 111, 126)
-    private val surface = Color.rgb(255, 255, 255)
-    private val page = Color.rgb(244, 246, 250)
-    private val accent = Color.rgb(68, 91, 173)
+    private val muted = Color.rgb(105, 113, 128)
+    private val accent = Color.rgb(79, 105, 218)
+    private val purple = Color.rgb(135, 91, 232)
+    private val teal = Color.rgb(0, 160, 157)
+    private val blue = Color.rgb(50, 125, 207)
+    private val green = Color.rgb(36, 151, 116)
+
+    private val pageColor get() = if (darkMode) Color.rgb(12, 15, 24) else Color.rgb(244, 246, 251)
+    private val cardColor get() = if (darkMode) Color.rgb(27, 32, 46) else Color.WHITE
+    private val textColor get() = if (darkMode) Color.rgb(246, 247, 251) else ink
+    private val subColor get() = if (darkMode) Color.rgb(170, 180, 198) else muted
+    private val softColor get() = if (darkMode) Color.rgb(42, 49, 69) else Color.rgb(232, 236, 247)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val dark = (resources.configuration.uiMode and 0x30) == 0x20
-        val pageColor = if (dark) Color.rgb(18, 20, 27) else page
-        val cardColor = if (dark) Color.rgb(34, 38, 49) else surface
-        val textColor = if (dark) Color.rgb(245, 246, 250) else ink
-        val subColor = if (dark) Color.rgb(181, 188, 201) else muted
-
-        val scroll = ScrollView(this).apply {
-            setFillViewport(true)
-            setBackgroundColor(pageColor)
-            clipToPadding = false
-        }
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(22), dp(20), dp(30))
-        }
-        scroll.addView(root)
-
-        val top = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-        }
-        val appMark = ImageView(this).apply {
-            setImageResource(R.drawable.ic_brand_mark)
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            contentDescription = "ONE UI CONCEPTS app icon"
-        }
-        top.addView(appMark, LinearLayout.LayoutParams(dp(58), dp(58)).apply { marginEnd = dp(14) })
-        val brand = column()
-        brand.addView(label("ONE UI CONCEPTS", 11f, accent, true))
-        brand.addView(label("Your widgets", 28f, textColor, true))
-        brand.addView(label("A calmer home-screen experience", 14f, subColor))
-        top.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
-        top.addView(pill("BETA", if (dark) Color.rgb(61, 67, 91) else Color.rgb(229, 233, 250), accent))
-        root.addView(top)
-        root.addView(space(22))
-
-        val clockCard = card(if (dark) Color.rgb(43, 53, 83) else Color.rgb(222, 229, 250), 22)
-        clockCard.addView(label("CLOCK STUDIO", 11f, if (dark) Color.rgb(211, 220, 255) else Color.rgb(69, 83, 143), true))
-        clockCard.addView(space(10))
-        val clockPrefs = getSharedPreferences("bubble_clock_settings", MODE_PRIVATE)
-        val is24Hour = clockPrefs.getBoolean("24_hour", false)
-        val timePattern = if (is24Hour) "HH\nmm" else "hh\nmm"
-        val time = LocalDateTime.now().format(DateTimeFormatter.ofPattern(timePattern, Locale.getDefault()))
-        val clockPreview = label(time, 40f, if (dark) Color.WHITE else Color.rgb(30, 43, 78), true)
-        clockPreview.typeface = Typeface.create("sans-serif-rounded", Typeface.BOLD)
-        clockPreview.letterSpacing = -0.025f
-        clockCard.addView(clockPreview)
-        clockCard.addView(label(LocalDateTime.now().format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault())), 14f,
-            if (dark) Color.rgb(225, 230, 246) else Color.rgb(67, 78, 111)))
-        clockCard.addView(space(16))
-        clockCard.addView(label("Pixel-inspired digital bubble clock", 14f,
-            if (dark) Color.rgb(225, 230, 246) else Color.rgb(67, 78, 111)))
-        clockCard.addView(space(12))
-        val clockButton = actionButton("Open Clock Studio", accent, Color.WHITE)
-        clockButton.setOnClickListener { showClockInfo() }
-        clockCard.addView(clockButton)
-        root.addView(clockCard)
-
-        root.addView(space(22))
-        root.addView(label("YOUR WIDGETS", 12f, subColor, true))
-        root.addView(space(10))
-        root.addView(widgetCard(cardColor, textColor, subColor, "☀", "Weather", "Chennai · Live conditions", "Temperature and today's forecast", Color.rgb(48, 119, 183)))
-        root.addView(space(10))
-        root.addView(widgetCard(cardColor, textColor, subColor, "✓", "My Tasks", "Interactive checklist", "Tap a task on your home screen to complete it", Color.rgb(75, 91, 119)))
-        root.addView(space(10))
-        root.addView(widgetCard(cardColor, textColor, subColor, "₹", "Spending", "Monthly overview", "Demo figures · Personal data connection not configured", Color.rgb(28, 117, 87)))
-
-        root.addView(space(22))
-        val quick = card(cardColor, 18)
-        quick.addView(label("MAKE IT YOURS", 12f, subColor, true))
-        quick.addView(space(6))
-        quick.addView(label("Add widgets to your home screen", 19f, textColor, true))
-        quick.addView(label("Touch and hold an empty area on your Samsung home screen, choose Widgets, then select One UI Concepts.", 14f, subColor))
-        quick.addView(space(12))
-        val refresh = actionButton("Refresh widget previews", if (dark) Color.rgb(67, 79, 123) else Color.rgb(232, 236, 250), if (dark) Color.WHITE else accent)
-        refresh.setOnClickListener { refreshWidgets() }
-        quick.addView(refresh)
-        root.addView(quick)
-        root.addView(space(18))
-        root.addView(label("Designed for Samsung One UI · Version 1.1", 12f, subColor).apply { gravity = Gravity.CENTER })
-        setContentView(scroll)
-        if (intent.getBooleanExtra(EXTRA_OPEN_CLOCK_STUDIO, false)) {
-            intent.removeExtra(EXTRA_OPEN_CLOCK_STUDIO)
-            showClockInfo()
-        }
+        darkMode = (resources.configuration.uiMode and 0x30) == 0x20
+        renderScreen()
+        handleClockStudioIntent(intent)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.getBooleanExtra(EXTRA_OPEN_CLOCK_STUDIO, false)) {
-            intent.removeExtra(EXTRA_OPEN_CLOCK_STUDIO)
+        handleClockStudioIntent(intent)
+    }
+
+    private fun handleClockStudioIntent(source: Intent?) {
+        if (source?.getBooleanExtra(EXTRA_OPEN_CLOCK_STUDIO, false) == true) {
+            source.removeExtra(EXTRA_OPEN_CLOCK_STUDIO)
+            activeTab = TAB_THEMES
+            renderScreen()
             showClockInfo()
         }
     }
 
+    private fun renderScreen() {
+        val scroll = ScrollView(this).apply {
+            setFillViewport(true)
+            isVerticalScrollBarEnabled = false
+            setBackgroundColor(pageColor)
+            clipToPadding = false
+        }
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(22), dp(20), dp(16))
+        }
+        scroll.addView(root)
+        pageRoot = root
+        pageScroll = scroll
+
+        when (activeTab) {
+            TAB_WIDGETS -> buildWidgetsPage(root)
+            TAB_THEMES -> buildThemesPage(root)
+            else -> buildAboutPage(root)
+        }
+
+        root.addView(space(20))
+        root.addView(buildBottomNavigation())
+        setContentView(scroll)
+    }
+
+    private fun buildHeader(root: LinearLayout, eyebrow: String, heading: String, subtitle: String) {
+        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val logo = ImageView(this).apply {
+            setImageResource(R.drawable.ic_brand_mark)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "ONE UI CONCEPTS"
+        }
+        top.addView(logo, LinearLayout.LayoutParams(dp(54), dp(54)).apply { marginEnd = dp(13) })
+        val words = column()
+        words.addView(label(eyebrow.uppercase(Locale.getDefault()), 10f, accent, true))
+        words.addView(label(heading, 26f, textColor, true))
+        words.addView(label(subtitle, 13f, subColor))
+        top.addView(words, LinearLayout.LayoutParams(0, -2, 1f))
+        top.addView(pill("BETA", if (darkMode) Color.rgb(49, 58, 91) else Color.rgb(228, 234, 255), if (darkMode) Color.rgb(174, 190, 255) else accent))
+        root.addView(top)
+    }
+
+    private fun buildWidgetsPage(root: LinearLayout) {
+        buildHeader(root, "ONE UI CONCEPTS", "Your widgets", "A calmer home-screen experience")
+        root.addView(space(22))
+
+        val hero = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(20), dp(20), dp(20))
+            background = gradient(intArrayOf(Color.rgb(30, 54, 112), Color.rgb(81, 65, 166), Color.rgb(30, 133, 178)), 26)
+        }
+        val heroTop = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val heroWords = column()
+        heroWords.addView(label("FEATURED WIDGET", 10f, Color.rgb(204, 220, 255), true))
+        heroWords.addView(label("Bubble Clock", 22f, Color.WHITE, true))
+        heroWords.addView(label("A playful take on time.", 13f, Color.rgb(226, 233, 255)))
+        heroTop.addView(heroWords, LinearLayout.LayoutParams(0, -2, 1f))
+        val prefs = getSharedPreferences("bubble_clock_settings", MODE_PRIVATE)
+        val pattern = if (prefs.getBoolean("24_hour", false)) "HH:mm" else "hh:mm"
+        val clock = LocalDateTime.now().format(DateTimeFormatter.ofPattern(pattern, Locale.getDefault()))
+        val clockText = label(clock, 27f, Color.WHITE, true).apply {
+            typeface = Typeface.create("sans-serif-rounded", Typeface.BOLD)
+            gravity = Gravity.CENTER
+            background = rounded(Color.argb(45, 255, 255, 255), 18)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+        }
+        heroTop.addView(clockText, LinearLayout.LayoutParams(dp(112), dp(78)))
+        hero.addView(heroTop)
+        hero.addView(space(16))
+        val heroActions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val customise = actionButton("Customise clock", Color.WHITE, Color.rgb(49, 65, 135))
+        customise.setOnClickListener { activeTab = TAB_THEMES; renderScreen() }
+        heroActions.addView(customise, LinearLayout.LayoutParams(0, dp(46), 1f))
+        val preview = actionButton("Preview", Color.argb(42, 255, 255, 255), Color.WHITE)
+        preview.setOnClickListener { showClockInfo() }
+        heroActions.addView(preview, LinearLayout.LayoutParams(0, dp(46), 1f).apply { marginStart = dp(8) })
+        hero.addView(heroActions)
+        root.addView(hero)
+
+        root.addView(space(24))
+        val section = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        section.addView(label("Explore widgets", 20f, textColor, true), LinearLayout.LayoutParams(0, -2, 1f))
+        section.addView(label("4 available", 12f, subColor, true))
+        root.addView(section)
+        root.addView(space(12))
+
+        root.addView(widgetTile("☀", "Weather", "Live conditions · Chennai", "4 × 2", blue) {
+            launchWidgetPicker()
+        })
+        root.addView(space(10))
+        root.addView(widgetTile("✓", "My Tasks", "A simple interactive checklist", "4 × 2", purple) {
+            launchWidgetPicker()
+        })
+        root.addView(space(10))
+        root.addView(widgetTile("₹", "Spending", "Monthly spending overview · Demo data", "4 × 2", green) {
+            launchWidgetPicker()
+        })
+        root.addView(space(10))
+        root.addView(widgetTile("12", "Bubble Clock", "Colourful digital clock display", "4 × 2", teal) {
+            activeTab = TAB_THEMES
+            renderScreen()
+        })
+
+        root.addView(space(20))
+        val tip = infoCard("ADD TO HOME SCREEN", "Touch and hold an empty area on your home screen, open Widgets, then find ONE UI CONCEPTS.", "＋") {
+            launchWidgetPicker()
+        }
+        root.addView(tip)
+        root.addView(space(12))
+        val refresh = actionButton("Refresh installed widgets", softColor, if (darkMode) Color.WHITE else accent)
+        refresh.setOnClickListener { refreshWidgets() }
+        root.addView(refresh)
+    }
+
+    private fun buildThemesPage(root: LinearLayout) {
+        buildHeader(root, "PERSONALISE", "Make it yours", "Tune the look of your widgets")
+        root.addView(space(22))
+
+        val prefs = getSharedPreferences("bubble_clock_settings", MODE_PRIVATE)
+        val selected = prefs.getString("palette", "ocean") ?: "ocean"
+        val themeCard = card(cardColor, 22)
+        themeCard.addView(label("CLOCK COLOUR", 11f, subColor, true))
+        themeCard.addView(space(8))
+        themeCard.addView(label("Choose a palette", 19f, textColor, true))
+        themeCard.addView(label("Your choice updates the Bubble Clock widget.", 13f, subColor))
+        themeCard.addView(space(16))
+        val palettes = listOf(
+            Triple("Ocean", "ocean", intArrayOf(Color.rgb(0, 205, 201), Color.rgb(26, 93, 168))),
+            Triple("Sunset", "sunset", intArrayOf(Color.rgb(255, 139, 113), Color.rgb(218, 72, 121))),
+            Triple("Lavender", "lavender", intArrayOf(Color.rgb(190, 163, 255), Color.rgb(104, 113, 219))),
+            Triple("Mint", "mint", intArrayOf(Color.rgb(124, 226, 187), Color.rgb(18, 147, 139))),
+            Triple("Mono", "mono", intArrayOf(Color.rgb(224, 231, 242), Color.rgb(102, 116, 140)))
+        )
+        palettes.forEach { item ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(5), 0, dp(5)) }
+            val swatch = View(this).apply { background = gradient(item.third, 14) }
+            row.addView(swatch, LinearLayout.LayoutParams(dp(48), dp(42)))
+            val name = label(item.first, 15f, textColor, true)
+            row.addView(name, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(13) })
+            val isChosen = selected == item.second
+            val select = actionButton(if (isChosen) "Selected" else "Apply",
+                if (isChosen) (if (darkMode) Color.rgb(51, 77, 92) else Color.rgb(222, 245, 240)) else softColor,
+                if (isChosen) teal else textColor)
+            select.setOnClickListener {
+                prefs.edit().putString("palette", item.second).apply()
+                refreshClockWidget()
+                renderScreen()
+            }
+            row.addView(select, LinearLayout.LayoutParams(dp(102), dp(42)))
+            themeCard.addView(row)
+        }
+        root.addView(themeCard)
+        root.addView(space(14))
+
+        val timeCard = card(cardColor, 22)
+        timeCard.addView(label("TIME FORMAT", 11f, subColor, true))
+        timeCard.addView(space(8))
+        timeCard.addView(label("Choose your clock style", 19f, textColor, true))
+        timeCard.addView(label("Switch between 12-hour and 24-hour display.", 13f, subColor))
+        timeCard.addView(space(14))
+        val is24 = prefs.getBoolean("24_hour", false)
+        val timeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val twelve = actionButton("12-hour", if (!is24) accent else softColor, if (!is24) Color.WHITE else textColor)
+        val twentyFour = actionButton("24-hour", if (is24) accent else softColor, if (is24) Color.WHITE else textColor)
+        twelve.setOnClickListener { prefs.edit().putBoolean("24_hour", false).apply(); refreshClockWidget(); renderScreen() }
+        twentyFour.setOnClickListener { prefs.edit().putBoolean("24_hour", true).apply(); refreshClockWidget(); renderScreen() }
+        timeRow.addView(twelve, LinearLayout.LayoutParams(0, dp(48), 1f))
+        timeRow.addView(twentyFour, LinearLayout.LayoutParams(0, dp(48), 1f).apply { marginStart = dp(9) })
+        timeCard.addView(timeRow)
+        root.addView(timeCard)
+        root.addView(space(14))
+
+        val refresh = actionButton("Refresh all widgets", softColor, if (darkMode) Color.WHITE else accent)
+        refresh.setOnClickListener { refreshWidgets() }
+        root.addView(refresh)
+    }
+
+    private fun buildAboutPage(root: LinearLayout) {
+        buildHeader(root, "ABOUT", "ONE UI CONCEPTS", "Thoughtful widgets for your Galaxy")
+        root.addView(space(22))
+        val brandCard = card(cardColor, 24)
+        val logo = ImageView(this).apply { setImageResource(R.drawable.ic_brand_mark); scaleType = ImageView.ScaleType.FIT_CENTER }
+        brandCard.addView(logo, LinearLayout.LayoutParams(dp(92), dp(92)).apply { gravity = Gravity.CENTER_HORIZONTAL })
+        brandCard.addView(space(12))
+        brandCard.addView(label("ONE UI CONCEPTS", 20f, textColor, true).apply { gravity = Gravity.CENTER })
+        brandCard.addView(label("A collection of practical and expressive home-screen widgets.", 14f, subColor).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER })
+        root.addView(brandCard)
+        root.addView(space(14))
+        root.addView(infoCard("BUILT FOR ONE UI", "Designed with Samsung-style spacing, rounded surfaces and adaptive light or dark appearance.", "✦", null))
+        root.addView(space(10))
+        root.addView(infoCard("WIDGET COLLECTION", "Bubble Clock · Weather · My Tasks · Spending", "▦", null))
+        root.addView(space(10))
+        root.addView(infoCard("DATA NOTE", "Weather uses live Open-Meteo forecast data for Chennai. Spending currently displays sample figures.", "i", null))
+        root.addView(space(18))
+        root.addView(label("ONE UI CONCEPTS · Version 1.1", 12f, subColor).apply { gravity = Gravity.CENTER })
+    }
+
+    private fun buildBottomNavigation(): View {
+        val bar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            setPadding(dp(8), dp(8), dp(8), dp(8))
+            background = rounded(cardColor, 22)
+        }
+        val entries = listOf(Triple("▦", "Widgets", TAB_WIDGETS), Triple("◉", "Themes", TAB_THEMES), Triple("ⓘ", "About", TAB_ABOUT))
+        entries.forEach { entry ->
+            val chosen = activeTab == entry.third
+            val item = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER
+                setPadding(dp(8), dp(8), dp(8), dp(8))
+                background = if (chosen) rounded(if (darkMode) Color.rgb(49, 57, 86) else Color.rgb(231, 236, 255), 17) else null
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { activeTab = entry.third; renderScreen() }
+            }
+            item.addView(label(entry.first, 21f, if (chosen) (if (darkMode) Color.rgb(180, 194, 255) else accent) else subColor, true).apply { gravity = Gravity.CENTER })
+            item.addView(label(entry.second, 11f, if (chosen) textColor else subColor, chosen).apply { gravity = Gravity.CENTER })
+            bar.addView(item, LinearLayout.LayoutParams(0, dp(62), 1f))
+        }
+        return bar
+    }
+
+    private fun widgetTile(symbol: String, title: String, detail: String, size: String, tint: Int, action: () -> Unit): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(13), dp(14), dp(13))
+            background = rounded(cardColor, 20)
+            isClickable = true
+            isFocusable = true
+            setOnClickListener { action() }
+        }
+        val icon = TextView(this).apply {
+            text = symbol
+            textSize = if (symbol.length > 1) 17f else 22f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            background = gradient(intArrayOf(tint, blend(tint, Color.BLACK, 0.22f)), 15)
+        }
+        row.addView(icon, LinearLayout.LayoutParams(dp(48), dp(48)))
+        val words = column().apply { setPadding(dp(13), 0, dp(6), 0) }
+        words.addView(label(title, 16f, textColor, true))
+        words.addView(label(detail, 12f, subColor))
+        row.addView(words, LinearLayout.LayoutParams(0, -2, 1f))
+        val meta = column().apply { gravity = Gravity.END or Gravity.CENTER_VERTICAL }
+        meta.addView(pill(size, softColor, subColor))
+        meta.addView(label("›", 23f, subColor).apply { gravity = Gravity.END })
+        row.addView(meta)
+        return row
+    }
+
+    private fun infoCard(title: String, detail: String, symbol: String, action: (() -> Unit)?): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(16), dp(16), dp(16))
+            background = rounded(cardColor, 20)
+            if (action != null) {
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { action() }
+            }
+        }
+        row.addView(label(symbol, 22f, accent, true), LinearLayout.LayoutParams(dp(38), -2))
+        val words = column()
+        words.addView(label(title, 11f, accent, true))
+        words.addView(label(detail, 13f, textColor))
+        row.addView(words, LinearLayout.LayoutParams(0, -2, 1f))
+        return row
+    }
+
     private fun showClockInfo() {
         val prefs = getSharedPreferences("bubble_clock_settings", MODE_PRIVATE)
-        val dialogContent = column().apply { setPadding(dp(20), dp(8), dp(20), dp(8)) }
-        dialogContent.addView(label("DIGIT COLOUR", 12f, muted, true))
-        dialogContent.addView(space(8))
-        val paletteNames = listOf("Ocean", "Sunset", "Lavender", "Mint", "Monochrome")
-        val paletteKeys = listOf("ocean", "sunset", "lavender", "mint", "mono")
-        paletteNames.forEachIndexed { index, name ->
-            val selected = prefs.getString("palette", "ocean") == paletteKeys[index]
-            val button = actionButton(name, if (selected) accent else Color.rgb(235, 238, 246),
-                if (selected) Color.WHITE else ink)
-            button.setOnClickListener {
-                prefs.edit().putString("palette", paletteKeys[index]).apply()
-                refreshClockWidget()
-                showClockInfo()
-            }
-            dialogContent.addView(button)
-            dialogContent.addView(space(5))
+        val content = column().apply { setPadding(dp(18), dp(8), dp(18), dp(8)) }
+        content.addView(label("Choose a colour palette and time format.", 14f, muted))
+        content.addView(space(10))
+        listOf("Ocean" to "ocean", "Sunset" to "sunset", "Lavender" to "lavender", "Mint" to "mint", "Monochrome" to "mono").forEach { item ->
+            val button = actionButton(item.first, if (prefs.getString("palette", "ocean") == item.second) accent else Color.rgb(235, 238, 246),
+                if (prefs.getString("palette", "ocean") == item.second) Color.WHITE else ink)
+            button.setOnClickListener { prefs.edit().putString("palette", item.second).apply(); refreshClockWidget(); showClockInfo() }
+            content.addView(button)
+            content.addView(space(5))
         }
-        dialogContent.addView(space(6))
-        dialogContent.addView(label("TIME FORMAT", 12f, muted, true))
-        dialogContent.addView(space(6))
-        val formatRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val is24 = prefs.getBoolean("24_hour", false)
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val twelve = actionButton("12-hour", if (!is24) accent else Color.rgb(235, 238, 246), if (!is24) Color.WHITE else ink)
         val twentyFour = actionButton("24-hour", if (is24) accent else Color.rgb(235, 238, 246), if (is24) Color.WHITE else ink)
         twelve.setOnClickListener { prefs.edit().putBoolean("24_hour", false).apply(); refreshClockWidget(); showClockInfo() }
         twentyFour.setOnClickListener { prefs.edit().putBoolean("24_hour", true).apply(); refreshClockWidget(); showClockInfo() }
-        formatRow.addView(twelve, LinearLayout.LayoutParams(0, dp(48), 1f))
-        formatRow.addView(twentyFour, LinearLayout.LayoutParams(0, dp(48), 1f))
-        dialogContent.addView(formatRow)
-        android.app.AlertDialog.Builder(this)
-            .setTitle("Clock Studio")
-            .setView(dialogContent)
-            .setPositiveButton("Done", null)
-            .show()
+        row.addView(twelve, LinearLayout.LayoutParams(0, dp(48), 1f))
+        row.addView(twentyFour, LinearLayout.LayoutParams(0, dp(48), 1f).apply { marginStart = dp(8) })
+        content.addView(space(8))
+        content.addView(row)
+        android.app.AlertDialog.Builder(this).setTitle("Clock Studio").setView(content).setPositiveButton("Done", null).show()
+    }
+
+    private fun launchWidgetPicker() {
+        try {
+            startActivity(Intent(AppWidgetManager.ACTION_APPWIDGET_PICK))
+        } catch (_: Exception) {
+            android.widget.Toast.makeText(this, "Add widgets from your home screen: touch and hold, then choose Widgets.", android.widget.Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun refreshClockWidget() {
@@ -178,13 +387,8 @@ class MainActivity : Activity() {
 
     private fun refreshWidgets() {
         val manager = AppWidgetManager.getInstance(this)
-        val providers = listOf(
-            WeatherWidgetReceiver::class.java,
-            TasksWidgetReceiver::class.java,
-            SpendingWidgetReceiver::class.java,
-            BubbleClockWidgetReceiver::class.java
-        )
-        providers.forEach { provider ->
+        listOf(WeatherWidgetReceiver::class.java, TasksWidgetReceiver::class.java,
+            SpendingWidgetReceiver::class.java, BubbleClockWidgetReceiver::class.java).forEach { provider ->
             val ids = manager.getAppWidgetIds(ComponentName(this, provider))
             if (ids.isNotEmpty()) sendBroadcast(Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).apply {
                 component = ComponentName(this@MainActivity, provider)
@@ -194,55 +398,31 @@ class MainActivity : Activity() {
         android.widget.Toast.makeText(this, "Widget refresh requested", android.widget.Toast.LENGTH_SHORT).show()
     }
 
-    private fun widgetCard(bg: Int, fg: Int, secondary: Int, symbol: String, title: String,
-                           status: String, description: String, accentColor: Int): View {
-        val row = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16), dp(14), dp(16), dp(14))
-            background = rounded(bg, 20)
-        }
-        val icon = TextView(this).apply {
-            text = symbol
-            textSize = 22f
-            gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
-            background = rounded(accentColor, 15)
-        }
-        row.addView(icon, LinearLayout.LayoutParams(dp(46), dp(46)))
-        val content = column().apply { setPadding(dp(13), 0, 0, 0) }
-        content.addView(label(title, 17f, fg, true))
-        content.addView(label(status, 13f, accentColor, true))
-        content.addView(label(description, 12f, secondary))
-        row.addView(content, LinearLayout.LayoutParams(0, -2, 1f))
-        return row
-    }
-
     private fun actionButton(text: String, bg: Int, fg: Int) = Button(this).apply {
         this.text = text
-        textSize = 14f
+        textSize = 13f
         typeface = Typeface.DEFAULT_BOLD
         setTextColor(fg)
         isAllCaps = false
-        background = rounded(bg, 16)
+        background = rounded(bg, 15)
         stateListAnimator = null
-        minHeight = dp(48)
-        setPadding(dp(18), dp(8), dp(18), dp(8))
+        minHeight = dp(46)
+        setPadding(dp(12), dp(6), dp(12), dp(6))
     }
 
     private fun pill(text: String, bg: Int, fg: Int) = TextView(this).apply {
         this.text = text
-        textSize = 11f
+        textSize = 10f
         typeface = Typeface.DEFAULT_BOLD
         setTextColor(fg)
         gravity = Gravity.CENTER
-        setPadding(dp(12), dp(7), dp(12), dp(7))
+        setPadding(dp(11), dp(7), dp(11), dp(7))
         background = rounded(bg, 50)
     }
 
     private fun card(color: Int, radius: Int) = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(20), dp(20), dp(20), dp(20))
+        setPadding(dp(18), dp(18), dp(18), dp(18))
         background = rounded(color, radius)
     }
 
@@ -259,5 +439,13 @@ class MainActivity : Activity() {
         setColor(color)
         cornerRadius = dp(radius).toFloat()
     }
+    private fun gradient(colors: IntArray, radius: Int) = GradientDrawable(GradientDrawable.Orientation.TL_BR, colors).apply {
+        cornerRadius = dp(radius).toFloat()
+    }
+    private fun blend(first: Int, second: Int, amount: Float): Int = Color.rgb(
+        (Color.red(first) * (1f - amount) + Color.red(second) * amount).toInt(),
+        (Color.green(first) * (1f - amount) + Color.green(second) * amount).toInt(),
+        (Color.blue(first) * (1f - amount) + Color.blue(second) * amount).toInt()
+    )
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 }
