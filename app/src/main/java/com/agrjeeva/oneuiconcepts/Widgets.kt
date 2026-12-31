@@ -468,6 +468,20 @@ class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
             val widthPx = (widthDp * density).toInt()
             val heightPx = (heightDp * density).toInt()
             views.setImageViewBitmap(R.id.bubble_clock_art, bubbleClockBitmap(context, digits, widthPx, heightPx))
+
+            // Tapping the transparent clock opens this app directly in Clock Studio.
+            val openClockIntent = Intent(context, MainActivity::class.java).apply {
+                action = Intent.ACTION_VIEW
+                putExtra(MainActivity.EXTRA_OPEN_CLOCK_STUDIO, true)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+            val openClockPendingIntent = PendingIntent.getActivity(
+                context,
+                id,
+                openClockIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.widget_card_root, openClockPendingIntent)
             manager.updateAppWidget(id, views)
         }
     }
