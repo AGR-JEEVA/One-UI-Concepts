@@ -11,7 +11,9 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageView
+import android.text.InputType
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -25,9 +27,11 @@ class MainActivity : Activity() {
         private const val TAB_WIDGETS = 0
         private const val TAB_THEMES = 1
         private const val TAB_ABOUT = 2
+        private const val TAB_EDIT = 3
     }
 
     private var activeTab = TAB_WIDGETS
+    private var editSection = "tasks"
     private var darkMode = false
     private var pageRoot: LinearLayout? = null
     private var pageScroll: ScrollView? = null
@@ -86,6 +90,7 @@ class MainActivity : Activity() {
         when (activeTab) {
             TAB_WIDGETS -> buildWidgetsPage(root)
             TAB_THEMES -> buildThemesPage(root)
+            TAB_EDIT -> buildEditorPage(root)
             else -> buildAboutPage(root)
         }
 
@@ -269,7 +274,7 @@ class MainActivity : Activity() {
             setPadding(dp(8), dp(8), dp(8), dp(8))
             background = rounded(cardColor, 22)
         }
-        val entries = listOf(Triple("▦", "Widgets", TAB_WIDGETS), Triple("◉", "Themes", TAB_THEMES), Triple("ⓘ", "About", TAB_ABOUT))
+        val entries = listOf(Triple("▦", "Widgets", TAB_WIDGETS), Triple("◉", "Themes", TAB_THEMES), Triple("✎", "Edit", TAB_EDIT), Triple("ⓘ", "About", TAB_ABOUT))
         entries.forEach { entry ->
             val chosen = activeTab == entry.third
             val item = LinearLayout(this).apply {
