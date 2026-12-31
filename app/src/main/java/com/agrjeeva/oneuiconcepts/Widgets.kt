@@ -317,9 +317,10 @@ private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
     val palette = clockPalette(prefs.getString(CLOCK_PALETTE, "ocean") ?: "ocean")
     val bitmap = Bitmap.createBitmap(640, 440, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
+    // Tighter, staggered placement creates the overlapping Pixel-style bubble composition.
     val positions = arrayOf(
-        Pair(125f, 8f), Pair(345f, 8f),
-        Pair(125f, 205f), Pair(345f, 205f)
+        Pair(112f, 8f), Pair(292f, 8f),
+        Pair(112f, 178f), Pair(292f, 178f)
     )
     val fills = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
