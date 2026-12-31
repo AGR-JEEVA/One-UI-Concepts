@@ -7,15 +7,110 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.concurrent.thread
 
 private const val TASK_PREFS = "widget_tasks"
 private const val TASK_ONE_DONE = "task_one_done"
 private const val TASK_TWO_DONE = "task_two_done"
 private const val ACTION_TOGGLE_TASK = "com.agrjeeva.oneuiconcepts.TOGGLE_TASK"
 private const val EXTRA_TASK_INDEX = "task_index"
+private const val WEATHER_PREFS = "chennai_weather"
+private const val WEATHER_TEMP = "temperature"
+private const val WEATHER_CODE = "weather_code"
+private const val WEATHER_HIGH = "high"
+private const val WEATHER_LOW = "low"
+private const val WEATHER_UPDATED = "updated"
+
+private data class WeatherSnapshot(
+    val temperature: Int,
+    val code: Int,
+    val high: Int,
+    val low: Int
+)
+
+private fun weatherDescription(code: Int): String = when (code) {
+    0 -> "Clear sky"
+    1, 2 -> "Mainly clear"
+    3 -> "Cloudy"
+    45, 48 -> "Fog"
+    51, 53, 55 -> "Drizzle"
+    56, 57 -> "Freezing drizzle"
+    61, 63, 65 -> "Rain"
+    66, 67 -> "Freezing rain"
+    71, 73, 75, 77 -> "Snow"
+    80, 81, 82 -> "Rain showers"
+    85, 86 -> "Snow showers"
+    ಷ್ಟ -> "Thunderstorm"
+    95, 96, 99 -> "Thunderstorm"
+    else -> "Current conditions"
+}
+
+private fun weatherEmoji(code: Int): String = when (code) {
+    0, 1 -> "☀"
+    2 -> "⛅"
+    3, 45, 48 -> "☁"
+    in 51..67, in 80..82 -> "🌧"
+    in 71..77, 85, 86 -> "❄"
+    in 95..99 -> "⛈"
+    else -> "🌤"
+}
+
+private fun fetchChennaiWeather(): WeatherSnapshot {
+    val url = URL(
+        "https://api.open-meteo.com/v1/forecast" +
+            "?latitude=13.0827&longitude=80.2707" +
+            "&current=temperature_2m,weather_code" +
+            "&daily=temperature_2m_max,temperature_2m_min" +
+            "&timezone=Asia%2FKolkata&forecast_days=1"
+    )
+    val connection = (url.openConnection() as HttpURLConnection).apply {
+        requestMethod = "GET"
+        connectTimeout = 10000
+        readTimeout = 10000
+        setRequestProperty("Accept", "application/json")
+    }
+    try {
+        val response = connection.inputStream.bufferedReader().use { it.readText() }
+        val json = JSONObject(response)
+        val current = json.getJSONObject("current")
+        val daily = json.getJSONObject("daily")
+        return WeatherSnapshot(
+            current.getDouble("temperature_2m").toInt(),
+            current.getInt("weather_code"),
+            daily.getJSONArray("temperature_2m_max").getDouble(0).toInt(),
+            daily.getJSONArray("temperature_2m_min").getDouble(0).toInt()
+        )
+    } finally {
+        connection.disconnect()
+    }
+}
+
+private fun saveWeather(context: Context, weather: WeatherSnapshot) {
+    context.getSharedPreferences(WEATHER_PREFS, Context.MODE_PRIVATE).edit()
+        .putInt(WEATHER_TEMP, weather.temperature)
+        .putInt(WEATHER_CODE, weather.code)
+        .putInt(WEATHER_HIGH, weather.high)
+        .putInt(WEATHER_LOW, weather.low)
+        .putLong(WEATHER_UPDATED, System.currentTimeMillis())
+        .apply()
+}
+
+private fun cachedWeather(context: Context): WeatherSnapshot? {
+    val prefs = context.getSharedPreferences(WEATHER_PREFS, Context.MODE_PRIVATE)
+    if (!prefs.contains(WEATHER_TEMP)) return null
+    return WeatherSnapshot(
+        prefs.getInt(WEATHER_TEMP, 0),
+        prefs.getInt(WEATHER_CODE, -1),
+        prefs.getInt(WEATHER_HIGH, 0),
+        prefs.getInt(WEATHER_LOW, 0)
+    )
+}
 
 private fun render(
     context: Context,
@@ -49,21 +144,57 @@ private fun render(
     }
 }
 
+private fun renderWeather(context: Context, manager: AppWidgetManager, ids: IntArray) {
+    val weather = cachedWeather(context)
+    if (weather == null) {
+        render(context, manager, ids, "WEATHER · CHENNAI", "--°", "Fetching current conditions…",
+            "Weather by Open-Meteo", R.drawable.widget_weather_bg, R.color.widget_text_primary,
+            R.color.widget_text_secondary)
+        return
+    }
+    val prefs = context.getSharedPreferences(WEATHER_PREFS, Context.MODE_PRIVATE)
+    val updatedAt = prefs.getLong(WEATHER_UPDATED, 0L)
+    val freshness = if (updatedAt > 0L) {
+        "Updated " + java.text.SimpleDateFormat("h:mm a", Locale.getDefault())
+            .format(java.util.Date(updatedAt))
+    } else "Weather forecast"
+    render(context, manager, ids, "WEATHER · CHENNAI",
+        "${weather.temperature}°  ${weatherEmoji(weather.code)}",
+        "${weatherDescription(weather.code)}  ·  H ${weather.high}°  L ${weather.low}°",
+        "$freshness  ·  Open-Meteo", R.drawable.widget_weather_bg,
+        R.color.widget_text_primary, R.color.widget_text_secondary)
+}
+
+private fun refreshChennaiWeather(context: Context, manager: AppWidgetManager, ids: IntArray) {
+    renderWeather(context, manager, ids)
+    thread(name = "ChennaiWeatherRefresh") {
+        try {
+            val fresh = fetchChennaiWeather()
+            saveWeather(context, fresh)
+        } catch (_: Exception) {
+            // Keep the last successful observation visible when the network is unavailable.
+        }
+        val currentIds = manager.getAppWidgetIds(ComponentName(context, WeatherWidgetReceiver::class.java))
+        if (currentIds.isNotEmpty()) renderWeather(context, manager, currentIds)
+    }
+}
+
 private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArray) {
     val prefs = context.getSharedPreferences(TASK_PREFS, Context.MODE_PRIVATE)
     val oneDone = prefs.getBoolean(TASK_ONE_DONE, false)
     val twoDone = prefs.getBoolean(TASK_TWO_DONE, false)
     val remaining = (if (oneDone) 0 else 1) + (if (twoDone) 0 else 1)
-    val dark = (context.resources.configuration.uiMode and
-        android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
-        android.content.res.Configuration.UI_MODE_NIGHT_YES
     val titleColor = context.getColor(R.color.widget_tasks_text)
     val secondaryColor = context.getColor(R.color.widget_tasks_secondary)
 
     ids.forEach { id ->
         val views = RemoteViews(context.packageName, R.layout.widget_card)
         views.setTextViewText(R.id.widget_title, "MY TASKS")
-        views.setTextViewText(R.id.widget_main, "$remaining tasks remaining")
+        views.setTextViewText(R.id.widget_main, when (remaining) {
+            0 -> "All tasks completed!"
+            1 -> "1 task remaining"
+            else -> "$remaining tasks remaining"
+        })
         views.setTextViewText(R.id.widget_footer, "Today's overview")
         views.setViewVisibility(R.id.widget_detail, android.view.View.GONE)
         views.setViewVisibility(R.id.task_one, android.view.View.VISIBLE)
@@ -107,9 +238,7 @@ abstract class AdaptiveWidgetProvider : AppWidgetProvider() {
 
 class WeatherWidgetReceiver : AdaptiveWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
-        render(context, manager, ids, "WEATHER", "28°  ☀", "Partly cloudy  ·  H 30°  L 22°",
-            "Weather preview", R.drawable.widget_weather_bg, R.color.widget_text_primary,
-            R.color.widget_text_secondary)
+        refreshChennaiWeather(context, manager, ids)
 }
 
 class TasksWidgetReceiver : AdaptiveWidgetProvider() {
