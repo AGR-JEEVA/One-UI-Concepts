@@ -3,7 +3,6 @@ package com.agrjeeva.oneuiconcepts
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
-import android.content.res.Configuration
 import android.widget.RemoteViews
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -21,9 +20,7 @@ private fun render(
     primaryColor: Int,
     secondaryColor: Int
 ) {
-    val darkMode = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-        Configuration.UI_MODE_NIGHT_YES
-    val primary = context.getColor(if (darkMode) primaryColor else primaryColor)
+    val primary = context.getColor(primaryColor)
     val secondary = context.getColor(secondaryColor)
 
     ids.forEach { id ->
@@ -49,15 +46,11 @@ class WeatherWidgetReceiver : AppWidgetProvider() {
 }
 
 class TasksWidgetReceiver : AppWidgetProvider() {
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        val dark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
         render(context, manager, ids, "MY TASKS", "2 tasks remaining",
             "□  Review priorities\n□  Plan the day", "Today's overview",
-            R.drawable.widget_tasks_bg,
-            if (dark) R.color.widget_text_primary else R.color.widget_tasks_text,
-            if (dark) R.color.widget_text_secondary else R.color.widget_tasks_secondary)
-    }
+            R.drawable.widget_tasks_bg, R.color.widget_tasks_text,
+            R.color.widget_tasks_secondary)
 }
 
 class SpendingWidgetReceiver : AppWidgetProvider() {
@@ -73,11 +66,8 @@ class BubbleClockWidgetReceiver : AppWidgetProvider() {
         val now = LocalDateTime.now()
         val time = now.format(DateTimeFormatter.ofPattern("h:mm", Locale.getDefault()))
         val date = now.format(DateTimeFormatter.ofPattern("EEE, d MMM", Locale.getDefault()))
-        val dark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
         render(context, manager, ids, "BUBBLE CLOCK", time, "☀  28°", date,
-            R.drawable.widget_clock_bg,
-            if (dark) R.color.widget_text_primary else R.color.widget_clock_text,
-            if (dark) R.color.widget_text_secondary else R.color.widget_clock_secondary)
+            R.drawable.widget_clock_bg, R.color.widget_clock_text,
+            R.color.widget_clock_secondary)
     }
 }
