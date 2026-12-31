@@ -19,6 +19,10 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 class MainActivity : Activity() {
+    companion object {
+        const val EXTRA_OPEN_CLOCK_STUDIO = "open_clock_studio"
+    }
+
     private val ink = Color.rgb(27, 31, 42)
     private val muted = Color.rgb(103, 111, 126)
     private val surface = Color.rgb(255, 255, 255)
@@ -102,6 +106,19 @@ class MainActivity : Activity() {
         root.addView(space(18))
         root.addView(label("Designed for Samsung One UI · Version 1.1", 12f, subColor).apply { gravity = Gravity.CENTER })
         setContentView(scroll)
+        if (intent.getBooleanExtra(EXTRA_OPEN_CLOCK_STUDIO, false)) {
+            intent.removeExtra(EXTRA_OPEN_CLOCK_STUDIO)
+            showClockInfo()
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_OPEN_CLOCK_STUDIO, false)) {
+            intent.removeExtra(EXTRA_OPEN_CLOCK_STUDIO)
+            showClockInfo()
+        }
     }
 
     private fun showClockInfo() {
