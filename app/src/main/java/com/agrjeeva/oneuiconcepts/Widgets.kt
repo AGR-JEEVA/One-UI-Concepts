@@ -361,16 +361,17 @@ class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
         val date = now.format(DateTimeFormatter.ofPattern("EEE, d MMM", Locale.getDefault()))
         ids.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.widget_card)
-            views.setInt(R.id.widget_card_root, "setBackgroundResource", R.drawable.widget_clock_bg)
+            // Keep the widget fully transparent: only the custom digit artwork is rendered.
+            views.setInt(R.id.widget_card_root, "setBackgroundColor", android.graphics.Color.TRANSPARENT)
+            views.setViewPadding(R.id.widget_card_root, 0, 0, 0, 0)
             views.setViewVisibility(R.id.widget_title, android.view.View.GONE)
             views.setViewVisibility(R.id.widget_main, android.view.View.GONE)
             views.setViewVisibility(R.id.widget_detail, android.view.View.GONE)
             views.setViewVisibility(R.id.task_one, android.view.View.GONE)
             views.setViewVisibility(R.id.task_two, android.view.View.GONE)
+            views.setViewVisibility(R.id.widget_footer, android.view.View.GONE)
             views.setViewVisibility(R.id.bubble_clock_art, android.view.View.VISIBLE)
             views.setImageViewBitmap(R.id.bubble_clock_art, bubbleClockBitmap(context, digits))
-            views.setTextViewText(R.id.widget_footer, date)
-            views.setTextColor(R.id.widget_footer, context.getColor(R.color.widget_clock_secondary))
             manager.updateAppWidget(id, views)
         }
     }
