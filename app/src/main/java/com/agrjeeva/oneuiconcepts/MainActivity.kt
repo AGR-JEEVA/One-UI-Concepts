@@ -60,9 +60,13 @@ class MainActivity : Activity() {
         val clockCard = card(if (dark) Color.rgb(43, 53, 83) else Color.rgb(222, 229, 250), 22)
         clockCard.addView(label("CLOCK STUDIO", 11f, if (dark) Color.rgb(211, 220, 255) else Color.rgb(69, 83, 143), true))
         clockCard.addView(space(10))
-        val time = LocalDateTime.now().format(DateTimeFormatter.ofPattern("hh:mm", Locale.getDefault()))
-        val clockPreview = label(time, 48f, if (dark) Color.WHITE else Color.rgb(30, 43, 78), true)
-        clockPreview.letterSpacing = -0.04f
+        val clockPrefs = getSharedPreferences("bubble_clock_settings", MODE_PRIVATE)
+        val is24Hour = clockPrefs.getBoolean("24_hour", false)
+        val timePattern = if (is24Hour) "HH\\nmm" else "hh\\nmm"
+        val time = LocalDateTime.now().format(DateTimeFormatter.ofPattern(timePattern, Locale.getDefault()))
+        val clockPreview = label(time, 40f, if (dark) Color.WHITE else Color.rgb(30, 43, 78), true)
+        clockPreview.typeface = Typeface.create("sans-serif-rounded", Typeface.BOLD)
+        clockPreview.letterSpacing = -0.025f
         clockCard.addView(clockPreview)
         clockCard.addView(label(LocalDateTime.now().format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault())), 14f,
             if (dark) Color.rgb(225, 230, 246) else Color.rgb(67, 78, 111)))
@@ -101,11 +105,51 @@ class MainActivity : Activity() {
     }
 
     private fun showClockInfo() {
+        val prefs = getSharedPreferences("bubble_clock_settings", MODE_PRIVATE)
+        val dialogContent = column().apply { setPadding(dp(20), dp(8), dp(20), dp(8)) }
+        dialogContent.addView(label("DIGIT COLOUR", 12f, muted, true))
+        dialogContent.addView(space(8))
+        val paletteNames = listOf("Ocean", "Sunset", "Lavender", "Mint", "Monochrome")
+        val paletteKeys = listOf("ocean", "sunset", "lavender", "mint", "mono")
+        paletteNames.forEachIndexed { index, name ->
+            val selected = prefs.getString("palette", "ocean") == paletteKeys[index]
+            val button = actionButton(name, if (selected) accent else Color.rgb(235, 238, 246),
+                if (selected) Color.WHITE else ink)
+            button.setOnClickListener {
+                prefs.edit().putString("palette", paletteKeys[index]).apply()
+                refreshClockWidget()
+                showClockInfo()
+            }
+            dialogContent.addView(button)
+            dialogContent.addView(space(5))
+        }
+        dialogContent.addView(space(6))
+        dialogContent.addView(label("TIME FORMAT", 12f, muted, true))
+        dialogContent.addView(space(6))
+        val formatRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val is24 = prefs.getBoolean("24_hour", false)
+        val twelve = actionButton("12-hour", if (!is24) accent else Color.rgb(235, 238, 246), if (!is24) Color.WHITE else ink)
+        val twentyFour = actionButton("24-hour", if (is24) accent else Color.rgb(235, 238, 246), if (is24) Color.WHITE else ink)
+        twelve.setOnClickListener { prefs.edit().putBoolean("24_hour", false).apply(); refreshClockWidget(); showClockInfo() }
+        twentyFour.setOnClickListener { prefs.edit().putBoolean("24_hour", true).apply(); refreshClockWidget(); showClockInfo() }
+        formatRow.addView(twelve, LinearLayout.LayoutParams(0, dp(48), 1f))
+        formatRow.addView(twentyFour, LinearLayout.LayoutParams(0, dp(48), 1f))
+        dialogContent.addView(formatRow)
         android.app.AlertDialog.Builder(this)
             .setTitle("Clock Studio")
-            .setMessage("The Pixel-inspired stacked bubble clock is the next design target. Clock colour presets and customisation controls will be added here.")
-            .setPositiveButton("Got it", null)
+            .setView(dialogContent)
+            .setPositiveButton("Done", null)
             .show()
+    }
+
+    private fun refreshClockWidget() {
+        val manager = AppWidgetManager.getInstance(this)
+        val ids = manager.getAppWidgetIds(ComponentName(this, BubbleClockWidgetReceiver::class.java))
+        if (ids.isNotEmpty()) sendBroadcast(Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).apply {
+            component = ComponentName(this@MainActivity, BubbleClockWidgetReceiver::class.java)
+            putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+        })
+        android.widget.Toast.makeText(this, "Clock appearance updated", android.widget.Toast.LENGTH_SHORT).show()
     }
 
     private fun refreshWidgets() {
