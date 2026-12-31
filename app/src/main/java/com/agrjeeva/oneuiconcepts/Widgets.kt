@@ -154,13 +154,33 @@ class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
         val prefs = context.getSharedPreferences("widget_spending", Context.MODE_PRIVATE)
         val budget = prefs.getString("budget", "30000")?.toLongOrNull() ?: 30000L
         val transactions = try { org.json.JSONArray(prefs.getString("transactions", "[]") ?: "[]") } catch (_: Exception) { org.json.JSONArray() }
+        val now = System.currentTimeMillis()
+        val calendar = java.util.Calendar.getInstance()
+        calendar.set(java.util.Calendar.DAY_OF_MONTH, 1); calendar.set(java.util.Calendar.HOUR_OF_DAY, 0); calendar.set(java.util.Calendar.MINUTE, 0); calendar.set(java.util.Calendar.SECOND, 0); calendar.set(java.util.Calendar.MILLISECOND, 0)
+        val monthStart = calendar.timeInMillis
         var spent = 0L
-        for (i in 0 until transactions.length()) spent += transactions.optJSONObject(i)?.optLong("amount", 0L) ?: 0L
+        val categoryTotals = linkedMapOf("Food" to 0L, "Travel" to 0L, "Shopping" to 0L, "Bills" to 0L, "Other" to 0L)
+        var week = 0L; var previousWeek = 0L
+        for (i in 0 until transactions.length()) {
+            val item = transactions.optJSONObject(i) ?: continue
+            val amount = item.optLong("amount", 0L)
+            val stamp = item.optLong("timestamp", 0L)
+            if (stamp == 0L || (stamp >= monthStart && stamp <= now)) {
+                spent += amount
+                val cat = item.optString("category", "Other")
+                categoryTotals[cat] = (categoryTotals[cat] ?: 0L) + amount
+            }
+            if (stamp >= now - 7L * 86400000L && stamp <= now) week += amount
+            else if (stamp >= now - 14L * 86400000L && stamp < now - 7L * 86400000L) previousWeek += amount
+        }
+        val top = categoryTotals.maxByOrNull { it.value }?.takeIf { it.value > 0L }
+        val trend = when { week > previousWeek -> "7d ↑"; week < previousWeek -> "7d ↓"; else -> "7d →" }
         val remaining = (budget - spent).coerceAtLeast(0L)
         val pct = if (budget > 0L) ((spent * 100L) / budget).toInt().coerceAtMost(100) else 0
         val formatter = java.text.NumberFormat.getNumberInstance(Locale("en", "IN"))
         val main = "₹" + formatter.format(spent)
         val stats = "Left ₹" + formatter.format(remaining) + "  ·  Budget ₹" + formatter.format(budget)
+        val insight = (top?.let { it.key + " · ₹" + formatter.format(it.value) } ?: "No category spend yet") + "  ·  " + trend
         ids.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.widget_card)
             views.setTextViewText(R.id.widget_title, "SPENDING THIS MONTH")
@@ -168,7 +188,7 @@ class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
             views.setTextViewText(R.id.widget_detail, "Spent so far")
             views.setTextViewText(R.id.spending_stats, stats)
             views.setProgressBar(R.id.spending_progress, 100, pct, false)
-            views.setTextViewText(R.id.widget_footer, "$pct% of monthly budget used")
+            views.setTextViewText(R.id.widget_footer, insight)
             views.setViewVisibility(R.id.widget_title, android.view.View.VISIBLE)
             views.setViewVisibility(R.id.widget_main, android.view.View.VISIBLE)
             views.setViewVisibility(R.id.widget_detail, android.view.View.VISIBLE)
