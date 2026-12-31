@@ -299,7 +299,7 @@ private fun bubbleDigitPath(digit: Char): Path {
     val p = Path()
     when (digit) {
         '0' -> { p.moveTo(50f, 8f); p.cubicTo(18f, 8f, 10f, 28f, 10f, 70f); p.cubicTo(10f, 112f, 22f, 132f, 50f, 132f); p.cubicTo(80f, 132f, 90f, 110f, 90f, 70f); p.cubicTo(90f, 28f, 78f, 8f, 50f, 8f); p.close() }
-        '1' -> { p.moveTo(30f, 35f); p.cubicTo(42f, 28f, 48f, 18f, 56f, 10f); p.lineTo(56f, 130f) }
+        '1' -> { p.moveTo(22f, 38f); p.cubicTo(35f, 30f, 47f, 19f, 58f, 8f); p.cubicTo(62f, 5f, 70f, 8f, 70f, 14f); p.lineTo(70f, 119f); p.cubicTo(70f, 128f, 64f, 132f, 56f, 132f); p.cubicTo(48f, 132f, 43f, 127f, 43f, 119f); p.lineTo(43f, 42f); p.cubicTo(37f, 47f, 31f, 51f, 24f, 54f); p.cubicTo(17f, 56f, 12f, 52f, 10f, 46f); p.cubicTo(8f, 41f, 14f, 35f, 22f, 38f); p.close() }
         '2' -> { p.moveTo(14f, 34f); p.cubicTo(18f, 8f, 42f, 2f, 62f, 8f); p.cubicTo(94f, 16f, 92f, 48f, 68f, 68f); p.lineTo(18f, 122f); p.cubicTo(42f, 126f, 66f, 126f, 88f, 120f) }
         '3' -> { p.moveTo(18f, 20f); p.cubicTo(38f, 4f, 78f, 4f, 84f, 30f); p.cubicTo(90f, 52f, 70f, 66f, 48f, 68f); p.cubicTo(76f, 66f, 92f, 82f, 86f, 108f); p.cubicTo(80f, 138f, 38f, 142f, 14f, 120f) }
         '4' -> { p.moveTo(68f, 132f); p.lineTo(68f, 10f); p.lineTo(12f, 88f); p.lineTo(92f, 88f) }
