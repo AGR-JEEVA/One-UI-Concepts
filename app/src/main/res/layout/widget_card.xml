@@ -86,8 +86,8 @@
         android:layout_height="7dp"
         android:max="100"
         android:progress="0"
-        android:progressTint="#35B58A"
-        android:progressBackgroundTint="#44545D"
+        android:progressTint="@color/spending_progress_fill"
+        android:progressBackgroundTint="@color/spending_progress_track"
         android:visibility="gone"
         android:layout_marginTop="8dp" />
 
@@ -96,10 +96,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="+  Add expense"
-        android:textColor="@color/widget_text_primary"
+        android:textColor="@color/spending_action_text"
         android:textSize="13sp"
         android:textStyle="bold"
-        android:background="#2635B58A"
+        android:background="@drawable/widget_spending_action_bg"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:paddingTop="7dp"
