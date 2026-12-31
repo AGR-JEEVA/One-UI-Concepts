@@ -31,6 +31,8 @@ class SpendingActivity : Activity() {
     private val fg get() = if (dark) Color.rgb(246,247,251) else Color.rgb(27,31,42)
     private val muted get() = if (dark) Color.rgb(170,180,198) else Color.rgb(105,113,128)
     private val accent = Color.rgb(36,151,116)
+    private var categoryFilter = "All"
+    private var sortMode = "Newest first"
     override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); render(); if (intent.getBooleanExtra(EXTRA_OPEN_ADD_EXPENSE, false)) { intent.removeExtra(EXTRA_OPEN_ADD_EXPENSE); window.decorView.post { addExpense() } } }
     private fun transactions(): JSONArray = try { JSONArray(prefs.getString("transactions", "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
     private fun budget(): Long = prefs.getString("budget", "30000")?.toLongOrNull() ?: 30000L
@@ -78,9 +80,27 @@ class SpendingActivity : Activity() {
             line.addView(text(cat,14f,fg,true),LinearLayout.LayoutParams(0,-2,1f)); line.addView(text(money(amount),14f,fg,true)); breakdown.addView(line); breakdown.addView(space(7))
         }
         page.addView(breakdown); page.addView(space(14))
-        val recent=panel(); recent.addView(text("RECENT EXPENSES",11f,muted,true)); recent.addView(space(8))
-        if(a.length()==0) recent.addView(text("No expenses yet. Add your first expense to get started.",14f,muted))
-        else for(i in (a.length()-1 downTo maxOf(0,a.length()-5))) { val o=a.optJSONObject(i) ?: continue; val line=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL}; val words=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL}; words.addView(text(o.optString("category","Other"),14f,fg,true)); val note=o.optString("note",""); words.addView(text(if(note.isBlank()) o.optString("date","") else note+" · "+o.optString("date",""),11f,muted)); line.addView(words,LinearLayout.LayoutParams(0,-2,1f)); line.addView(text("−"+money(o.optLong("amount",0)),14f,fg,true)); recent.addView(line); recent.addView(space(10)) }
+        val recent=panel(); recent.addView(text("TRANSACTIONS",11f,muted,true)); recent.addView(space(8))
+        val controls=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
+        controls.addView(button("Filter · " + categoryFilter) { chooseFilter() },LinearLayout.LayoutParams(0,-2,1f).apply { rightMargin=dp(6) })
+        controls.addView(button("Sort · " + sortMode) { chooseSort() },LinearLayout.LayoutParams(0,-2,1f).apply { leftMargin=dp(6) })
+        recent.addView(controls); recent.addView(space(10))
+        val visible=monthly.mapIndexed { index,o -> index to o }.filter { categoryFilter=="All" || it.second.optString("category","Other")==categoryFilter }.let { list ->
+            when(sortMode) { "Highest amount" -> list.sortedByDescending { it.second.optLong("amount",0L) }; "Lowest amount" -> list.sortedBy { it.second.optLong("amount",0L) }; "Oldest first" -> list.sortedBy { it.second.optLong("timestamp",0L) }; else -> list.sortedByDescending { it.second.optLong("timestamp",0L) } }
+        }
+        if(visible.isEmpty()) recent.addView(text("No matching expenses. Change the filter or add an expense.",14f,muted))
+        else visible.forEach { (index,o) ->
+            val line=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(0,dp(5),0,dp(5)) }
+            val words=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
+            words.addView(text(o.optString("category","Other"),14f,fg,true))
+            val note=o.optString("note","")
+            words.addView(text(if(note.isBlank()) o.optString("date","") else note+" · "+o.optString("date",""),11f,muted))
+            line.addView(words,LinearLayout.LayoutParams(0,-2,1f)); line.addView(text(money(o.optLong("amount",0L)),14f,fg,true))
+            line.setOnClickListener { editExpense(index) }
+            line.setOnLongClickListener { confirmDelete(index); true }
+            recent.addView(line); recent.addView(space(4))
+        }
+        recent.addView(text("Tap a transaction to edit · Long-press to delete",11f,muted))
         page.addView(recent); page.addView(space(14)); page.addView(text("Stored on this device only · No bank connection",12f,muted))
         scroll.addView(page); setContentView(scroll)
     }
