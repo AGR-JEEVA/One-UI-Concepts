@@ -362,18 +362,34 @@ private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, he
         Pair(170f, 62f), Pair(330f, 62f),
         Pair(170f, 202f), Pair(330f, 202f)
     )
+    val shadow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 84f
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+        color = android.graphics.Color.BLACK
+        alpha = 42
+    }
     val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 72f
+        strokeWidth = 78f
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
         color = palette.outline
     }
     val fills = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 54f
+        strokeWidth = 62f
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
+    }
+    val highlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 5.5f
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+        color = android.graphics.Color.WHITE
+        alpha = 96
     }
     digits.take(4).forEachIndexed { index, digit ->
         val (x, y) = positions[index]
@@ -383,7 +399,13 @@ private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, he
                 postTranslate(x, y)
             })
         }
+        // A restrained offset shadow gives each numeral a soft, raised edge.
+        canvas.save()
+        canvas.translate(0f, 4f)
+        canvas.drawPath(path, shadow)
+        canvas.restore()
         canvas.drawPath(path, outline)
+
         val base = palette.fills[index]
         fun tone(factor: Float): Int = android.graphics.Color.rgb(
             (android.graphics.Color.red(base) * factor).toInt().coerceIn(0, 255),
@@ -392,23 +414,14 @@ private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, he
         )
         fills.shader = android.graphics.LinearGradient(
             x, y, x + 95f, y + 145f,
-            intArrayOf(tone(1.22f), base, tone(0.78f)),
-            floatArrayOf(0f, 0.56f, 1f),
+            intArrayOf(tone(1.24f), base, tone(0.76f)),
+            floatArrayOf(0f, 0.54f, 1f),
             android.graphics.Shader.TileMode.CLAMP
         )
-        fills.strokeWidth = 54f
         canvas.drawPath(path, fills)
         fills.shader = null
 
-        // Short, soft specular accents follow the rounded upper contours.
-        val highlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE
-            strokeWidth = 5.5f
-            strokeCap = Paint.Cap.ROUND
-            strokeJoin = Paint.Join.ROUND
-            color = android.graphics.Color.WHITE
-            alpha = 82
-        }
+        // Keep the signature glossy bubble highlight, slightly clearer at widget size.
         val highlightPath = bubbleDigitHighlightPath(digit).apply {
             transform(android.graphics.Matrix().apply {
                 setScale(1.30f, 1.25f)
