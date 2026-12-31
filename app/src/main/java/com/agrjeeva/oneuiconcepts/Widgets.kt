@@ -3,6 +3,8 @@ package com.agrjeeva.oneuiconcepts
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.content.ComponentName
+import android.content.Intent
 import android.widget.RemoteViews
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -38,14 +40,25 @@ private fun render(
     }
 }
 
-class WeatherWidgetReceiver : AppWidgetProvider() {
+abstract class AdaptiveWidgetProvider : AppWidgetProvider() {
+    override fun onReceive(context: Context, intent: Intent) {
+        super.onReceive(context, intent)
+        if (intent.action == Intent.ACTION_CONFIGURATION_CHANGED) {
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(ComponentName(context, javaClass))
+            if (ids.isNotEmpty()) onUpdate(context, manager, ids)
+        }
+    }
+}
+
+class WeatherWidgetReceiver : AdaptiveWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
         render(context, manager, ids, "WEATHER", "28°  ☀", "Partly cloudy  ·  H 30°  L 22°",
             "Weather preview", R.drawable.widget_weather_bg, R.color.widget_text_primary,
             R.color.widget_text_secondary)
 }
 
-class TasksWidgetReceiver : AppWidgetProvider() {
+class TasksWidgetReceiver : AdaptiveWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
         render(context, manager, ids, "MY TASKS", "2 tasks remaining",
             "□  Review priorities\n□  Plan the day", "Today's overview",
@@ -53,7 +66,7 @@ class TasksWidgetReceiver : AppWidgetProvider() {
             R.color.widget_tasks_secondary)
 }
 
-class SpendingWidgetReceiver : AppWidgetProvider() {
+class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
         render(context, manager, ids, "THIS MONTH", "₹12,450",
             "Total spending  ·  Demo data", "Spending overview",
@@ -61,7 +74,7 @@ class SpendingWidgetReceiver : AppWidgetProvider() {
             R.color.widget_text_secondary)
 }
 
-class BubbleClockWidgetReceiver : AppWidgetProvider() {
+class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val now = LocalDateTime.now()
         val time = now.format(DateTimeFormatter.ofPattern("h:mm", Locale.getDefault()))
