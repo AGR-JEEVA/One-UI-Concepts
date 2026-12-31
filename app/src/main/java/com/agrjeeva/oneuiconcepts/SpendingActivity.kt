@@ -104,16 +104,49 @@ class SpendingActivity : Activity() {
         page.addView(recent); page.addView(space(14)); page.addView(text("Stored on this device only · No bank connection",12f,muted))
         scroll.addView(page); setContentView(scroll)
     }
-    private fun addExpense() {
-        val box=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(dp(20),dp(8),dp(20),0)}
-        val amount=EditText(this).apply{hint="Amount in rupees";inputType=android.text.InputType.TYPE_CLASS_NUMBER}
-        val note=EditText(this).apply{hint="Note (optional)"}
-        box.addView(amount); box.addView(note); var selected=0
-        AlertDialog.Builder(this).setTitle("Add expense").setView(box).setSingleChoiceItems(categories.toTypedArray(),0){_,which->selected=which}
-            .setPositiveButton("Save"){_,_-> val value=amount.text.toString().toLongOrNull(); if(value==null||value<=0){Toast.makeText(this,"Enter a valid amount",Toast.LENGTH_SHORT).show();return@setPositiveButton}
-                val arr=transactions(); arr.put(JSONObject().put("amount",value).put("category",categories[selected]).put("note",note.text.toString().trim()).put("date",SimpleDateFormat("d MMM",Locale.getDefault()).format(Date())).put("timestamp",System.currentTimeMillis()))
+    private fun addExpense() = showExpenseEditor(-1)
+    private fun editExpense(index:Int) = showExpenseEditor(index)
+    private fun showExpenseEditor(index:Int) {
+        val arr=transactions()
+        val existing=if(index in 0 until arr.length()) arr.optJSONObject(index) else null
+        val box=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(20),dp(8),dp(20),0) }
+        val amount=EditText(this).apply { hint="Amount in rupees"; inputType=android.text.InputType.TYPE_CLASS_NUMBER; if(existing!=null)setText(existing.optLong("amount",0).toString()) }
+        val note=EditText(this).apply { hint="Note"; if(existing!=null)setText(existing.optString("note","")) }
+        val date=EditText(this).apply { hint="Date (e.g. 5 Jan)"; setText(existing?.optString("date") ?: SimpleDateFormat("d MMM",Locale.getDefault()).format(Date())) }
+        box.addView(amount); box.addView(note); box.addView(date)
+        var selected=categories.indexOf(existing?.optString("category")).let { if(it<0) 0 else it }
+        AlertDialog.Builder(this).setTitle(if(existing==null) "Add expense" else "Edit expense").setView(box)
+            .setSingleChoiceItems(categories.toTypedArray(),selected) { _,which -> selected=which }
+            .setPositiveButton("Save") { _,_ ->
+                val value=amount.text.toString().toLongOrNull()
+                if(value==null||value<=0) { Toast.makeText(this,"Enter a valid amount",Toast.LENGTH_SHORT).show(); return@setPositiveButton }
+                val dateText=date.text.toString().trim()
+                val stamp=try { SimpleDateFormat("d MMM",Locale.getDefault()).parse(dateText)?.time ?: System.currentTimeMillis() } catch(_:Exception) { System.currentTimeMillis() }
+                val item=JSONObject().put("amount",value).put("category",categories[selected]).put("note",note.text.toString().trim()).put("date",dateText).put("timestamp",stamp)
+                if(existing==null) arr.put(item) else arr.put(index,item)
                 prefs.edit().putString("transactions",arr.toString()).apply(); refreshWidget(); render()
             }.setNegativeButton("Cancel",null).show()
+    }
+    private fun chooseFilter() {
+        val options=(listOf("All")+categories).toTypedArray()
+        AlertDialog.Builder(this).setTitle("Filter category").setSingleChoiceItems(options,options.indexOf(categoryFilter)) { dialog,which ->
+            categoryFilter=options[which]; dialog.dismiss(); render()
+        }.setNegativeButton("Cancel",null).show()
+    }
+    private fun chooseSort() {
+        val options=arrayOf("Newest first","Oldest first","Highest amount","Lowest amount")
+        AlertDialog.Builder(this).setTitle("Sort transactions").setSingleChoiceItems(options,options.indexOf(sortMode)) { dialog,which ->
+            sortMode=options[which]; dialog.dismiss(); render()
+        }.setNegativeButton("Cancel",null).show()
+    }
+    private fun confirmDelete(index:Int) {
+        AlertDialog.Builder(this).setTitle("Delete expense?").setMessage("This transaction will be removed from this device.")
+            .setNegativeButton("Cancel",null).setPositiveButton("Delete") { _,_ ->
+                val arr=transactions(); if(index in 0 until arr.length()) {
+                    val next=JSONArray(); for(i in 0 until arr.length()) if(i!=index) next.put(arr.opt(i))
+                    prefs.edit().putString("transactions",next.toString()).apply(); refreshWidget(); render()
+                }
+            }.show()
     }
     private fun editBudget() {
         val field=EditText(this).apply{inputType=android.text.InputType.TYPE_CLASS_NUMBER;setText(budget().toString());hint="Monthly budget in rupees"}
