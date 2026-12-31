@@ -5,38 +5,46 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center_vertical"
-    android:padding="18dp"
-    android:background="#30343B">
+    android:padding="22dp"
+    android:background="@drawable/widget_tasks_bg">
+
     <TextView
         android:id="@+id/widget_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="WIDGET"
-        android:textColor="#FFFFFFFF"
+        android:textColor="@color/widget_text_primary"
         android:textSize="12sp"
         android:fontFamily="sans"
-        android:letterSpacing="0.08" />
+        android:letterSpacing="0.10" />
+
     <TextView
         android:id="@+id/widget_main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Preview"
-        android:textColor="#FFFFFFFF"
+        android:textColor="@color/widget_text_primary"
         android:textSize="30sp"
         android:textStyle="bold"
-        android:paddingTop="4dp" />
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
     <TextView
         android:id="@+id/widget_detail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#FFFFFFFF"
-        android:textSize="13sp"
-        android:paddingTop="2dp" />
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
     <TextView
         android:id="@+id/widget_footer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#DDFFFFFF"
-        android:textSize="11sp"
-        android:paddingTop="7dp" />
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="12sp"
+        android:fontFamily="sans"
+        android:paddingTop="9dp" />
 </LinearLayout>
