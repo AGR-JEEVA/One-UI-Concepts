@@ -46,7 +46,6 @@ private fun weatherDescription(code: Int): String = when (code) {
     71, 73, 75, 77 -> "Snow"
     80, 81, 82 -> "Rain showers"
     85, 86 -> "Snow showers"
-    ಷ್ಟ -> "Thunderstorm"
     95, 96, 99 -> "Thunderstorm"
     else -> "Current conditions"
 }
