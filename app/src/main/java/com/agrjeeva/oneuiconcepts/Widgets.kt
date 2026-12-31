@@ -50,6 +50,7 @@ private fun render(
         views.setViewVisibility(R.id.task_two, android.view.View.GONE)
         views.setViewVisibility(R.id.spending_stats, android.view.View.GONE)
         views.setViewVisibility(R.id.spending_progress, android.view.View.GONE)
+        views.setViewVisibility(R.id.spending_add, android.view.View.GONE)
         views.setInt(R.id.widget_card_root, "setBackgroundResource", background)
         views.setTextColor(R.id.widget_title, primary)
         views.setTextColor(R.id.widget_main, primary)
@@ -167,7 +168,7 @@ class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
             views.setTextViewText(R.id.widget_detail, "Spent so far")
             views.setTextViewText(R.id.spending_stats, stats)
             views.setProgressBar(R.id.spending_progress, 100, pct, false)
-            views.setTextViewText(R.id.widget_footer, "$pct% of monthly budget used  ·  + Add expense")
+            views.setTextViewText(R.id.widget_footer, "$pct% of monthly budget used")
             views.setViewVisibility(R.id.widget_title, android.view.View.VISIBLE)
             views.setViewVisibility(R.id.widget_main, android.view.View.VISIBLE)
             views.setViewVisibility(R.id.widget_detail, android.view.View.VISIBLE)
@@ -177,6 +178,7 @@ class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
             views.setViewVisibility(R.id.bubble_clock_art, android.view.View.GONE)
             views.setViewVisibility(R.id.spending_stats, android.view.View.VISIBLE)
             views.setViewVisibility(R.id.spending_progress, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.spending_add, android.view.View.VISIBLE)
             views.setInt(R.id.widget_card_root, "setBackgroundResource", R.drawable.widget_spending_bg)
             views.setTextColor(R.id.widget_title, context.getColor(R.color.widget_text_primary))
             views.setTextColor(R.id.widget_main, context.getColor(R.color.widget_text_primary))
@@ -186,7 +188,11 @@ class SpendingWidgetReceiver : AdaptiveWidgetProvider() {
             val open = Intent(context, SpendingActivity::class.java)
             val pending = PendingIntent.getActivity(context, id + 7000, open,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            val add = Intent(context, SpendingActivity::class.java).putExtra(SpendingActivity.EXTRA_OPEN_ADD_EXPENSE, true)
+            val addPending = PendingIntent.getActivity(context, id + 7100, add,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             views.setOnClickPendingIntent(R.id.widget_card_root, pending)
+            views.setOnClickPendingIntent(R.id.spending_add, addPending)
             manager.updateAppWidget(id, views)
         }
     }
