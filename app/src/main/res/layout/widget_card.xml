@@ -71,6 +71,27 @@
         android:visibility="gone" />
 
     <TextView
+        android:id="@+id/spending_stats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="12sp"
+        android:visibility="gone"
+        android:paddingTop="5dp" />
+
+    <ProgressBar
+        android:id="@+id/spending_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="7dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#35B58A"
+        android:progressBackgroundTint="#44545D"
+        android:visibility="gone"
+        android:layout_marginTop="8dp" />
+
+    <TextView
         android:id="@+id/widget_footer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
