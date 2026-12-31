@@ -299,10 +299,10 @@ private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
     val palette = clockPalette(prefs.getString(CLOCK_PALETTE, "ocean") ?: "ocean")
     val bitmap = Bitmap.createBitmap(640, 440, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
-    val positions = arrayOf(Pair(165f, 195f), Pair(475f, 195f), Pair(165f, 415f), Pair(475f, 415f))
+    val positions = arrayOf(Pair(185f, 205f), Pair(455f, 205f), Pair(185f, 408f), Pair(455f, 408f))
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = Typeface.create("sans-serif-rounded", Typeface.BOLD)
-        textSize = 245f
+        textSize = 270f
         textAlign = Paint.Align.CENTER
         strokeJoin = Paint.Join.ROUND
         style = Paint.Style.STROKE
@@ -311,12 +311,14 @@ private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
     }
     digits.take(4).forEachIndexed { index, digit ->
         val (x, y) = positions[index]
-        canvas.drawText(digit.toString(), x, y, paint)
         paint.style = Paint.Style.FILL
         paint.color = palette.fills[index]
         canvas.drawText(digit.toString(), x, y, paint)
         paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 22f
         paint.color = palette.outline
+        canvas.drawText(digit.toString(), x, y, paint)
+        paint.style = Paint.Style.FILL
     }
     return bitmap
 }
