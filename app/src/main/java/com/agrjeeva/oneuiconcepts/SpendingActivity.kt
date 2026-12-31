@@ -47,7 +47,18 @@ class SpendingActivity : Activity() {
         val scroll=ScrollView(this).apply { setBackgroundColor(bg); isFillViewport=true }
         val page=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(20),dp(22),dp(20),dp(24)) }
         page.addView(text("PERSONAL FINANCE",11f,accent,true)); page.addView(text("Spending",28f,fg,true)); page.addView(text("Your monthly money overview",14f,muted)); page.addView(space(18))
-        val spent=total(); val limit=budget(); val remaining=(limit-spent).coerceAtLeast(0); val pct=if(limit>0) ((spent*100)/limit).toInt().coerceAtMost(100) else 0
+        val all=transactions()
+        val monthStart=java.time.LocalDate.now().withDayOfMonth(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val monthEnd=java.time.LocalDate.now().plusMonths(1).withDayOfMonth(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val monthly=mutableListOf<JSONObject>()
+        for(i in 0 until all.length()) all.optJSONObject(i)?.let { o ->
+            val stamp=o.optLong("timestamp",0L)
+            if(stamp==0L || (stamp>=monthStart && stamp<monthEnd)) monthly.add(o)
+        }
+        val spent=monthly.sumOf { it.optLong("amount",0L) }
+        val limit=budget(); val remaining=(limit-spent).coerceAtLeast(0); val pct=if(limit>0) ((spent*100)/limit).toInt().coerceAtMost(100) else 0
+        val categoryTotals=categories.associateWith { cat -> monthly.filter { it.optString("category")==cat }.sumOf { it.optLong("amount",0L) } }
+        val topCategory=categoryTotals.maxByOrNull { it.value }?.takeIf { it.value>0L }
         val summary=panel()
         summary.addView(text("TOTAL SPENT THIS MONTH",11f,muted,true)); summary.addView(space(5)); summary.addView(text(money(spent),30f,fg,true)); summary.addView(space(8))
         summary.addView(text("$pct% of ${money(limit)} budget used",13f,muted))
@@ -61,8 +72,8 @@ class SpendingActivity : Activity() {
         page.addView(button("+  Add an expense") { addExpense() }); page.addView(space(10))
         val budgetBtn=TextView(this).apply { text="Edit monthly budget"; textSize=14f; setTextColor(accent); setPadding(dp(4),dp(10),dp(4),dp(10)); setOnClickListener{editBudget()} }; page.addView(budgetBtn); page.addView(space(8))
         val breakdown=panel(); breakdown.addView(text("CATEGORY BREAKDOWN",11f,muted,true)); breakdown.addView(space(8))
-        val a=transactions()
-        categories.forEach { cat -> var amount=0L; for(i in 0 until a.length()){val o=a.optJSONObject(i); if(o?.optString("category")==cat) amount+=o.optLong("amount",0)}
+        val a=JSONArray().apply { monthly.forEach { put(it) } }
+        categories.forEach { cat -> val amount=categoryTotals[cat] ?: 0L
             val line=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL }
             line.addView(text(cat,14f,fg,true),LinearLayout.LayoutParams(0,-2,1f)); line.addView(text(money(amount),14f,fg,true)); breakdown.addView(line); breakdown.addView(space(7))
         }
@@ -80,7 +91,7 @@ class SpendingActivity : Activity() {
         box.addView(amount); box.addView(note); var selected=0
         AlertDialog.Builder(this).setTitle("Add expense").setView(box).setSingleChoiceItems(categories.toTypedArray(),0){_,which->selected=which}
             .setPositiveButton("Save"){_,_-> val value=amount.text.toString().toLongOrNull(); if(value==null||value<=0){Toast.makeText(this,"Enter a valid amount",Toast.LENGTH_SHORT).show();return@setPositiveButton}
-                val arr=transactions(); arr.put(JSONObject().put("amount",value).put("category",categories[selected]).put("note",note.text.toString().trim()).put("date",SimpleDateFormat("d MMM",Locale.getDefault()).format(Date())))
+                val arr=transactions(); arr.put(JSONObject().put("amount",value).put("category",categories[selected]).put("note",note.text.toString().trim()).put("date",SimpleDateFormat("d MMM",Locale.getDefault()).format(Date())).put("timestamp",System.currentTimeMillis()))
                 prefs.edit().putString("transactions",arr.toString()).apply(); refreshWidget(); render()
             }.setNegativeButton("Cancel",null).show()
     }
