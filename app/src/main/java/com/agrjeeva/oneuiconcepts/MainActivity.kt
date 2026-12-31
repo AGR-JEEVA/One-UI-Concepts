@@ -151,14 +151,10 @@ class MainActivity : Activity() {
         root.addView(space(24))
         val section = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         section.addView(label("Explore widgets", 20f, textColor, true), LinearLayout.LayoutParams(0, -2, 1f))
-        section.addView(label("4 available", 12f, subColor, true))
+        section.addView(label("3 available", 12f, subColor, true))
         root.addView(section)
         root.addView(space(12))
 
-        root.addView(widgetTile("☀", "Weather", "Live conditions · Chennai", "4 × 2", blue) {
-            launchWidgetPicker()
-        })
-        root.addView(space(10))
         root.addView(widgetTile("✓", "My Tasks", "A simple interactive checklist", "4 × 2", purple) {
             launchWidgetPicker()
         })
@@ -259,9 +255,9 @@ class MainActivity : Activity() {
         root.addView(space(14))
         root.addView(infoCard("BUILT FOR ONE UI", "Designed with Samsung-style spacing, rounded surfaces and adaptive light or dark appearance.", "✦", null))
         root.addView(space(10))
-        root.addView(infoCard("WIDGET COLLECTION", "Bubble Clock · Weather · My Tasks · Spending", "▦", null))
+        root.addView(infoCard("WIDGET COLLECTION", "Bubble Clock · My Tasks · Spending", "▦", null))
         root.addView(space(10))
-        root.addView(infoCard("DATA NOTE", "Weather uses live Open-Meteo forecast data for Chennai. Spending currently displays sample figures.", "i", null))
+        root.addView(infoCard("DATA NOTE", "Spending currently displays sample figures. Task items are interactive demo tasks.", "i", null))
         root.addView(space(18))
         root.addView(label("ONE UI CONCEPTS · Version 1.1", 12f, subColor).apply { gravity = Gravity.CENTER })
     }
@@ -387,7 +383,7 @@ class MainActivity : Activity() {
 
     private fun refreshWidgets() {
         val manager = AppWidgetManager.getInstance(this)
-        listOf(WeatherWidgetReceiver::class.java, TasksWidgetReceiver::class.java,
+        listOf(TasksWidgetReceiver::class.java,
             SpendingWidgetReceiver::class.java, BubbleClockWidgetReceiver::class.java).forEach { provider ->
             val ids = manager.getAppWidgetIds(ComponentName(this, provider))
             if (ids.isNotEmpty()) sendBroadcast(Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).apply {
