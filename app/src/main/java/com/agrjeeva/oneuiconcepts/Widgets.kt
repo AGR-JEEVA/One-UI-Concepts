@@ -322,18 +322,20 @@ private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
         Pair(112f, 8f), Pair(292f, 8f),
         Pair(112f, 178f), Pair(292f, 178f)
     )
-    val fills = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = 34f
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
-    }
+    // Build each glyph as a thick coloured body with a distinct outer contour.
+    // Drawing the wider outline first keeps the colour safely inside its edge.
     val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 11f
+        strokeWidth = 72f
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
         color = palette.outline
+    }
+    val fills = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 54f
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
     }
     digits.take(4).forEachIndexed { index, digit ->
         val (x, y) = positions[index]
@@ -343,9 +345,9 @@ private fun bubbleClockBitmap(context: Context, digits: String): Bitmap {
                 postTranslate(x, y)
             })
         }
+        canvas.drawPath(path, outline)
         fills.color = palette.fills[index]
         canvas.drawPath(path, fills)
-        canvas.drawPath(path, outline)
     }
     return bitmap
 }
