@@ -48,6 +48,8 @@ private fun render(
         views.setViewVisibility(R.id.widget_detail, android.view.View.VISIBLE)
         views.setViewVisibility(R.id.task_one, android.view.View.GONE)
         views.setViewVisibility(R.id.task_two, android.view.View.GONE)
+        views.setViewVisibility(R.id.task_three, android.view.View.GONE)
+        views.setViewVisibility(R.id.task_four, android.view.View.GONE)
         views.setViewVisibility(R.id.spending_stats, android.view.View.GONE)
         views.setViewVisibility(R.id.spending_insight_row, android.view.View.GONE)
         views.setViewVisibility(R.id.spending_progress, android.view.View.GONE)
@@ -81,13 +83,13 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setViewVisibility(R.id.widget_detail,android.view.View.GONE)
         views.setViewVisibility(R.id.task_progress,android.view.View.VISIBLE)
         views.setProgressBar(R.id.task_progress,100,if(total==0) 0 else completed*100/total,false)
-        views.setViewVisibility(R.id.task_one,android.view.View.GONE);views.setViewVisibility(R.id.task_two,android.view.View.GONE)
+        views.setViewVisibility(R.id.task_one,android.view.View.GONE);views.setViewVisibility(R.id.task_two,android.view.View.GONE);views.setViewVisibility(R.id.task_three,android.view.View.GONE);views.setViewVisibility(R.id.task_four,android.view.View.GONE)
         views.setTextColor(R.id.widget_title,context.getColor(R.color.widget_tasks_text))
         views.setTextColor(R.id.widget_main,context.getColor(R.color.widget_tasks_text))
         views.setTextColor(R.id.widget_footer,context.getColor(R.color.widget_tasks_secondary))
         views.setInt(R.id.widget_card_root,"setBackgroundResource",R.drawable.widget_tasks_bg)
-        val taskViews=listOf(R.id.task_one,R.id.task_two)
-        ordered.take(2).forEachIndexed{slot,pair->
+        val taskViews=listOf(R.id.task_one,R.id.task_two,R.id.task_three,R.id.task_four)
+        ordered.take(4).forEachIndexed{slot,pair->
             val (index,o)=pair;val viewId=taskViews[slot]
             val title=o.optString("title","Untitled task")
             val done=o.optBoolean("done",false)
