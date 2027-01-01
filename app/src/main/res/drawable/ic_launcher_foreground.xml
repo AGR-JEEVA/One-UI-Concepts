@@ -2,19 +2,19 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Floating time card -->
-    <path android:fillColor="#EAF3FF" android:pathData="M23,24 Q23,18 29,18 H79 Q85,18 85,24 V52 Q85,58 79,58 H29 Q23,58 23,52 Z"/>
-    <path android:fillColor="#C8D8FF" android:pathData="M29,18h50q6,0 6,6v5H23v-5q0,-6 6,-6z"/>
-    <!-- 09:41, drawn as crisp vector strokes -->
-    <path android:strokeColor="#25265D" android:strokeWidth="3.8" android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M32,35a5,5 0,1 0,10 0a5,5 0,1 0,-10 0 M32,35v8q0,4 5,4q5,0 5,-5 M48,30h9l-1,7h-7v7h8 M65,30v14 M62,39h8 M79,30v14 M76,39h7"/>
-    <!-- Checklist card -->
-    <path android:fillColor="#F7FAFF" android:pathData="M31,62 Q31,58 36,58 H78 Q83,58 83,63 V83 Q83,89 77,89 H37 Q31,89 31,83 Z"/>
-    <path android:fillColor="#B9C9F8" android:pathData="M36,58h42q5,0 5,5v3H31v-3q0,-5 5,-5z"/>
+    <!-- Compact floating digital clock card -->
+    <path android:fillColor="#EAF1FF" android:pathData="M22,27 Q22,20 29,20 H79 Q86,20 86,27 V52 Q86,59 79,59 H29 Q22,59 22,52 Z"/>
+    <path android:fillColor="#C9D5FF" android:pathData="M29,20h50q7,0 7,7v4H22v-4q0,-7 7,-7z"/>
+    <!-- Clear seven-segment 09:41 -->
+    <path android:strokeColor="#29275F" android:strokeWidth="2.5" android:strokeLineCap="round"
+        android:pathData="M31,35h7 M30,36v7 M39,36v7 M31,45h7 M30,36v7 M39,36v7 M31,35h7 M31,45h7 M43,35h7 M42,36v7 M51,36v7 M43,45h7 M43,35h7 M43,45h7 M59,35h7 M58,36v7 M67,36v7 M59,45h7 M59,35h7 M59,45h7 M72,35h7 M79,36v7 M72,45h7"/>
+    <circle android:fillColor="#29275F" android:centerX="55" android:centerY="37" android:radius="1.4"/>
+    <circle android:fillColor="#29275F" android:centerX="55" android:centerY="44" android:radius="1.4"/>
+    <!-- Lower task card -->
+    <path android:fillColor="#F7F9FF" android:pathData="M29,64 Q29,59 35,59 H78 Q84,59 84,65 V82 Q84,89 77,89 H36 Q29,89 29,82 Z"/>
+    <path android:fillColor="#BFCBFA" android:pathData="M35,59h43q6,0 6,6v3H29v-3q0,-6 6,-6z"/>
     <path android:strokeColor="#6265C9" android:strokeWidth="2.8" android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M40,73l3,3 5,-6 M40,82l3,3 5,-6"/>
+        android:pathData="M38,75l3,3 5,-6 M38,83l3,3 5,-6"/>
     <path android:strokeColor="#343B70" android:strokeWidth="2.8" android:strokeLineCap="round"
-        android:pathData="M54,73h17 M54,82h13"/>
-    <!-- subtle highlight -->
-    <path android:strokeColor="#FFFFFF" android:strokeAlpha="0.65" android:strokeWidth="1.5" android:strokeLineCap="round" android:pathData="M30,23h15"/>
+        android:pathData="M53,75h19 M53,83h15"/>
 </vector>
