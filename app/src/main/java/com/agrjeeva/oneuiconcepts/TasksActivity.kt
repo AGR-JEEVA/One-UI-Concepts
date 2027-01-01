@@ -51,7 +51,7 @@ class TasksActivity : Activity() {
   val currentAccent=prefs.getString("widget_accent","teal")?:"teal"
   val currentCheck=prefs.getString("widget_check_style","rounded")?:"rounded"
   val currentRadius=prefs.getInt("widget_radius",20)
-  val currentCelebration=prefs.getString("completion_style","subtle")?:"subtle"
+  val currentCelebration=prefs.getString("completion_style","aurora")?:"aurora"
   val box=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(22,14,22,10);background=android.graphics.drawable.GradientDrawable().apply{setColor(Color.rgb(31,39,51));cornerRadius=22f}}
   box.addView(label("BACKGROUND STYLE",11f,muted,true))
   val themes=RadioGroup(this).apply{orientation=RadioGroup.VERTICAL}
