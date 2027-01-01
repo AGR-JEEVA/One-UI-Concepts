@@ -6,35 +6,35 @@
     android:viewportHeight="600">
     <!-- Warm translucent glass body -->
     <path
-        android:fillColor="#B8D8D1C3"
+        android:fillColor="#B8DDCFB9"
         android:pathData="M38,2 L362,2 Q398,2 398,38 L398,562 Q398,598 362,598 L38,598 Q2,598 2,562 L2,38 Q2,2 38,2 Z" />
     <!-- Upper glass panel -->
     <path
-        android:fillColor="#24FFFFFF"
+        android:fillColor="#30FFFFFF"
         android:pathData="M38,4 L362,4 Q396,4 396,38 L396,180 C340,202 285,214 224,205 C144,193 82,219 4,248 L4,38 Q4,4 38,4 Z" />
     <!-- Central translucent panel -->
     <path
-        android:fillColor="#12FFFFFF"
+        android:fillColor="#1AFFFFFF"
         android:pathData="M4,248 C82,219 144,193 224,205 C285,214 340,202 396,180 L396,370 C324,383 260,394 194,386 C122,378 65,406 4,432 Z" />
     <!-- Lower glass panel -->
     <path
-        android:fillColor="#18FFFFFF"
+        android:fillColor="#22FFFFFF"
         android:pathData="M4,432 C65,406 122,378 194,386 C260,394 324,383 396,370 L396,562 Q396,596 362,596 L38,596 Q4,596 4,562 Z" />
     <!-- Curved seams and soft highlights -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#66594F43"
-        android:strokeWidth="2"
+        android:strokeColor="#99706452"
+        android:strokeWidth="2.6"
         android:pathData="M4,248 C82,219 144,193 224,205 C285,214 340,202 396,180" />
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#66FFFFFF"
+        android:strokeColor="#A6FFFFFF"
         android:strokeWidth="1.4"
         android:pathData="M4,244 C82,215 144,189 224,201 C285,210 340,198 396,176" />
     <path
         android:fillColor="#00000000"
         android:strokeColor="#66594F43"
-        android:strokeWidth="2"
+        android:strokeWidth="2.6"
         android:pathData="M4,432 C65,406 122,378 194,386 C260,394 324,383 396,370" />
     <path
         android:fillColor="#00000000"
