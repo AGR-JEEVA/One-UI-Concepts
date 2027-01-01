@@ -133,7 +133,25 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         val taskViews=listOf(R.id.task_one,R.id.task_two,R.id.task_three,R.id.task_four)
         val checkViews=listOf(R.id.task_one_check,R.id.task_two_check,R.id.task_three_check,R.id.task_four_check)
         val textViews=listOf(R.id.task_one_text,R.id.task_two_text,R.id.task_three_text,R.id.task_four_text)
-        ordered.take(prefs.getInt("widget_rows",4).coerceIn(2,4)).forEachIndexed{slot,pair->
+        val displayedCount=ordered.size.coerceAtMost(prefs.getInt("widget_rows",4).coerceIn(2,4))
+        val denseLayout=displayedCount>=4
+        if(denseLayout){
+            views.setViewVisibility(R.id.task_productivity_message,android.view.View.GONE)
+            views.setViewVisibility(R.id.widget_detail,android.view.View.GONE)
+            views.setViewVisibility(R.id.task_section_label,android.view.View.GONE)
+            views.setViewVisibility(R.id.task_add,android.view.View.GONE)
+            views.setViewVisibility(R.id.widget_footer,android.view.View.GONE)
+            views.setViewPadding(R.id.task_one,12,3,12,3)
+            views.setViewPadding(R.id.task_two,12,3,12,3)
+            views.setViewPadding(R.id.task_three,12,3,12,3)
+            views.setViewPadding(R.id.task_four,12,3,12,3)
+            views.setTextViewTextSize(R.id.widget_main,android.util.TypedValue.COMPLEX_UNIT_SP,20f)
+        } else {
+            views.setViewVisibility(R.id.task_add,android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.widget_footer,android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.task_section_label,android.view.View.VISIBLE)
+        }
+        ordered.take(displayedCount).forEachIndexed{slot,pair->
             val (index,o)=pair;val viewId=taskViews[slot]
             val checkId=checkViews[slot];val textId=textViews[slot]
             val title=o.optString("title","Untitled task")
