@@ -6,6 +6,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.text.SpannableString
+import android.text.style.RelativeSizeSpan
 import android.view.View
 import android.widget.RemoteViews
 import java.time.LocalDateTime
@@ -24,7 +26,11 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         val time = now.format(DateTimeFormatter.ofPattern(if (use24Hour) "HH:mm" else "hh:mm", Locale.getDefault()))
         ids.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.widget_minimal_clock)
-            views.setTextViewText(R.id.minimal_clock_time, time)
+            val styledTime = SpannableString(time).apply {
+                val colonIndex = indexOf(':')
+                if (colonIndex >= 0) setSpan(RelativeSizeSpan(1.22f), colonIndex, colonIndex + 1, SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            views.setTextViewText(R.id.minimal_clock_time, styledTime)
             
             val open = Intent(context, MainActivity::class.java).apply {
                 putExtra(MainActivity.EXTRA_OPEN_CLOCK_STUDIO, true)
