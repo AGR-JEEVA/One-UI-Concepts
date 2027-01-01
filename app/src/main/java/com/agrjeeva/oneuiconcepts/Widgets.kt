@@ -83,7 +83,7 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         val dayEnd=dayStart+24L*60L*60L*1000L
         var dueToday=0;var overdue=0;var upcoming=0
         for(i in 0 until total){val task=tasks.optJSONObject(i)?:continue;val due=task.optLong("due",0L);if(task.optBoolean("done",false)||due==0L)continue;when{due<dayStart->overdue++;due<dayEnd->dueToday++;else->upcoming++}}
-        views.setViewVisibility(R.id.task_summary_row,android.view.View.VISIBLE)
+        views.setViewVisibility(R.id.task_summary_row,if(prefs.getBoolean("show_counters",true))android.view.View.VISIBLE else android.view.View.GONE)
         views.setTextViewText(R.id.task_today,"TODAY\n$dueToday")
         views.setTextViewText(R.id.task_upcoming,"UPCOMING\n$upcoming")
         views.setTextViewText(R.id.task_overdue,"OVERDUE\n$overdue")
@@ -92,7 +92,7 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setTextColor(R.id.task_overdue,if(overdue>0)android.graphics.Color.rgb(190,92,72) else android.graphics.Color.WHITE)
         views.setViewVisibility(R.id.widget_detail,android.view.View.GONE)
         views.setTextViewText(R.id.task_progress_label,if(total==0)"0% complete" else "${completed*100/total}% complete")
-        views.setViewVisibility(R.id.task_progress_label,android.view.View.VISIBLE)
+        views.setViewVisibility(R.id.task_progress_label,if(prefs.getBoolean("show_progress",true))android.view.View.VISIBLE else android.view.View.GONE)
         val allDone=total>0 && completed==total
         val productivityMessage=when {
             allDone -> "✓  All caught up! Great work."
@@ -103,14 +103,14 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         }
         views.setTextViewText(R.id.task_productivity_message,productivityMessage)
         views.setTextColor(R.id.task_productivity_message,if(allDone)android.graphics.Color.rgb(35,139,120) else if(overdue>0)android.graphics.Color.rgb(190,92,72) else context.getColor(R.color.widget_tasks_secondary))
-        views.setViewVisibility(R.id.task_productivity_message,android.view.View.VISIBLE)
+        views.setViewVisibility(R.id.task_productivity_message,if(prefs.getBoolean("show_message",true))android.view.View.VISIBLE else android.view.View.GONE)
         views.setViewVisibility(R.id.task_section_label,android.view.View.VISIBLE)
         views.setTextViewText(R.id.task_section_label,"YOUR PRIORITIES")
         views.setTextColor(R.id.task_section_label,context.getColor(R.color.widget_tasks_secondary))
         views.setViewVisibility(R.id.widget_detail,android.view.View.VISIBLE)
         views.setTextColor(R.id.widget_detail,if(overdue>0)android.graphics.Color.rgb(190,92,72) else context.getColor(R.color.widget_tasks_secondary))
         views.setTextViewText(R.id.widget_footer,if(allDone)"Tap to plan your next day  ·  Open to manage" else if(total==0)"Tap to add your first task" else "Tap a task to complete  ·  Open to manage")
-        views.setViewVisibility(R.id.task_progress,android.view.View.VISIBLE)
+        views.setViewVisibility(R.id.task_progress,if(prefs.getBoolean("show_progress",true))android.view.View.VISIBLE else android.view.View.GONE)
         views.setProgressBar(R.id.task_progress,100,if(total==0) 0 else completed*100/total,false)
         views.setViewVisibility(R.id.task_one,android.view.View.GONE);views.setViewVisibility(R.id.task_two,android.view.View.GONE);views.setViewVisibility(R.id.task_three,android.view.View.GONE);views.setViewVisibility(R.id.task_four,android.view.View.GONE)
         views.setViewVisibility(R.id.task_add,android.view.View.VISIBLE)
@@ -127,11 +127,13 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         val density=context.resources.displayMetrics.density
         views.setInt(R.id.widget_card_root,"setGravity",android.view.Gravity.TOP or android.view.Gravity.START)
         views.setViewPadding(R.id.widget_card_root,(16*density).toInt(),(16*density).toInt(),(16*density).toInt(),(12*density).toInt())
-        views.setInt(R.id.widget_card_root,"setBackgroundResource",R.drawable.widget_tasks_bg)
+        val widgetTheme=prefs.getString("widget_theme","midnight")?:"midnight"
+        val backgroundRes=when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_bg;"amoled"->R.drawable.widget_tasks_amoled_bg;else->R.drawable.widget_tasks_bg}
+        views.setInt(R.id.widget_card_root,"setBackgroundResource",backgroundRes)
         val taskViews=listOf(R.id.task_one,R.id.task_two,R.id.task_three,R.id.task_four)
         val checkViews=listOf(R.id.task_one_check,R.id.task_two_check,R.id.task_three_check,R.id.task_four_check)
         val textViews=listOf(R.id.task_one_text,R.id.task_two_text,R.id.task_three_text,R.id.task_four_text)
-        ordered.take(4).forEachIndexed{slot,pair->
+        ordered.take(prefs.getInt("widget_rows",4).coerceIn(2,4)).forEachIndexed{slot,pair->
             val (index,o)=pair;val viewId=taskViews[slot]
             val checkId=checkViews[slot];val textId=textViews[slot]
             val title=o.optString("title","Untitled task")
