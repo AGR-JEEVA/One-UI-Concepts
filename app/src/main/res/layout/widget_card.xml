@@ -54,6 +54,16 @@
         android:paddingTop="3dp"
         android:visibility="gone" />
 
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
     <LinearLayout
         android:id="@+id/task_summary_row"
         android:layout_width="match_parent"
