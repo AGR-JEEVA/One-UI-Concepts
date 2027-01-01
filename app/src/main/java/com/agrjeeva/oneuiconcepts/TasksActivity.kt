@@ -75,7 +75,7 @@ class TasksActivity : Activity() {
   box.addView(space(8))
   box.addView(label("TASK CARD CORNERS",11f,muted,true))
   val radii=RadioGroup(this).apply{orientation=RadioGroup.HORIZONTAL}
-  listOf(12 to "Soft","20" to "Round","28" to "Pill").forEach{(value,title)->radii.addView(RadioButton(this).apply{text=title;tag=value.toString();setTextColor(fg);id=View.generateViewId();isChecked=value.toString()==currentRadius.toString()})}
+  listOf("12" to "Soft","20" to "Round","28" to "Pill").forEach{(value,title)->radii.addView(RadioButton(this).apply{text=title;tag=value.toString();setTextColor(fg);id=View.generateViewId();isChecked=value.toString()==currentRadius.toString()})}
   box.addView(radii)
   box.addView(space(8))
   val progress=Switch(this).apply{text="Show completion progress";setTextColor(fg);isChecked=prefs.getBoolean("show_progress",true)}
