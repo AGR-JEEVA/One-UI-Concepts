@@ -15,6 +15,7 @@ import android.widget.RemoteViews
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.sqrt
 
 /**
  * Minimal clock with a transparent widget surface and tall, clean white numerals.
@@ -49,13 +50,18 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
     }
 
     private fun createClockText(time: String, widthDp: Int, heightDp: Int, density: Float): Bitmap {
-        // Six-times supersampling gives the widget more source pixels before Android
-        // scales it to the launcher cell, improving smoothness on high-density screens.
-        val width = (widthDp * density * 6f).toInt().coerceIn(900, 3600)
-        val height = (heightDp * density * 6f).toInt().coerceIn(600, 3000)
+        // Keep the bitmap comfortably below Binder's transaction budget. The previous
+        // 6x full-size ARGB bitmap could exceed the limit and leave the launcher widget blank.
+        val requestedWidth = (widthDp * density * 3f).toInt().coerceAtLeast(1)
+        val requestedHeight = (heightDp * density * 3f).toInt().coerceAtLeast(1)
+        val maxPixels = 180_000f
+        val requestedPixels = requestedWidth.toFloat() * requestedHeight.toFloat()
+        val reduction = if (requestedPixels > maxPixels) sqrt(maxPixels / requestedPixels) else 1f
+        val width = (requestedWidth * reduction).toInt().coerceAtLeast(1)
+        val height = (requestedHeight * reduction).toInt().coerceAtLeast(1)
+
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-
         val typeface = if (android.os.Build.VERSION.SDK_INT >= 28) {
             Typeface.create(Typeface.create("sans-serif-condensed", Typeface.NORMAL), 300, false)
         } else {
@@ -64,10 +70,8 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
 
         val textSize = height * 0.67f
         val paint = Paint(
-            Paint.ANTI_ALIAS_FLAG or
-                Paint.SUBPIXEL_TEXT_FLAG or
-                Paint.LINEAR_TEXT_FLAG or
-                Paint.FILTER_BITMAP_FLAG
+            Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or
+                Paint.LINEAR_TEXT_FLAG or Paint.FILTER_BITMAP_FLAG
         ).apply {
             this.typeface = typeface
             this.textSize = textSize
