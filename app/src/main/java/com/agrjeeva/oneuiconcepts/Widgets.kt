@@ -93,14 +93,26 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setViewVisibility(R.id.widget_detail,android.view.View.GONE)
         views.setTextViewText(R.id.task_progress_label,if(total==0)"0% complete" else "${completed*100/total}% complete")
         views.setViewVisibility(R.id.task_progress_label,android.view.View.VISIBLE)
+        val allDone=total>0 && completed==total
+        val productivityMessage=when {
+            allDone -> "✓  All caught up! Great work."
+            overdue>0 -> "$overdue overdue task"+if(overdue==1) " needs attention" else "s need attention"
+            dueToday>0 -> "$dueToday task"+if(dueToday==1) " due today" else "s due today"
+            total==0 -> "A fresh start. Add your first task."
+            else -> "You're making progress. Keep it going."
+        }
+        views.setTextViewText(R.id.task_productivity_message,productivityMessage)
+        views.setTextColor(R.id.task_productivity_message,if(allDone)android.graphics.Color.rgb(35,139,120) else if(overdue>0)android.graphics.Color.rgb(190,92,72) else context.getColor(R.color.widget_tasks_secondary))
+        views.setViewVisibility(R.id.task_productivity_message,android.view.View.VISIBLE)
         views.setViewVisibility(R.id.task_section_label,android.view.View.VISIBLE)
         views.setTextViewText(R.id.task_section_label,"YOUR PRIORITIES")
         views.setTextColor(R.id.task_section_label,context.getColor(R.color.widget_tasks_secondary))
         views.setViewVisibility(R.id.widget_detail,android.view.View.VISIBLE)
         views.setTextColor(R.id.widget_detail,if(overdue>0)android.graphics.Color.rgb(190,92,72) else context.getColor(R.color.widget_tasks_secondary))
-        views.setTextViewText(R.id.widget_footer,if(total==0)"Tap to add your first task" else "Tap a task to complete  ·  Open to manage")
+        views.setTextViewText(R.id.widget_footer,if(allDone)"Tap to plan your next day  ·  Open to manage" else if(total==0)"Tap to add your first task" else "Tap a task to complete  ·  Open to manage")
         views.setViewVisibility(R.id.task_progress,android.view.View.VISIBLE)
         views.setProgressBar(R.id.task_progress,100,if(total==0) 0 else completed*100/total,false)
+        views.setInt(R.id.task_progress,"setProgressTintList",android.content.res.ColorStateList.valueOf(if(allDone)android.graphics.Color.rgb(35,139,120) else android.graphics.Color.rgb(35,139,120)))
         views.setViewVisibility(R.id.task_one,android.view.View.GONE);views.setViewVisibility(R.id.task_two,android.view.View.GONE);views.setViewVisibility(R.id.task_three,android.view.View.GONE);views.setViewVisibility(R.id.task_four,android.view.View.GONE)
         views.setViewVisibility(R.id.task_add,android.view.View.VISIBLE)
         views.setInt(R.id.task_add,"setBackgroundResource",R.drawable.widget_task_add_bg)
