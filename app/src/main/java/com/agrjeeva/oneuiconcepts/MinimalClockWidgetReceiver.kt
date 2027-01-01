@@ -6,9 +6,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.os.Build
-import android.os.Handler
-import android.os.Looper
 import android.text.SpannableString
 import android.text.style.RelativeSizeSpan
 import android.view.View
@@ -34,9 +31,6 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
                 if (colonIndex >= 0) setSpan(RelativeSizeSpan(1.22f), colonIndex, colonIndex + 1, SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
             views.setTextViewText(R.id.minimal_clock_time, styledTime)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                views.setViewAlpha(R.id.minimal_clock_time, 0f)
-            }
             
             val open = Intent(context, MainActivity::class.java).apply {
                 putExtra(MainActivity.EXTRA_OPEN_CLOCK_STUDIO, true)
@@ -48,18 +42,6 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.minimal_clock_root, pending)
             manager.updateAppWidget(id, views)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                val handler = Handler(Looper.getMainLooper())
-                listOf(0.35f, 0.7f, 1f).forEachIndexed { frame, alpha ->
-                    handler.postDelayed({
-                        val frameViews = RemoteViews(context.packageName, R.layout.widget_minimal_clock)
-                        frameViews.setTextViewText(R.id.minimal_clock_time, styledTime)
-                        frameViews.setViewAlpha(R.id.minimal_clock_time, alpha)
-                        frameViews.setOnClickPendingIntent(R.id.minimal_clock_root, pending)
-                        manager.updateAppWidget(id, frameViews)
-                    }, (frame + 1) * 55L)
-                }
-            }
         }
     }
 
