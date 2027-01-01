@@ -17,7 +17,7 @@
         android:includeFontPadding="false"
         android:singleLine="true"
         android:letterSpacing="-0.025"
-        android:scaleX="0.88"
-        android:scaleY="2.05"
+        android:scaleX="0.80"
+        android:scaleY="2.25"
         android:ellipsize="none" />
 </FrameLayout>
