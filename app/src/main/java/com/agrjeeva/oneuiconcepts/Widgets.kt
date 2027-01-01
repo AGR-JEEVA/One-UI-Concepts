@@ -135,17 +135,22 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         val priorityViews=listOf(R.id.task_one_priority,R.id.task_two_priority,R.id.task_three_priority,R.id.task_four_priority)
         val textViews=listOf(R.id.task_one_text,R.id.task_two_text,R.id.task_three_text,R.id.task_four_text)
         val displayedCount=ordered.size.coerceAtMost(prefs.getInt("widget_rows",4).coerceIn(2,4))
-        val denseLayout=displayedCount>=4
-        if(denseLayout){
+        val compactLayout=displayedCount>=3
+        if(compactLayout){
+            // Keep the progress bar and its percentage together near the header.
+            // Reclaim vertical space below the counters for the task cards.
             views.setViewVisibility(R.id.task_productivity_message,android.view.View.GONE)
             views.setViewVisibility(R.id.widget_detail,android.view.View.GONE)
             views.setViewVisibility(R.id.task_section_label,android.view.View.GONE)
             views.setViewVisibility(R.id.task_add,android.view.View.GONE)
             views.setViewVisibility(R.id.widget_footer,android.view.View.GONE)
-            views.setViewPadding(R.id.task_one,12,3,12,3)
-            views.setViewPadding(R.id.task_two,12,3,12,3)
-            views.setViewPadding(R.id.task_three,12,3,12,3)
-            views.setViewPadding(R.id.task_four,12,3,12,3)
+            val compactPad=(4*density).toInt()
+            views.setViewPadding(R.id.task_one,(12*density).toInt(),compactPad,(12*density).toInt(),compactPad)
+            views.setViewPadding(R.id.task_two,(12*density).toInt(),compactPad,(12*density).toInt(),compactPad)
+            views.setViewPadding(R.id.task_three,(12*density).toInt(),compactPad,(12*density).toInt(),compactPad)
+            views.setViewPadding(R.id.task_four,(12*density).toInt(),compactPad,(12*density).toInt(),compactPad)
+            val compactTextSize=if(displayedCount>=4)14f else 15f
+            textViews.forEach{views.setTextViewTextSize(it,android.util.TypedValue.COMPLEX_UNIT_SP,compactTextSize)}
             views.setTextViewTextSize(R.id.widget_main,android.util.TypedValue.COMPLEX_UNIT_SP,20f)
         } else {
             views.setViewVisibility(R.id.task_add,android.view.View.VISIBLE)
