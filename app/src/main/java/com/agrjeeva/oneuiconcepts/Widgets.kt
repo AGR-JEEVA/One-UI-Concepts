@@ -390,11 +390,23 @@ private fun bubbleDigitHighlightPath(digit: Char): Path {
     return p
 }
 
+private object BubbleClockBitmapCache {
+    // Keep only a small number of rendered sizes to avoid repeated Canvas work
+    // while bounding memory use across launcher resize operations.
+    private val cache = android.util.LruCache<String, Bitmap>(4)
+
+    @Synchronized fun get(key: String): Bitmap? = cache.get(key)
+    @Synchronized fun put(key: String, bitmap: Bitmap) { cache.put(key, bitmap) }
+}
+
 private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, heightPx: Int): Bitmap {
     val prefs = context.getSharedPreferences(CLOCK_PREFS, Context.MODE_PRIVATE)
-    val palette = clockPalette(prefs.getString(CLOCK_PALETTE, "ocean") ?: "ocean")
+    val paletteName = prefs.getString(CLOCK_PALETTE, "ocean") ?: "ocean"
     val width = widthPx.coerceIn(160, 1600)
     val height = heightPx.coerceIn(120, 1200)
+    val cacheKey = "$digits|$width|$height|$paletteName"
+    BubbleClockBitmapCache.get(cacheKey)?.let { return it }
+    val palette = clockPalette(paletteName)
     val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
 
@@ -483,6 +495,7 @@ private fun bubbleClockBitmap(context: Context, digits: String, widthPx: Int, he
         canvas.drawPath(highlightPath, highlight)
     }
     canvas.restore()
+    BubbleClockBitmapCache.put(cacheKey, bitmap)
     return bitmap
 }
 class BubbleClockWidgetReceiver : AdaptiveWidgetProvider() {
