@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center_vertical"
-    android:padding="16dp"
+    android:padding="10dp"
     android:background="@drawable/widget_tasks_bg">
 
     <TextView
@@ -14,9 +14,9 @@
         android:layout_height="wrap_content"
         android:text="WIDGET"
         android:textColor="@color/widget_text_primary"
-        android:textSize="12sp"
+        android:textSize="10sp"
         android:fontFamily="sans"
-        android:letterSpacing="0.10" />
+        android:letterSpacing="0.08" />
 
     <TextView
         android:id="@+id/widget_main"
@@ -24,7 +24,7 @@
         android:layout_height="wrap_content"
         android:text="Preview"
         android:textColor="@color/widget_text_primary"
-        android:textSize="27sp"
+        android:textSize="23sp"
         android:textStyle="bold"
         android:fontFamily="sans"
         android:includeFontPadding="false"
@@ -89,8 +89,8 @@
 
         <ImageView
             android:id="@+id/spending_chart"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:contentDescription="Spending by category doughnut chart"
             android:scaleType="fitCenter" />
     </LinearLayout>
@@ -113,14 +113,14 @@
         android:layout_height="wrap_content"
         android:text="+  Add expense"
         android:textColor="@color/spending_action_text"
-        android:textSize="13sp"
+        android:textSize="12sp"
         android:textStyle="bold"
         android:background="@drawable/widget_spending_action_bg"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
-        android:paddingTop="7dp"
-        android:paddingBottom="7dp"
-        android:layout_marginTop="7dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:layout_marginTop="4dp"
         android:visibility="gone" />
 
     <TextView
