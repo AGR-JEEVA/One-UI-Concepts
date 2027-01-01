@@ -11,36 +11,36 @@
     <!-- Upper glass panel -->
     <path
         android:fillColor="#30FFFFFF"
-        android:pathData="M38,4 L362,4 Q396,4 396,38 L396,180 C340,202 285,214 224,205 C144,193 82,219 4,248 L4,38 Q4,4 38,4 Z" />
+        android:pathData="M38,4 L362,4 Q396,4 396,38 L396,155 C337,180 285,211 218,190 C135,165 75,220 4,250 L4,38 Q4,4 38,4 Z" />
     <!-- Central translucent panel -->
     <path
         android:fillColor="#1AFFFFFF"
-        android:pathData="M4,248 C82,219 144,193 224,205 C285,214 340,202 396,180 L396,370 C324,383 260,394 194,386 C122,378 65,406 4,432 Z" />
+        android:pathData="M4,250 C75,220 135,165 218,190 C285,211 337,180 396,155 L396,345 C340,370 280,405 205,380 C130,350 70,400 4,430 Z" />
     <!-- Lower glass panel -->
     <path
         android:fillColor="#22FFFFFF"
-        android:pathData="M4,432 C65,406 122,378 194,386 C260,394 324,383 396,370 L396,562 Q396,596 362,596 L38,596 Q4,596 4,562 Z" />
+        android:pathData="M4,430 C70,400 130,350 205,380 C280,405 340,370 396,345 L396,562 Q396,596 362,596 L38,596 Q4,596 4,562 Z" />
     <!-- Curved seams and soft highlights -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#99706452"
-        android:strokeWidth="2.6"
-        android:pathData="M4,248 C82,219 144,193 224,205 C285,214 340,202 396,180" />
+        android:strokeColor="#B04F493E"
+        android:strokeWidth="3.2"
+        android:pathData="M4,255 C75,225 135,170 218,195 C285,216 337,185 396,160" />
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#A6FFFFFF"
+        android:strokeColor="#D6FFFFFF"
         android:strokeWidth="1.4"
-        android:pathData="M4,244 C82,215 144,189 224,201 C285,210 340,198 396,176" />
+        android:pathData="M4,246 C75,216 135,161 218,186 C285,207 337,176 396,151" />
     <path
         android:fillColor="#00000000"
         android:strokeColor="#66594F43"
         android:strokeWidth="2.6"
-        android:pathData="M4,432 C65,406 122,378 194,386 C260,394 324,383 396,370" />
+        android:pathData="M4,435 C70,405 130,355 205,385 C280,410 340,375 396,350" />
     <path
         android:fillColor="#00000000"
         android:strokeColor="#66FFFFFF"
         android:strokeWidth="1.4"
-        android:pathData="M4,428 C65,402 122,374 194,382 C260,390 324,379 396,366" />
+        android:pathData="M4,426 C70,396 130,346 205,376 C280,401 340,366 396,341" />
     <!-- Fine outer rim and inner glass highlight -->
     <path
         android:fillColor="#00000000"
