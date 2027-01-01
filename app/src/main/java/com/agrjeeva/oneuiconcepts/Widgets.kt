@@ -162,6 +162,12 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
             views.setViewVisibility(R.id.task_section_label,android.view.View.VISIBLE)
             textViews.forEach{views.setTextViewTextSize(it,android.util.TypedValue.COMPLEX_UNIT_SP,15f)}
         }
+        // Re-apply the quick-add label after responsive visibility/layout changes.
+        views.setTextViewText(R.id.task_add,"＋  Add a task")
+        views.setTextColor(R.id.task_add,android.graphics.Color.WHITE)
+        views.setTextViewTextSize(R.id.task_add,android.util.TypedValue.COMPLEX_UNIT_SP,13f)
+        views.setInt(R.id.task_add,"setGravity",android.view.Gravity.CENTER)
+        views.setViewPadding(R.id.task_add,(16*density).toInt(),(10*density).toInt(),(16*density).toInt(),(10*density).toInt())
         ordered.take(displayedCount).forEachIndexed{slot,pair->
             val (index,o)=pair;val viewId=taskViews[slot]
             val checkId=checkViews[slot];val textId=textViews[slot];val priorityId=priorityViews[slot]
