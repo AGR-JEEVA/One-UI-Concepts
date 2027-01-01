@@ -49,7 +49,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         val height = 1000
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        val typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
+        // Android does not ship Apple SF Pro. sans-serif-thin is the closest built-in thin display face.\n        val typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
             textSize = 390f
@@ -74,18 +74,47 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         canvas.save()
         canvas.scale(horizontalScale, verticalScale, width / 2f, height / 2f)
         val baseline = height / 2f - (bounds.top + bounds.bottom) / 2f
-        canvas.drawText(time, width / 2f, baseline, textPaint)
-
-        // Fine specular edge gives the numerals a refractive, glass-like rim.
-        val edgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        // A restrained cool shadow adds depth without creating a panel behind the clock.
+        val depthPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             this.typeface = typeface
             textSize = 390f
             textAlign = Paint.Align.CENTER
             style = Paint.Style.STROKE
-            strokeWidth = 1.6f
-            color = Color.argb(105, 255, 255, 255)
+            strokeWidth = 3.2f
+            color = Color.argb(48, 18, 42, 68)
+            setShadowLayer(3f, 1.5f, 2.5f, Color.argb(55, 20, 45, 72))
         }
-        canvas.drawText(time, width / 2f, baseline, edgePaint)
+        canvas.drawText(time, width / 2f, baseline, depthPaint)
+
+        // Translucent cool-white fill, like a softly refracting glass surface.
+        canvas.drawText(time, width / 2f, baseline, textPaint)
+
+        // Fine upper-left specular rim and a faint lower edge create the glass highlight.
+        val highlightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.typeface = typeface
+            textSize = 390f
+            textAlign = Paint.Align.CENTER
+            style = Paint.Style.STROKE
+            strokeWidth = 1.35f
+            color = Color.argb(145, 255, 255, 255)
+        }
+        canvas.save()
+        canvas.translate(-0.8f, -1.1f)
+        canvas.drawText(time, width / 2f, baseline, highlightPaint)
+        canvas.restore()
+
+        val lowerRimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.typeface = typeface
+            textSize = 390f
+            textAlign = Paint.Align.CENTER
+            style = Paint.Style.STROKE
+            strokeWidth = 0.9f
+            color = Color.argb(65, 120, 175, 210)
+        }
+        canvas.save()
+        canvas.translate(0.7f, 1.0f)
+        canvas.drawText(time, width / 2f, baseline, lowerRimPaint)
+        canvas.restore()
         canvas.restore()
         return bitmap
     }
