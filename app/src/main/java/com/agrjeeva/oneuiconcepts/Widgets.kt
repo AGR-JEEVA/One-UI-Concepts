@@ -95,7 +95,7 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setViewVisibility(R.id.task_progress_label,if(prefs.getBoolean("show_progress",true))android.view.View.VISIBLE else android.view.View.GONE)
         val allDone=total>0 && completed==total
         val productivityMessage=when {
-            allDone -> "✓  All caught up! Great work."
+            allDone -> "✓  All tasks complete. Enjoy the moment."
             overdue>0 -> "$overdue overdue task"+if(overdue==1) " needs attention" else "s need attention"
             dueToday>0 -> "$dueToday task"+if(dueToday==1) " due today" else "s due today"
             total==0 -> "A fresh start. Add your first task."
@@ -128,7 +128,7 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setInt(R.id.widget_card_root,"setGravity",android.view.Gravity.TOP or android.view.Gravity.START)
         views.setViewPadding(R.id.widget_card_root,(16*density).toInt(),(16*density).toInt(),(16*density).toInt(),(12*density).toInt())
         val widgetTheme=prefs.getString("widget_theme","midnight")?:"midnight"
-        val backgroundRes=when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_bg;"amoled"->R.drawable.widget_tasks_amoled_bg;else->R.drawable.widget_tasks_bg}
+        val backgroundRes=if(allDone) when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_success_bg;"amoled"->R.drawable.widget_tasks_amoled_success_bg;else->R.drawable.widget_tasks_success_bg} else when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_bg;"amoled"->R.drawable.widget_tasks_amoled_bg;else->R.drawable.widget_tasks_bg}
         views.setInt(R.id.widget_card_root,"setBackgroundResource",backgroundRes)
         val accentColor=when(prefs.getString("widget_accent","teal")){"blue"->android.graphics.Color.rgb(104,170,255);"violet"->android.graphics.Color.rgb(190,145,255);"amber"->android.graphics.Color.rgb(255,190,100);else->android.graphics.Color.rgb(101,214,181)}
         val checkStyle=prefs.getString("widget_check_style","rounded")?:"rounded"
