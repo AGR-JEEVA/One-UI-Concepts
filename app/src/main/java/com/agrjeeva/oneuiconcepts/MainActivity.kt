@@ -326,23 +326,58 @@ class MainActivity : Activity() {
     }
 
     private fun buildEditorPage(root: LinearLayout) {
-        val tasks = editSection == "tasks"
-        buildHeader(root, "WIDGET CONTENT", if (tasks) "My Tasks" else "Spending", "Make the widget feel like yours")
+        buildHeader(root, "PERSONALISE", "Widget editor", "Fine-tune the content on your home screen")
         root.addView(space(18))
+
+        val tasks = editSection == "tasks"
+        val chooser = card(cardColor, 22)
+        chooser.addView(label("CHOOSE A WIDGET", 11f, accent, true))
+        chooser.addView(space(10))
+        val choices = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val tasksButton = actionButton("✓  My Tasks", if (tasks) accent else softColor, if (tasks) Color.WHITE else textColor)
+        val spendingButton = actionButton("₹  Spending", if (!tasks) accent else softColor, if (!tasks) Color.WHITE else textColor)
+        tasksButton.setOnClickListener { editSection = "tasks"; renderScreen() }
+        spendingButton.setOnClickListener { editSection = "spending"; renderScreen() }
+        choices.addView(tasksButton, LinearLayout.LayoutParams(0, dp(50), 1f))
+        choices.addView(spendingButton, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(9) })
+        chooser.addView(choices)
+        root.addView(chooser)
+        root.addView(space(14))
+
         val prefs = getSharedPreferences(if (tasks) "widget_tasks" else "widget_spending", MODE_PRIVATE)
         val panel = card(cardColor, 24)
-        panel.addView(label(if (tasks) "YOUR CHECKLIST" else "MONTHLY SUMMARY", 11f, accent, true))
-        panel.addView(space(8))
-        panel.addView(label(if (tasks) "Edit the two items shown on your widget." else "Enter the amount you want displayed.", 14f, subColor))
+        val intro = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val icon = label(if (tasks) "✓" else "₹", 21f, Color.WHITE, true).apply {
+            gravity = Gravity.CENTER
+            background = gradient(if (tasks) intArrayOf(purple, blend(purple, Color.BLACK, 0.2f)) else intArrayOf(teal, blend(teal, Color.BLACK, 0.2f)), 15)
+        }
+        intro.addView(icon, LinearLayout.LayoutParams(dp(48), dp(48)))
+        val introText = column().apply { setPadding(dp(12), 0, 0, 0) }
+        introText.addView(label(if (tasks) "My Tasks" else "Spending", 18f, textColor, true))
+        introText.addView(label(if (tasks) "Two quick checklist items" else "A simple manual summary", 12f, subColor))
+        intro.addView(introText, LinearLayout.LayoutParams(0, -2, 1f))
+        panel.addView(intro)
         panel.addView(space(16))
+        val divider = View(this).apply { setBackgroundColor(if (darkMode) Color.rgb(48, 55, 70) else Color.rgb(237, 239, 245)) }
+        panel.addView(divider, LinearLayout.LayoutParams(-1, dp(1)))
+        panel.addView(space(15))
+        panel.addView(label(if (tasks) "YOUR CHECKLIST" else "MONTHLY SUMMARY", 11f, accent, true))
+        panel.addView(space(6))
+        panel.addView(label(if (tasks) "Edit the two items shown on your widget." else "Set the amount and supporting label shown on your widget.", 13f, subColor))
+        panel.addView(space(15))
+
         val firstValue = if (tasks) prefs.getString("task_one_text", "Review priorities") ?: "Review priorities" else prefs.getString("amount", "12450") ?: "12450"
         val secondValue = if (tasks) prefs.getString("task_two_text", "Plan the day") ?: "Plan the day" else prefs.getString("note", "Total spending · Personal") ?: "Total spending · Personal"
-        val first = editorField(panel, if (tasks) "Task 1" else "Amount in INR", firstValue, if (tasks) "e.g. Review priorities" else "e.g. 12450", if (tasks) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES else InputType.TYPE_CLASS_NUMBER)
-        panel.addView(space(12))
-        val second = editorField(panel, if (tasks) "Task 2" else "Subtitle", secondValue, if (tasks) "e.g. Plan the day" else "e.g. Total spending · Personal", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
+        val first = editorField(panel, if (tasks) "Task 1" else "Amount (₹)", firstValue, if (tasks) "e.g. Review priorities" else "e.g. 12450", if (tasks) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES else InputType.TYPE_CLASS_NUMBER)
+        panel.addView(space(13))
+        val second = editorField(panel, if (tasks) "Task 2" else "Subtitle", secondValue, if (tasks) "e.g. Plan the day" else "e.g. Monthly total", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
         root.addView(panel)
         root.addView(space(14))
-        val save = actionButton("Save changes", accent, Color.WHITE)
+
+        val save = actionButton("Save changes", accent, Color.WHITE).apply {
+            minHeight = dp(54)
+            textSize = 14f
+        }
         save.setOnClickListener {
             val a = first.text.toString().trim()
             val b = second.text.toString().trim()
@@ -372,7 +407,7 @@ class MainActivity : Activity() {
         back.setOnClickListener { activeTab = TAB_WIDGETS; renderScreen() }
         root.addView(back)
         root.addView(space(14))
-        root.addView(infoCard("TIP", if (tasks) "Tap either task on the home-screen widget to mark it complete." else "This is a manual display amount; it is not connected to your bank or payment apps.", "i", null))
+        root.addView(infoCard("TIP", if (tasks) "Tap a task on your home-screen widget to mark it complete. For reminders and due dates, open the full My Tasks app." else "This is a manual display amount; it is not connected to your bank or payment apps.", "i", null))
     }
 
     private fun editorField(parent: LinearLayout, title: String, value: String, hint: String, inputType: Int): EditText {
