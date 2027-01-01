@@ -49,7 +49,8 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         val height = 1000
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        // Android does not ship Apple SF Pro. sans-serif-thin is the closest built-in thin display face.\n        val typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
+        // Use Android's condensed light system face for the tall, narrow SF-style clock proportions.
+        val typeface = Typeface.create("sans-serif-condensed-light", Typeface.NORMAL)
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
             textSize = 390f
@@ -69,8 +70,8 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         }
         val bounds = android.graphics.Rect()
         textPaint.getTextBounds(time, 0, time.length, bounds)
-        val horizontalScale = 0.62f
-        val verticalScale = 1.85f
+        val horizontalScale = 0.84f
+        val verticalScale = 1.55f
         canvas.save()
         canvas.scale(horizontalScale, verticalScale, width / 2f, height / 2f)
         val baseline = height / 2f - (bounds.top + bounds.bottom) / 2f
