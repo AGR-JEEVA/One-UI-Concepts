@@ -74,6 +74,29 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         canvas.save()
         canvas.scale(horizontalScale, verticalScale, width / 2f, height / 2f)
         val baseline = height / 2f - (bounds.top + bounds.bottom) / 2f
+        // A very soft halo is clipped to the glyph outline; no panel is drawn.
+        val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.typeface = typeface
+            textSize = 390f
+            textAlign = Paint.Align.CENTER
+            style = Paint.Style.STROKE
+            strokeWidth = 8f
+            color = Color.argb(35, 210, 238, 255)
+            setShadowLayer(8f, 0f, 0f, Color.argb(75, 190, 225, 255))
+        }
+        canvas.drawText(time, width / 2f, baseline, glowPaint)
+
+        // A fine cool inner contour makes the digits read as rounded glass.
+        val contourPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.typeface = typeface
+            textSize = 390f
+            textAlign = Paint.Align.CENTER
+            style = Paint.Style.STROKE
+            strokeWidth = 2.4f
+            color = Color.argb(72, 105, 157, 198)
+        }
+        canvas.drawText(time, width / 2f, baseline, contourPaint)
+
         // A restrained cool shadow adds depth without creating a panel behind the clock.
         val depthPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             this.typeface = typeface
