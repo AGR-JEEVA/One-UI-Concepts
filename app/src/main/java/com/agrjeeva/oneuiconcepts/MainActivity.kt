@@ -172,8 +172,8 @@ class MainActivity : Activity() {
         root.addView(section)
         root.addView(space(12))
 
-        root.addView(widgetTile("✓", "My Tasks", "Edit your task names and checklist", "EDIT", purple) {
-            editSection = "tasks"; activeTab = TAB_EDIT; renderScreen()
+        root.addView(widgetTile("✓", "My Tasks", "Manage tasks, due dates and reminders", "OPEN", purple) {
+            startActivity(Intent(this, TasksActivity::class.java))
         })
         root.addView(space(10))
         root.addView(widgetTile("12", "Bubble Clock", "Colourful digital clock display", "4 × 2", teal) {
@@ -349,9 +349,9 @@ class MainActivity : Activity() {
         root.addView(space(14))
         root.addView(infoCard("BUILT FOR ONE UI", "Designed with Samsung-style spacing, rounded surfaces and adaptive light or dark appearance.", "✦", null))
         root.addView(space(10))
-        root.addView(infoCard("WIDGET COLLECTION", "Bubble Clock · My Tasks · Spending", "▦", null))
+        root.addView(infoCard("WIDGET COLLECTION", "My Tasks · Bubble Clock", "▦", null))
         root.addView(space(10))
-        root.addView(infoCard("DATA NOTE", "Spending currently displays sample figures. Task items are interactive demo tasks.", "i", null))
+        root.addView(infoCard("DATA NOTE", "Your task list is stored locally on this device. Reminders use Android notifications.", "i", null))
         root.addView(space(18))
         root.addView(label("ONE UI CONCEPTS · Version 1.1", 12f, subColor).apply { gravity = Gravity.CENTER })
     }
