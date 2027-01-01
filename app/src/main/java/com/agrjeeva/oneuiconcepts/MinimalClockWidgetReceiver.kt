@@ -29,8 +29,6 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         ids.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.widget_minimal_clock)
             val options = manager.getAppWidgetOptions(id)
-            // Use the real widget bounds. Artificial minimum dimensions distort the
-            // bitmap when Android scales it into a short 4x2 widget.
             val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 280).coerceAtLeast(80)
             val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 140).coerceAtLeast(60)
             views.setImageViewBitmap(
@@ -51,7 +49,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
     }
 
     private fun createClockText(time: String, widthDp: Int, heightDp: Int, density: Float): Bitmap {
-        // Render above screen resolution for clean edges on both compact and large widgets.
+        // Supersampling preserves crisp edges across compact and large widget sizes.
         val width = (widthDp * density * 4f).toInt().coerceIn(600, 2800)
         val height = (heightDp * density * 4f).toInt().coerceIn(400, 2400)
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
@@ -63,26 +61,45 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
             Typeface.create("sans-serif-condensed-light", Typeface.NORMAL)
         }
 
-        // Let the height drive the glyph size, then compress only as much as needed
-        // to keep the complete HH:mm string safely inside the widget width.
-        val textSize = height * 0.76f
+        // Slightly reduce the previous glyph height while retaining the elongated form.
+        val textSize = height * 0.67f
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
             this.textSize = textSize
-            textAlign = Paint.Align.CENTER
+            textAlign = Paint.Align.LEFT
             color = Color.WHITE
             style = Paint.Style.FILL
         }
 
-        val measuredWidth = paint.measureText(time).coerceAtLeast(1f)
-        val horizontalScale = minOf(0.78f, width * 0.90f / measuredWidth).coerceAtMost(1f)
+        val colonScale = 1.28f
+        val advances = FloatArray(time.length) { index ->
+            val charWidth = paint.measureText(time, index, index + 1)
+            if (time[index] == ':') charWidth * colonScale else charWidth
+        }
+        val totalWidth = advances.sum().coerceAtLeast(1f)
+        val horizontalScale = minOf(1f, width * 0.90f / totalWidth)
+
         val bounds = android.graphics.Rect()
         paint.getTextBounds(time, 0, time.length, bounds)
         val baseline = height / 2f - (bounds.top + bounds.bottom) / 2f
 
         canvas.save()
         canvas.scale(horizontalScale, 1f, width / 2f, height / 2f)
-        canvas.drawText(time, width / 2f, baseline, paint)
+        var cursor = width / 2f - totalWidth / 2f
+        time.forEachIndexed { index, character ->
+            val charWidth = paint.measureText(character.toString())
+            if (character == ':') {
+                val drawnWidth = charWidth * colonScale
+                canvas.save()
+                canvas.scale(colonScale, 1f, cursor, baseline)
+                canvas.drawText(character.toString(), cursor, baseline, paint)
+                canvas.restore()
+                cursor += drawnWidth
+            } else {
+                canvas.drawText(character.toString(), cursor, baseline, paint)
+                cursor += charWidth
+            }
+        }
         canvas.restore()
         return bitmap
     }
