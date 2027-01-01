@@ -77,19 +77,23 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
     val ordered=(0 until total).mapNotNull{i->tasks.optJSONObject(i)?.let{i to it}}.sortedWith(compareBy<Pair<Int,org.json.JSONObject>>{it.second.optBoolean("done",false)}.thenBy{when(it.second.optString("priority")){"High"->0;"Medium"->1;else->2}}.thenBy{it.second.optLong("due",Long.MAX_VALUE)})
     ids.forEach{id->
         val views=RemoteViews(context.packageName,R.layout.widget_card)
-        views.setTextViewText(R.id.widget_title,"MY TASKS")
-        views.setTextViewText(R.id.widget_main,if(total==0)"Your tasks" else "$completed of $total completed")
+        views.setTextViewText(R.id.widget_title,"MY TASKS  ·  DAILY OVERVIEW")
+        views.setTextViewText(R.id.widget_main,if(total==0)"Ready when you are" else "$completed of $total completed")
         val dayStart=java.util.Calendar.getInstance().apply{set(java.util.Calendar.HOUR_OF_DAY,0);set(java.util.Calendar.MINUTE,0);set(java.util.Calendar.SECOND,0);set(java.util.Calendar.MILLISECOND,0)}.timeInMillis
         val dayEnd=dayStart+24L*60L*60L*1000L
         var dueToday=0;var overdue=0;var upcoming=0
         for(i in 0 until total){val task=tasks.optJSONObject(i)?:continue;val due=task.optLong("due",0L);if(task.optBoolean("done",false)||due==0L)continue;when{due<dayStart->overdue++;due<dayEnd->dueToday++;else->upcoming++}}
-        views.setTextViewText(R.id.widget_detail,"TODAY  $dueToday     UPCOMING  $upcoming     OVERDUE  $overdue")
+        views.setTextViewText(R.id.widget_detail,"TODAY  $dueToday      UPCOMING  $upcoming      OVERDUE  $overdue")
+        views.setViewVisibility(R.id.task_section_label,android.view.View.VISIBLE)
+        views.setTextViewText(R.id.task_section_label,"YOUR PRIORITIES")
+        views.setTextColor(R.id.task_section_label,context.getColor(R.color.widget_tasks_secondary))
         views.setViewVisibility(R.id.widget_detail,android.view.View.VISIBLE)
         views.setTextColor(R.id.widget_detail,if(overdue>0)android.graphics.Color.rgb(190,92,72) else context.getColor(R.color.widget_tasks_secondary))
         views.setTextViewText(R.id.widget_footer,if(total==0)"Tap to add your first task" else "Tap a task to complete  ·  Open to manage")
         views.setViewVisibility(R.id.task_progress,android.view.View.VISIBLE)
         views.setProgressBar(R.id.task_progress,100,if(total==0) 0 else completed*100/total,false)
         views.setViewVisibility(R.id.task_one,android.view.View.GONE);views.setViewVisibility(R.id.task_two,android.view.View.GONE);views.setViewVisibility(R.id.task_three,android.view.View.GONE);views.setViewVisibility(R.id.task_four,android.view.View.GONE)
+        views.setViewVisibility(R.id.task_add,android.view.View.VISIBLE)
         views.setTextColor(R.id.widget_title,context.getColor(R.color.widget_tasks_text))
         views.setTextColor(R.id.widget_main,context.getColor(R.color.widget_tasks_text))
         views.setTextColor(R.id.widget_footer,context.getColor(R.color.widget_tasks_secondary))
@@ -118,6 +122,9 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         }
         val open=PendingIntent.getActivity(context,id+8000,Intent(context,TasksActivity::class.java),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         views.setOnClickPendingIntent(R.id.widget_card_root,open)
+        val addIntent=Intent(context,TasksActivity::class.java).putExtra("quick_add_task",true)
+        val addPending=PendingIntent.getActivity(context,id+8100,addIntent,PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        views.setOnClickPendingIntent(R.id.task_add,addPending)
         manager.updateAppWidget(id,views)
     }
 }
