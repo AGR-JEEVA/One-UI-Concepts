@@ -24,8 +24,8 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         val time = now.format(DateTimeFormatter.ofPattern(if (use24Hour) "HH:mm" else "hh:mm", Locale.getDefault()))
         ids.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.widget_minimal_clock)
-            views.setTextViewText(R.id.minimal_clock_hours, time.substring(0, 2))
-            views.setTextViewText(R.id.minimal_clock_minutes, time.substring(3, 5))
+            views.setTextViewText(R.id.minimal_clock_time, time)
+            
             val open = Intent(context, MainActivity::class.java).apply {
                 putExtra(MainActivity.EXTRA_OPEN_CLOCK_STUDIO, true)
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
