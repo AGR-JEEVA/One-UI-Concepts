@@ -79,6 +79,8 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setTextViewText(R.id.widget_main,if(total==0)"Your tasks" else "$completed of $total completed")
         views.setTextViewText(R.id.widget_footer,if(total==0)"Tap to add your first task" else "Tap a task to complete · Open to manage")
         views.setViewVisibility(R.id.widget_detail,android.view.View.GONE)
+        views.setViewVisibility(R.id.task_progress,android.view.View.VISIBLE)
+        views.setProgressBar(R.id.task_progress,100,if(total==0) 0 else completed*100/total,false)
         views.setViewVisibility(R.id.task_one,android.view.View.GONE);views.setViewVisibility(R.id.task_two,android.view.View.GONE)
         views.setTextColor(R.id.widget_title,context.getColor(R.color.widget_tasks_text))
         views.setTextColor(R.id.widget_main,context.getColor(R.color.widget_tasks_text))
