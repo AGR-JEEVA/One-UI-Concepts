@@ -30,6 +30,19 @@
         android:includeFontPadding="false"
         android:paddingTop="7dp" />
 
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="@color/widget_tasks_text"
+        android:progressBackgroundTint="#2A7A7A7A"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/widget_detail"
         android:layout_width="match_parent"
