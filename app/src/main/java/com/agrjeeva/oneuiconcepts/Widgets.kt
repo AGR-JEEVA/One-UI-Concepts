@@ -139,27 +139,28 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         val priorityViews=listOf(R.id.task_one_priority,R.id.task_two_priority,R.id.task_three_priority,R.id.task_four_priority)
         val textViews=listOf(R.id.task_one_text,R.id.task_two_text,R.id.task_three_text,R.id.task_four_text)
         val displayedCount=ordered.size.coerceAtMost(prefs.getInt("widget_rows",4).coerceIn(2,4))
-        val compactLayout=displayedCount>=3
+        val compactLayout=displayedCount>=4
         if(compactLayout){
-            // Keep the progress bar and its percentage together near the header.
-            // Reclaim vertical space below the counters for the task cards.
+            // Four tasks use a denser card rhythm, but retain dashboard structure and a quick-add action.
             views.setViewVisibility(R.id.task_productivity_message,android.view.View.GONE)
             views.setViewVisibility(R.id.widget_detail,android.view.View.GONE)
-            views.setViewVisibility(R.id.task_section_label,android.view.View.GONE)
-            views.setViewVisibility(R.id.task_add,android.view.View.GONE)
-            views.setViewVisibility(R.id.widget_footer,android.view.View.GONE)
-            val compactPad=(4*density).toInt()
-            views.setViewPadding(R.id.task_one,(12*density).toInt(),compactPad,(12*density).toInt(),compactPad)
-            views.setViewPadding(R.id.task_two,(12*density).toInt(),compactPad,(12*density).toInt(),compactPad)
-            views.setViewPadding(R.id.task_three,(12*density).toInt(),compactPad,(12*density).toInt(),compactPad)
-            views.setViewPadding(R.id.task_four,(12*density).toInt(),compactPad,(12*density).toInt(),compactPad)
-            val compactTextSize=if(displayedCount>=4)14f else 15f
-            textViews.forEach{views.setTextViewTextSize(it,android.util.TypedValue.COMPLEX_UNIT_SP,compactTextSize)}
+            views.setViewVisibility(R.id.task_section_label,android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.task_add,android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.widget_footer,android.view.View.VISIBLE)
+            views.setViewPadding(R.id.task_one,(12*density).toInt(),(6*density).toInt(),(12*density).toInt(),(6*density).toInt())
+            views.setViewPadding(R.id.task_two,(12*density).toInt(),(6*density).toInt(),(12*density).toInt(),(6*density).toInt())
+            views.setViewPadding(R.id.task_three,(12*density).toInt(),(6*density).toInt(),(12*density).toInt(),(6*density).toInt())
+            views.setViewPadding(R.id.task_four,(12*density).toInt(),(6*density).toInt(),(12*density).toInt(),(6*density).toInt())
+            textViews.forEach{views.setTextViewTextSize(it,android.util.TypedValue.COMPLEX_UNIT_SP,14f)}
             views.setTextViewTextSize(R.id.widget_main,android.util.TypedValue.COMPLEX_UNIT_SP,20f)
         } else {
+            // Two and three tasks keep the spacious layout with encouragement and full actions.
+            views.setViewVisibility(R.id.task_productivity_message,if(prefs.getBoolean("show_message",true))android.view.View.VISIBLE else android.view.View.GONE)
+            views.setViewVisibility(R.id.widget_detail,android.view.View.VISIBLE)
             views.setViewVisibility(R.id.task_add,android.view.View.VISIBLE)
             views.setViewVisibility(R.id.widget_footer,android.view.View.VISIBLE)
             views.setViewVisibility(R.id.task_section_label,android.view.View.VISIBLE)
+            textViews.forEach{views.setTextViewTextSize(it,android.util.TypedValue.COMPLEX_UNIT_SP,15f)}
         }
         ordered.take(displayedCount).forEachIndexed{slot,pair->
             val (index,o)=pair;val viewId=taskViews[slot]
