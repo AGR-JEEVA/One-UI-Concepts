@@ -46,7 +46,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
     private fun createLiquidGlassText(time: String): Bitmap {
         // A transparent bitmap lets the glass treatment live on the glyphs only.
         val width = 1200
-        val height = 620
+        val height = 900
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
@@ -55,7 +55,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
             textSize = 390f
             textAlign = Paint.Align.CENTER
             shader = LinearGradient(
-                0f, 95f, 0f, 525f,
+                0f, 170f, 0f, 730f,
                 intArrayOf(
                     Color.argb(238, 255, 255, 255),
                     Color.argb(205, 232, 247, 255),
@@ -69,10 +69,10 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         }
         val bounds = android.graphics.Rect()
         textPaint.getTextBounds(time, 0, time.length, bounds)
-        val availableWidth = 1080f
-        val horizontalScale = (availableWidth / textPaint.measureText(time)).coerceAtMost(1.18f)
+        val horizontalScale = 0.78f
+        val verticalScale = 1.48f
         canvas.save()
-        canvas.scale(horizontalScale, 1f, width / 2f, height / 2f)
+        canvas.scale(horizontalScale, verticalScale, width / 2f, height / 2f)
         val baseline = height / 2f - (bounds.top + bounds.bottom) / 2f
         canvas.drawText(time, width / 2f, baseline, textPaint)
 
