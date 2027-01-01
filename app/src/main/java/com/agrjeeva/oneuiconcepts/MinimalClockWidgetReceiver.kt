@@ -49,9 +49,10 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
     }
 
     private fun createClockText(time: String, widthDp: Int, heightDp: Int, density: Float): Bitmap {
-        // Supersampling preserves crisp edges across compact and large widget sizes.
-        val width = (widthDp * density * 4f).toInt().coerceIn(600, 2800)
-        val height = (heightDp * density * 4f).toInt().coerceIn(400, 2400)
+        // Six-times supersampling gives the widget more source pixels before Android
+        // scales it to the launcher cell, improving smoothness on high-density screens.
+        val width = (widthDp * density * 6f).toInt().coerceIn(900, 3600)
+        val height = (heightDp * density * 6f).toInt().coerceIn(600, 3000)
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
@@ -61,14 +62,19 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
             Typeface.create("sans-serif-condensed-light", Typeface.NORMAL)
         }
 
-        // Slightly reduce the previous glyph height while retaining the elongated form.
         val textSize = height * 0.67f
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
+        val paint = Paint(
+            Paint.ANTI_ALIAS_FLAG or
+                Paint.SUBPIXEL_TEXT_FLAG or
+                Paint.LINEAR_TEXT_FLAG or
+                Paint.FILTER_BITMAP_FLAG
+        ).apply {
             this.typeface = typeface
             this.textSize = textSize
             textAlign = Paint.Align.LEFT
             color = Color.WHITE
             style = Paint.Style.FILL
+            hinting = Paint.HINTING_ON
         }
 
         val colonScale = 1.28f
@@ -86,15 +92,14 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         canvas.save()
         canvas.scale(horizontalScale, 1f, width / 2f, height / 2f)
         var cursor = width / 2f - totalWidth / 2f
-        time.forEachIndexed { index, character ->
+        time.forEach { character ->
             val charWidth = paint.measureText(character.toString())
             if (character == ':') {
-                val drawnWidth = charWidth * colonScale
                 canvas.save()
                 canvas.scale(colonScale, 1f, cursor, baseline)
                 canvas.drawText(character.toString(), cursor, baseline, paint)
                 canvas.restore()
-                cursor += drawnWidth
+                cursor += charWidth * colonScale
             } else {
                 canvas.drawText(character.toString(), cursor, baseline, paint)
                 cursor += charWidth
