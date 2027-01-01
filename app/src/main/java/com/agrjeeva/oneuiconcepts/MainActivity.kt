@@ -127,7 +127,7 @@ class MainActivity : Activity() {
             background = rounded(if (darkMode) Color.rgb(35, 43, 63) else Color.rgb(232, 237, 255), 18)
         }
         quickIntro.addView(label("✦", 19f, accent, true))
-        quickIntro.addView(label("  $today  ·  3 widgets ready to personalise", 12f, if (darkMode) Color.rgb(205, 214, 255) else accent, true),
+        quickIntro.addView(label("  $today  ·  2 widgets ready to personalise", 12f, if (darkMode) Color.rgb(205, 214, 255) else accent, true),
             LinearLayout.LayoutParams(0, -2, 1f))
         root.addView(quickIntro)
         root.addView(space(16))
@@ -170,7 +170,7 @@ class MainActivity : Activity() {
         root.addView(space(24))
         val section = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         section.addView(label("Explore widgets", 20f, textColor, true), LinearLayout.LayoutParams(0, -2, 1f))
-        section.addView(label("3 available", 12f, subColor, true))
+        section.addView(label("2 available", 12f, subColor, true))
         root.addView(section)
         root.addView(space(12))
 
@@ -182,11 +182,6 @@ class MainActivity : Activity() {
             activeTab = TAB_THEMES
             renderScreen()
         })
-        root.addView(space(10))
-        root.addView(widgetTile("09", "Minimal Flip", "Tall condensed clock with a warm glass finish", "4 × 6", Color.rgb(168, 160, 145)) {
-            launchWidgetPicker()
-        })
-
         root.addView(space(20))
         val tip = infoCard("ADD TO HOME SCREEN", "Touch and hold an empty area on your home screen, open Widgets, then find ONE UI CONCEPTS.", "＋") {
             launchWidgetPicker()
