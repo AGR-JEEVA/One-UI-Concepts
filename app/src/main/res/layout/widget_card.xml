@@ -145,6 +145,13 @@
         android:layout_marginTop="6dp"
         android:visibility="gone">
 
+        <View
+            android:id="@+id/task_one_priority"
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:background="#FF82B4F5" />
+
         <TextView
             android:id="@+id/task_one_check"
             android:layout_width="34dp"
@@ -181,6 +188,13 @@
         android:paddingBottom="8dp"
         android:layout_marginTop="6dp"
         android:visibility="gone">
+
+        <View
+            android:id="@+id/task_two_priority"
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:background="#FF82B4F5" />
 
         <TextView
             android:id="@+id/task_two_check"
@@ -219,6 +233,13 @@
         android:layout_marginTop="6dp"
         android:visibility="gone">
 
+        <View
+            android:id="@+id/task_three_priority"
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:background="#FF82B4F5" />
+
         <TextView
             android:id="@+id/task_three_check"
             android:layout_width="34dp"
@@ -255,6 +276,13 @@
         android:paddingBottom="8dp"
         android:layout_marginTop="6dp"
         android:visibility="gone">
+
+        <View
+            android:id="@+id/task_four_priority"
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:background="#FF82B4F5" />
 
         <TextView
             android:id="@+id/task_four_check"
