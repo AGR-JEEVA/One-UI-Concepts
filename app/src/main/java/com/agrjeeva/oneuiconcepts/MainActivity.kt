@@ -195,17 +195,11 @@ class MainActivity : Activity() {
     }
 
     private fun buildThemesPage(root: LinearLayout) {
-        buildHeader(root, "PERSONALISE", "Make it yours", "Tune the look of your widgets")
-        root.addView(space(22))
+        buildHeader(root, "PERSONALISE", "Make it yours", "A little more you, in every detail")
+        root.addView(space(20))
 
         val prefs = getSharedPreferences("bubble_clock_settings", MODE_PRIVATE)
         val selected = prefs.getString("palette", "ocean") ?: "ocean"
-        val themeCard = card(cardColor, 22)
-        themeCard.addView(label("CLOCK COLOUR", 11f, subColor, true))
-        themeCard.addView(space(8))
-        themeCard.addView(label("Choose a palette", 19f, textColor, true))
-        themeCard.addView(label("Your choice updates the Bubble Clock widget.", 13f, subColor))
-        themeCard.addView(space(16))
         val palettes = listOf(
             Triple("Ocean", "ocean", intArrayOf(Color.rgb(0, 205, 201), Color.rgb(26, 93, 168))),
             Triple("Sunset", "sunset", intArrayOf(Color.rgb(255, 139, 113), Color.rgb(218, 72, 121))),
@@ -213,41 +207,115 @@ class MainActivity : Activity() {
             Triple("Mint", "mint", intArrayOf(Color.rgb(124, 226, 187), Color.rgb(18, 147, 139))),
             Triple("Mono", "mono", intArrayOf(Color.rgb(224, 231, 242), Color.rgb(102, 116, 140)))
         )
-        palettes.forEach { item ->
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(5), 0, dp(5)) }
-            val swatch = View(this).apply { background = gradient(item.third, 14) }
-            row.addView(swatch, LinearLayout.LayoutParams(dp(48), dp(42)))
-            val name = label(item.first, 15f, textColor, true)
-            row.addView(name, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(13) })
-            val isChosen = selected == item.second
-            val select = actionButton(if (isChosen) "Selected" else "Apply",
-                if (isChosen) (if (darkMode) Color.rgb(51, 77, 92) else Color.rgb(222, 245, 240)) else softColor,
-                if (isChosen) teal else textColor)
-            select.setOnClickListener {
-                prefs.edit().putString("palette", item.second).apply()
-                refreshClockWidget()
-                renderScreen()
-            }
-            row.addView(select, LinearLayout.LayoutParams(dp(102), dp(42)))
-            themeCard.addView(row)
+        val chosenPalette = palettes.firstOrNull { it.second == selected } ?: palettes.first()
+
+        val preview = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(20), dp(20), dp(20))
+            background = gradient(chosenPalette.third, 26)
+            elevation = dp(3).toFloat()
+            clipToOutline = true
         }
-        root.addView(themeCard)
-        root.addView(space(14))
+        val previewHeader = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val previewWords = column()
+        previewWords.addView(label("LIVE PREVIEW", 10f, Color.argb(220, 255, 255, 255), true))
+        previewWords.addView(label("Bubble Clock", 21f, Color.WHITE, true))
+        previewWords.addView(label("Your selected colour style", 12f, Color.argb(220, 255, 255, 255)))
+        previewHeader.addView(previewWords, LinearLayout.LayoutParams(0, -2, 1f))
+        val timePattern = if (prefs.getBoolean("24_hour", false)) "HH:mm" else "hh:mm"
+        val previewTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern(timePattern, Locale.getDefault()))
+        val timeBubble = label(previewTime, 24f, Color.WHITE, true).apply {
+            gravity = Gravity.CENTER
+            background = rounded(Color.argb(48, 255, 255, 255), 18)
+            setPadding(dp(12), dp(13), dp(12), dp(13))
+            typeface = Typeface.create("sans-serif-rounded", Typeface.BOLD)
+        }
+        previewHeader.addView(timeBubble, LinearLayout.LayoutParams(dp(112), dp(72)))
+        preview.addView(previewHeader)
+        preview.addView(space(14))
+        val previewFooter = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        previewFooter.addView(pill(chosenPalette.first.uppercase(Locale.getDefault()), Color.argb(48, 255, 255, 255), Color.WHITE))
+        previewFooter.addView(label("  Applied to your clock widget", 11f, Color.argb(225, 255, 255, 255)))
+        preview.addView(previewFooter)
+        root.addView(preview)
+
+        root.addView(space(22))
+        val sectionTitle = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        sectionTitle.addView(label("Colour palettes", 19f, textColor, true), LinearLayout.LayoutParams(0, -2, 1f))
+        sectionTitle.addView(label("5 styles", 12f, subColor, true))
+        root.addView(sectionTitle)
+        root.addView(space(5))
+        root.addView(label("Choose a look for your Bubble Clock widget.", 13f, subColor))
+        root.addView(space(12))
+
+        val paletteCard = card(cardColor, 22)
+        palettes.forEachIndexed { index, item ->
+            val isChosen = selected == item.second
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(2), dp(8), dp(2), dp(8))
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    prefs.edit().putString("palette", item.second).apply()
+                    refreshClockWidget()
+                    renderScreen()
+                }
+            }
+            val swatch = View(this).apply {
+                background = gradient(item.third, 13)
+                elevation = dp(1).toFloat()
+            }
+            row.addView(swatch, LinearLayout.LayoutParams(dp(54), dp(48)))
+            val words = column().apply { setPadding(dp(14), 0, 0, 0) }
+            words.addView(label(item.first, 15f, textColor, true))
+            words.addView(label(when (item.second) {
+                "ocean" -> "Cool and refreshing"
+                "sunset" -> "Warm and expressive"
+                "lavender" -> "Soft and modern"
+                "mint" -> "Fresh and balanced"
+                else -> "Quiet and minimal"
+            }, 11f, subColor))
+            row.addView(words, LinearLayout.LayoutParams(0, -2, 1f))
+            val state = label(if (isChosen) "✓" else "›", if (isChosen) 18f else 23f,
+                if (isChosen) teal else subColor, true).apply {
+                gravity = Gravity.CENTER
+                background = if (isChosen) rounded(if (darkMode) Color.rgb(42, 76, 76) else Color.rgb(224, 245, 239), 50) else null
+            }
+            row.addView(state, LinearLayout.LayoutParams(dp(38), dp(38)))
+            paletteCard.addView(row)
+            if (index < palettes.lastIndex) {
+                val divider = View(this).apply { setBackgroundColor(if (darkMode) Color.rgb(48, 55, 70) else Color.rgb(237, 239, 245)) }
+                paletteCard.addView(divider, LinearLayout.LayoutParams(-1, dp(1)))
+            }
+        }
+        root.addView(paletteCard)
+        root.addView(space(18))
 
         val timeCard = card(cardColor, 22)
-        timeCard.addView(label("TIME FORMAT", 11f, subColor, true))
-        timeCard.addView(space(8))
-        timeCard.addView(label("Choose your clock style", 19f, textColor, true))
-        timeCard.addView(label("Switch between 12-hour and 24-hour display.", 13f, subColor))
+        timeCard.addView(label("CLOCK DISPLAY", 11f, accent, true))
+        timeCard.addView(space(7))
+        timeCard.addView(label("Time format", 19f, textColor, true))
+        timeCard.addView(label("Choose how time appears on your widget.", 13f, subColor))
         timeCard.addView(space(14))
         val is24 = prefs.getBoolean("24_hour", false)
         val timeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val twelve = actionButton("12-hour", if (!is24) accent else softColor, if (!is24) Color.WHITE else textColor)
-        val twentyFour = actionButton("24-hour", if (is24) accent else softColor, if (is24) Color.WHITE else textColor)
+        val twelve = actionButton("12-hour  ·  07:34", if (!is24) accent else softColor, if (!is24) Color.WHITE else textColor)
+        val twentyFour = actionButton("24-hour  ·  19:34", if (is24) accent else softColor, if (is24) Color.WHITE else textColor)
         twelve.setOnClickListener { prefs.edit().putBoolean("24_hour", false).apply(); refreshClockWidget(); renderScreen() }
         twentyFour.setOnClickListener { prefs.edit().putBoolean("24_hour", true).apply(); refreshClockWidget(); renderScreen() }
-        timeRow.addView(twelve, LinearLayout.LayoutParams(0, dp(48), 1f))
-        timeRow.addView(twentyFour, LinearLayout.LayoutParams(0, dp(48), 1f).apply { marginStart = dp(9) })
+        timeRow.addView(twelve, LinearLayout.LayoutParams(0, dp(50), 1f))
+        timeRow.addView(twentyFour, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(9) })
         timeCard.addView(timeRow)
         root.addView(timeCard)
         root.addView(space(14))
@@ -256,7 +324,6 @@ class MainActivity : Activity() {
         refresh.setOnClickListener { refreshWidgets() }
         root.addView(refresh)
     }
-
 
     private fun buildEditorPage(root: LinearLayout) {
         val tasks = editSection == "tasks"
