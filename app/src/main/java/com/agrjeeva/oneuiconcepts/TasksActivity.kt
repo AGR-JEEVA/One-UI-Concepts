@@ -48,7 +48,7 @@ class TasksActivity : Activity() {
  private fun showWidgetSettings(){
   val currentTheme=prefs.getString("widget_theme","midnight")?:"midnight"
   val currentRows=prefs.getInt("widget_rows",4)
-  val box=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(22,8,22,0)}
+  val box=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(22,14,22,10);background=android.graphics.drawable.GradientDrawable().apply{setColor(Color.rgb(31,39,51));cornerRadius=22f}}
   box.addView(label("BACKGROUND STYLE",11f,muted,true))
   val themes=RadioGroup(this).apply{orientation=RadioGroup.VERTICAL}
   val themeOptions=listOf("midnight" to "Midnight · deep blue","graphite" to "Graphite · soft charcoal","amoled" to "AMOLED · true black")
@@ -64,7 +64,7 @@ class TasksActivity : Activity() {
   val counters=Switch(this).apply{text="Show Today / Upcoming / Overdue";setTextColor(fg);isChecked=prefs.getBoolean("show_counters",true)}
   val message=Switch(this).apply{text="Show daily encouragement";setTextColor(fg);isChecked=prefs.getBoolean("show_message",true)}
   box.addView(progress);box.addView(counters);box.addView(message)
-  AlertDialog.Builder(this).setTitle("Widget customisation").setView(box).setNegativeButton("Cancel",null).setPositiveButton("Save"){_,_->
+  val dialog=AlertDialog.Builder(this).setTitle("Widget customisation").setView(box).setNegativeButton("Cancel",null).setPositiveButton("Save"){_,_->
    val theme=themes.findViewById<RadioButton>(themes.checkedRadioButtonId)?.tag?.toString()?:currentTheme
    val rows=rowGroup.findViewById<RadioButton>(rowGroup.checkedRadioButtonId)?.tag as? Int ?:currentRows
    prefs.edit().putString("widget_theme",theme).putInt("widget_rows",rows).putBoolean("show_progress",progress.isChecked).putBoolean("show_counters",counters.isChecked).putBoolean("show_message",message.isChecked).apply()
