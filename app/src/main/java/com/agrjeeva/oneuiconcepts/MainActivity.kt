@@ -127,7 +127,7 @@ class MainActivity : Activity() {
             background = rounded(if (darkMode) Color.rgb(34, 42, 64) else Color.rgb(232, 237, 255), 16)
         }
         quickIntro.addView(label("✦", 19f, accent, true))
-        quickIntro.addView(label("  $today  ·  3 widgets ready to personalise", 12f, if (darkMode) Color.rgb(205, 214, 255) else accent, true),
+        quickIntro.addView(label("  $today  ·  2 widgets ready to personalise", 12f, if (darkMode) Color.rgb(205, 214, 255) else accent, true),
             LinearLayout.LayoutParams(0, -2, 1f))
         root.addView(quickIntro)
         root.addView(space(16))
@@ -168,16 +168,12 @@ class MainActivity : Activity() {
         root.addView(space(24))
         val section = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         section.addView(label("Explore widgets", 20f, textColor, true), LinearLayout.LayoutParams(0, -2, 1f))
-        section.addView(label("3 available", 12f, subColor, true))
+        section.addView(label("2 available", 12f, subColor, true))
         root.addView(section)
         root.addView(space(12))
 
         root.addView(widgetTile("✓", "My Tasks", "Edit your task names and checklist", "EDIT", purple) {
             editSection = "tasks"; activeTab = TAB_EDIT; renderScreen()
-        })
-        root.addView(space(10))
-        root.addView(widgetTile("₹", "Spending", "Track budget, expenses and categories", "OPEN", green) {
-            startActivity(Intent(this, SpendingActivity::class.java))
         })
         root.addView(space(10))
         root.addView(widgetTile("12", "Bubble Clock", "Colourful digital clock display", "4 × 2", teal) {
