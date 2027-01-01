@@ -29,7 +29,10 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         val time = now.format(DateTimeFormatter.ofPattern(if (use24Hour) "HH:mm" else "hh:mm", Locale.getDefault()))
         ids.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.widget_minimal_clock)
-            views.setImageViewBitmap(R.id.minimal_clock_time, createLiquidGlassText(time))
+            val options = manager.getAppWidgetOptions(id)
+            val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 280).coerceAtLeast(180)
+            val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 280).coerceAtLeast(180)
+            views.setImageViewBitmap(R.id.minimal_clock_time, createLiquidGlassText(time, widthDp, heightDp, context.resources.displayMetrics.density))
             val open = Intent(context, MainActivity::class.java).apply {
                 putExtra(MainActivity.EXTRA_OPEN_CLOCK_STUDIO, true)
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -43,17 +46,18 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         }
     }
 
-    private fun createLiquidGlassText(time: String): Bitmap {
-        // A transparent bitmap lets the glass treatment live on the glyphs only.
-        val width = 700
-        val height = 1000
+    private fun createLiquidGlassText(time: String, widthDp: Int, heightDp: Int, density: Float): Bitmap {
+        // Render at 3x physical widget resolution for crisp edges on high-density screens.
+        val width = (widthDp * density * 3f).toInt().coerceIn(900, 2400)
+        val height = (heightDp * density * 3f).toInt().coerceIn(900, 2400)
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         // Use Android's condensed light system face for the tall, narrow SF-style clock proportions.
         val typeface = if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(Typeface.create("sans-serif", Typeface.NORMAL), 100, false) else Typeface.create("sans-serif-thin", Typeface.NORMAL)
+        val textSize = minOf(height * 0.58f, width * 0.205f)
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
-            textSize = 390f
+            textSize = textSize
             textAlign = Paint.Align.CENTER
             shader = LinearGradient(
                 0f, 150f, 0f, 850f,
@@ -70,16 +74,13 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         }
         val bounds = android.graphics.Rect()
         textPaint.getTextBounds(time, 0, time.length, bounds)
-        val horizontalScale = 0.70f
-        val verticalScale = 1.48f
         canvas.save()
-        canvas.scale(horizontalScale, verticalScale, width / 2f, height / 2f)
         val baseline = height / 2f - (bounds.top + bounds.bottom) / 2f
         // Keep the glass treatment on the glyphs themselves: a clean thin fill,
         // restrained refractive edge and tiny specular highlight (no broad glow).
         val edgePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
-            textSize = 390f
+            textSize = textSize
             textAlign = Paint.Align.CENTER
             style = Paint.Style.STROKE
             strokeWidth = 0.9f
@@ -89,10 +90,10 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
 
         val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
-            textSize = 390f
+            textSize = textSize
             textAlign = Paint.Align.CENTER
             shader = LinearGradient(
-                0f, baseline - 270f, 0f, baseline + 270f,
+                0f, baseline - textSize * 0.7f, 0f, baseline + textSize * 0.7f,
                 intArrayOf(
                     Color.argb(238, 255, 255, 255),
                     Color.argb(218, 231, 245, 255),
@@ -109,7 +110,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         // Hairline upper rim: glass highlight without making the numerals look bold.
         val highlightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             this.typeface = typeface
-            textSize = 390f
+            textSize = textSize
             textAlign = Paint.Align.CENTER
             style = Paint.Style.STROKE
             strokeWidth = 0.65f
