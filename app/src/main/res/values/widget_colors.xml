@@ -5,9 +5,9 @@
     <color name="widget_spending_bg">#E3E6EB</color>
     <color name="widget_clock_bg">#BFE0FF</color>
     <color name="widget_text_primary">#FFFFFFFF</color>
-    <color name="widget_text_secondary">#E6FFFFFF</color>
-    <color name="widget_tasks_text">#FFF1F5F9</color>
-    <color name="widget_tasks_secondary">#FFB6C4D2</color>
+    <color name="widget_text_secondary">#FFF0F5FA</color>
+    <color name="widget_tasks_text">#FFFFFFFF</color>
+    <color name="widget_tasks_secondary">#FFD6E0E9</color>
     <color name="widget_clock_text">#17324D</color>
     <color name="widget_clock_secondary">#36536D</color>
     <color name="spending_text_primary">#171A20</color>
