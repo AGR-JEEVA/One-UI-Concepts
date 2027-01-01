@@ -91,7 +91,12 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
             val done=o.optBoolean("done",false)
             val priority=o.optString("priority","Medium")
             views.setTextViewText(viewId,(if(done)"✓  " else "○  ")+title+"  ·  "+priority)
-            views.setTextColor(viewId,if(done)context.getColor(R.color.widget_tasks_secondary) else context.getColor(R.color.widget_tasks_text))
+            val priorityColor=when(priority) {
+                "High" -> android.graphics.Color.rgb(190,92,72)
+                "Medium" -> android.graphics.Color.rgb(72,126,190)
+                else -> android.graphics.Color.rgb(66,142,112)
+            }
+            views.setTextColor(viewId,if(done)context.getColor(R.color.widget_tasks_secondary) else priorityColor)
             views.setViewVisibility(viewId,android.view.View.VISIBLE)
             val toggle=Intent(context,TasksWidgetReceiver::class.java).apply{action=ACTION_TOGGLE_TASK;putExtra(EXTRA_TASK_INDEX,index)}
             views.setOnClickPendingIntent(viewId,PendingIntent.getBroadcast(context,id*100+index+1,toggle,PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
