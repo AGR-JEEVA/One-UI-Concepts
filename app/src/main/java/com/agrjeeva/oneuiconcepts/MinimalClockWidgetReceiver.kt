@@ -57,7 +57,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         val textSize = minOf(height * 0.58f, width * 0.205f)
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
-            textSize = textSize
+            this.textSize = textSize
             textAlign = Paint.Align.CENTER
             shader = LinearGradient(
                 0f, 150f, 0f, 850f,
@@ -80,7 +80,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         // restrained refractive edge and tiny specular highlight (no broad glow).
         val edgePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
-            textSize = textSize
+            this.textSize = textSize
             textAlign = Paint.Align.CENTER
             style = Paint.Style.STROKE
             strokeWidth = 0.9f
@@ -90,7 +90,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
 
         val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
-            textSize = textSize
+            this.textSize = textSize
             textAlign = Paint.Align.CENTER
             shader = LinearGradient(
                 0f, baseline - textSize * 0.7f, 0f, baseline + textSize * 0.7f,
@@ -110,7 +110,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         // Hairline upper rim: glass highlight without making the numerals look bold.
         val highlightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             this.typeface = typeface
-            textSize = textSize
+            this.textSize = textSize
             textAlign = Paint.Align.CENTER
             style = Paint.Style.STROKE
             strokeWidth = 0.65f
