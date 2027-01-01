@@ -7,7 +7,7 @@
     </queries>
     <application
         android:allowBackup="true"
-        android:label="ONE UI CONCEPTS"
+        android:label="Jeeva Widgets"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
