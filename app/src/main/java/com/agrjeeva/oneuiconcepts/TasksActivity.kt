@@ -48,6 +48,9 @@ class TasksActivity : Activity() {
  private fun showWidgetSettings(){
   val currentTheme=prefs.getString("widget_theme","midnight")?:"midnight"
   val currentRows=prefs.getInt("widget_rows",4)
+  val currentAccent=prefs.getString("widget_accent","teal")?:"teal"
+  val currentCheck=prefs.getString("widget_check_style","rounded")?:"rounded"
+  val currentRadius=prefs.getInt("widget_radius",20)
   val box=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(22,14,22,10);background=android.graphics.drawable.GradientDrawable().apply{setColor(Color.rgb(31,39,51));cornerRadius=22f}}
   box.addView(label("BACKGROUND STYLE",11f,muted,true))
   val themes=RadioGroup(this).apply{orientation=RadioGroup.VERTICAL}
@@ -60,6 +63,21 @@ class TasksActivity : Activity() {
   listOf(2,3,4).forEach{n->rowGroup.addView(RadioButton(this).apply{text="$n";tag=n;id=View.generateViewId();setTextColor(fg);isChecked=n==currentRows})}
   box.addView(rowGroup)
   box.addView(space(8))
+  box.addView(label("ACCENT COLOUR",11f,muted,true))
+  val accents=RadioGroup(this).apply{orientation=RadioGroup.HORIZONTAL}
+  listOf("teal" to "Teal","blue" to "Blue","violet" to "Violet","amber" to "Amber").forEach{(value,title)->accents.addView(RadioButton(this).apply{text=title;tag=value;setTextColor(fg);id=View.generateViewId();isChecked=value==currentAccent})}
+  box.addView(accents)
+  box.addView(space(8))
+  box.addView(label("CHECKBOX STYLE",11f,muted,true))
+  val checks=RadioGroup(this).apply{orientation=RadioGroup.HORIZONTAL}
+  listOf("rounded" to "Rounded","circle" to "Circle","filled" to "Filled").forEach{(value,title)->checks.addView(RadioButton(this).apply{text=title;tag=value;setTextColor(fg);id=View.generateViewId();isChecked=value==currentCheck})}
+  box.addView(checks)
+  box.addView(space(8))
+  box.addView(label("TASK CARD CORNERS",11f,muted,true))
+  val radii=RadioGroup(this).apply{orientation=RadioGroup.HORIZONTAL}
+  listOf(12 to "Soft","20" to "Round","28" to "Pill").forEach{(value,title)->radii.addView(RadioButton(this).apply{text=title;tag=value.toString();setTextColor(fg);id=View.generateViewId();isChecked=value.toString()==currentRadius.toString()})}
+  box.addView(radii)
+  box.addView(space(8))
   val progress=Switch(this).apply{text="Show completion progress";setTextColor(fg);isChecked=prefs.getBoolean("show_progress",true)}
   val counters=Switch(this).apply{text="Show Today / Upcoming / Overdue";setTextColor(fg);isChecked=prefs.getBoolean("show_counters",true)}
   val message=Switch(this).apply{text="Show daily encouragement";setTextColor(fg);isChecked=prefs.getBoolean("show_message",true)}
@@ -67,7 +85,10 @@ class TasksActivity : Activity() {
   val dialog=AlertDialog.Builder(this).setTitle("Widget customisation").setView(box).setNegativeButton("Cancel",null).setPositiveButton("Save"){_,_->
    val theme=themes.findViewById<RadioButton>(themes.checkedRadioButtonId)?.tag?.toString()?:currentTheme
    val rows=rowGroup.findViewById<RadioButton>(rowGroup.checkedRadioButtonId)?.tag as? Int ?:currentRows
-   prefs.edit().putString("widget_theme",theme).putInt("widget_rows",rows).putBoolean("show_progress",progress.isChecked).putBoolean("show_counters",counters.isChecked).putBoolean("show_message",message.isChecked).apply()
+   val accent=accents.findViewById<RadioButton>(accents.checkedRadioButtonId)?.tag?.toString()?:currentAccent
+   val check=checks.findViewById<RadioButton>(checks.checkedRadioButtonId)?.tag?.toString()?:currentCheck
+   val radius=radii.findViewById<RadioButton>(radii.checkedRadioButtonId)?.tag?.toString()?.toIntOrNull()?:currentRadius
+   prefs.edit().putString("widget_theme",theme).putInt("widget_rows",rows).putString("widget_accent",accent).putString("widget_check_style",check).putInt("widget_radius",radius).putBoolean("show_progress",progress.isChecked).putBoolean("show_counters",counters.isChecked).putBoolean("show_message",message.isChecked).apply()
    val manager=AppWidgetManager.getInstance(this);val ids=manager.getAppWidgetIds(ComponentName(this,TasksWidgetReceiver::class.java))
    if(ids.isNotEmpty())sendBroadcast(Intent(this,TasksWidgetReceiver::class.java).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE).putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS,ids))
    Toast.makeText(this,"Widget appearance updated",Toast.LENGTH_SHORT).show()
