@@ -9,6 +9,6 @@
         android:id="@+id/minimal_clock_time"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="fitCenter"
+        android:scaleType="fitXY"
         android:contentDescription="Liquid glass clock" />
 </FrameLayout>
