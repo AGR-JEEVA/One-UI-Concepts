@@ -22,15 +22,19 @@ class TasksActivity : Activity() {
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS),91);render();if(intent.getBooleanExtra("quick_add_task",false))editTask(-1)}
  private fun render(){
   val scroll=ScrollView(this).apply{setBackgroundColor(bg)};val root=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(20,24,20,28)};scroll.addView(root)
-  root.addView(label("MY TASKS",11f,accent,true));root.addView(label("Your task list",29f,fg,true));root.addView(label("Plan, prioritise and stay on track.",14f,muted));root.addView(space(16))
+  root.addView(label("MY TASKS",11f,accent,true));root.addView(label(intent.getStringExtra("task_filter")?.replaceFirstChar{it.uppercase()}?.plus(" tasks")?: "Your task list",29f,fg,true));root.addView(label("Plan, prioritise and stay on track.",14f,muted));root.addView(space(16))
   val a=tasks;var done=0;for(i in 0 until a.length())if(a.optJSONObject(i)?.optBoolean("done",false)==true)done++
   val summary=panel();summary.addView(label("COMPLETION",11f,muted,true));summary.addView(label(done.toString()+" of "+a.length()+" tasks completed",20f,fg,true))
   val bar=ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply{max=100;progress=if(a.length()==0)0 else done*100/a.length();progressTintList=android.content.res.ColorStateList.valueOf(accent)}
   summary.addView(bar,LinearLayout.LayoutParams(-1,8));root.addView(summary);root.addView(space(14))
   root.addView(Button(this).apply{text="+  Add task";setOnClickListener{editTask(-1)}});root.addView(space(10))
   val ordered=(0 until a.length()).mapNotNull{i->a.optJSONObject(i)?.let{i to it}}.sortedWith(compareBy<Pair<Int,JSONObject>>{it.second.optBoolean("done",false)}.thenBy{when(it.second.optString("priority")){"High"->0;"Medium"->1;else->2}}.thenBy{it.second.optLong("due",Long.MAX_VALUE)})
-  if(ordered.isEmpty())root.addView(label("No tasks yet. Add your first task.",14f,muted))
-  ordered.forEach{(index,o)->val p=panel();val row=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;gravity=android.view.Gravity.CENTER_VERTICAL}
+  val filter=intent.getStringExtra("task_filter")
+  val start=Calendar.getInstance().apply{set(Calendar.HOUR_OF_DAY,0);set(Calendar.MINUTE,0);set(Calendar.SECOND,0);set(Calendar.MILLISECOND,0)}.timeInMillis
+  val end=start+24L*60L*60L*1000L
+  val visible=ordered.filter{(_,o)->val due=o.optLong("due",0L);!o.optBoolean("done",false)&&when(filter){"today"->due>=start&&due<end;"upcoming"->due>=end;"overdue"->due>0L&&due<start;else->true}}
+  if(visible.isEmpty())root.addView(label(if(filter==null)"No tasks yet. Add your first task." else "No "+filter+" tasks. You're all caught up.",14f,muted))
+  visible.forEach{(index,o)->val p=panel();val row=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;gravity=android.view.Gravity.CENTER_VERTICAL}
    row.addView(CheckBox(this).apply{isChecked=o.optBoolean("done",false);setOnCheckedChangeListener{_,v->val x=tasks;x.optJSONObject(index)?.put("done",v);save(x)}})
    val words=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL};words.addView(label(o.optString("title","Untitled task"),16f,fg,true))
    val due=o.optLong("due",0L);val date=if(due==0L)"No due date" else SimpleDateFormat("EEE, d MMM",Locale.getDefault()).format(Date(due))
