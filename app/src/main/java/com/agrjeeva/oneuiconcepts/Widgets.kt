@@ -132,6 +132,7 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setInt(R.id.widget_card_root,"setBackgroundResource",backgroundRes)
         val taskViews=listOf(R.id.task_one,R.id.task_two,R.id.task_three,R.id.task_four)
         val checkViews=listOf(R.id.task_one_check,R.id.task_two_check,R.id.task_three_check,R.id.task_four_check)
+        val priorityViews=listOf(R.id.task_one_priority,R.id.task_two_priority,R.id.task_three_priority,R.id.task_four_priority)
         val textViews=listOf(R.id.task_one_text,R.id.task_two_text,R.id.task_three_text,R.id.task_four_text)
         val displayedCount=ordered.size.coerceAtMost(prefs.getInt("widget_rows",4).coerceIn(2,4))
         val denseLayout=displayedCount>=4
@@ -153,7 +154,7 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         }
         ordered.take(displayedCount).forEachIndexed{slot,pair->
             val (index,o)=pair;val viewId=taskViews[slot]
-            val checkId=checkViews[slot];val textId=textViews[slot]
+            val checkId=checkViews[slot];val textId=textViews[slot];val priorityId=priorityViews[slot]
             val title=o.optString("title","Untitled task")
             val done=o.optBoolean("done",false)
             val priority=o.optString("priority","Medium")
@@ -168,6 +169,7 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
             }
             views.setTextColor(textId,if(done)android.graphics.Color.rgb(182,199,210) else android.graphics.Color.WHITE)
             views.setTextColor(checkId,if(done)android.graphics.Color.rgb(101,214,181) else priorityColor)
+            views.setInt(priorityId,"setBackgroundColor",if(done)android.graphics.Color.rgb(101,214,181) else priorityColor)
             views.setViewVisibility(viewId,android.view.View.VISIBLE)
             val toggle=Intent(context,TasksWidgetReceiver::class.java).apply{action=ACTION_TOGGLE_TASK;putExtra(EXTRA_TASK_INDEX,index)}
             views.setOnClickPendingIntent(viewId,PendingIntent.getBroadcast(context,id*100+index+1,toggle,PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
