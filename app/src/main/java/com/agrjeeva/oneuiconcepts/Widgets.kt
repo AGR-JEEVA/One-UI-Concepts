@@ -112,7 +112,6 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setTextViewText(R.id.widget_footer,if(allDone)"Tap to plan your next day  ·  Open to manage" else if(total==0)"Tap to add your first task" else "Tap a task to complete  ·  Open to manage")
         views.setViewVisibility(R.id.task_progress,android.view.View.VISIBLE)
         views.setProgressBar(R.id.task_progress,100,if(total==0) 0 else completed*100/total,false)
-        views.setInt(R.id.task_progress,"setProgressTintList",android.content.res.ColorStateList.valueOf(if(allDone)android.graphics.Color.rgb(35,139,120) else android.graphics.Color.rgb(35,139,120)))
         views.setViewVisibility(R.id.task_one,android.view.View.GONE);views.setViewVisibility(R.id.task_two,android.view.View.GONE);views.setViewVisibility(R.id.task_three,android.view.View.GONE);views.setViewVisibility(R.id.task_four,android.view.View.GONE)
         views.setViewVisibility(R.id.task_add,android.view.View.VISIBLE)
         views.setInt(R.id.task_add,"setBackgroundResource",R.drawable.widget_task_add_bg)
