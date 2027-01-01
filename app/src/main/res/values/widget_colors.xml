@@ -12,7 +12,7 @@
     <color name="widget_clock_secondary">#36536D</color>
     <color name="spending_text_primary">#171A20</color>
     <color name="spending_text_secondary">#59616D</color>
-    <color name="spending_action_bg">#CBD1D9</color>
+    <color name="spending_action_bg">#343B46</color>
     <color name="spending_action_text">#171A20</color>
     <color name="spending_progress_fill">#343B46</color>
     <color name="spending_progress_track">#B9C0CA</color>
