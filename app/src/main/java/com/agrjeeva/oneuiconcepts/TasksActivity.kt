@@ -19,7 +19,7 @@ class TasksActivity : Activity() {
  private val tasks get()=try{JSONArray(prefs.getString("tasks_json","[]")?:"[]")}catch(_:Exception){JSONArray()}
  private val priorities=listOf("High","Medium","Low")
  private val bg=Color.rgb(18,22,30);private val card=Color.rgb(31,37,47);private val fg=Color.rgb(245,247,250);private val muted=Color.rgb(169,179,192);private val accent=Color.rgb(112,207,174)
- override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS),91);render()}
+ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS),91);render();if(intent.getBooleanExtra("quick_add_task",false))editTask(-1)}
  private fun render(){
   val scroll=ScrollView(this).apply{setBackgroundColor(bg)};val root=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(20,24,20,28)};scroll.addView(root)
   root.addView(label("MY TASKS",11f,accent,true));root.addView(label("Your task list",29f,fg,true));root.addView(label("Plan, prioritise and stay on track.",14f,muted));root.addView(space(16))
