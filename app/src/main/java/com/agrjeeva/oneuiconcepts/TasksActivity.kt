@@ -51,6 +51,7 @@ class TasksActivity : Activity() {
   val currentAccent=prefs.getString("widget_accent","teal")?:"teal"
   val currentCheck=prefs.getString("widget_check_style","rounded")?:"rounded"
   val currentRadius=prefs.getInt("widget_radius",20)
+  val currentCelebration=prefs.getString("completion_style","subtle")?:"subtle"
   val box=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(22,14,22,10);background=android.graphics.drawable.GradientDrawable().apply{setColor(Color.rgb(31,39,51));cornerRadius=22f}}
   box.addView(label("BACKGROUND STYLE",11f,muted,true))
   val themes=RadioGroup(this).apply{orientation=RadioGroup.VERTICAL}
@@ -78,6 +79,11 @@ class TasksActivity : Activity() {
   listOf("12" to "Soft","20" to "Round","28" to "Pill").forEach{(value,title)->radii.addView(RadioButton(this).apply{text=title;tag=value.toString();setTextColor(fg);id=View.generateViewId();isChecked=value.toString()==currentRadius.toString()})}
   box.addView(radii)
   box.addView(space(8))
+  box.addView(label("COMPLETION APPEARANCE",11f,muted,true))
+  val celebrations=RadioGroup(this).apply{orientation=RadioGroup.VERTICAL}
+  listOf("subtle" to "Subtle teal glow","minimal" to "Minimal · normal background","aurora" to "Aurora · emerald finish").forEach{(value,title)->celebrations.addView(RadioButton(this).apply{text=title;tag=value;setTextColor(fg);id=View.generateViewId();isChecked=value==currentCelebration})}
+  box.addView(celebrations)
+  box.addView(space(8))
   val progress=Switch(this).apply{text="Show completion progress";setTextColor(fg);isChecked=prefs.getBoolean("show_progress",true)}
   val counters=Switch(this).apply{text="Show Today / Upcoming / Overdue";setTextColor(fg);isChecked=prefs.getBoolean("show_counters",true)}
   val message=Switch(this).apply{text="Show daily encouragement";setTextColor(fg);isChecked=prefs.getBoolean("show_message",true)}
@@ -88,7 +94,8 @@ class TasksActivity : Activity() {
    val accent=accents.findViewById<RadioButton>(accents.checkedRadioButtonId)?.tag?.toString()?:currentAccent
    val check=checks.findViewById<RadioButton>(checks.checkedRadioButtonId)?.tag?.toString()?:currentCheck
    val radius=radii.findViewById<RadioButton>(radii.checkedRadioButtonId)?.tag?.toString()?.toIntOrNull()?:currentRadius
-   prefs.edit().putString("widget_theme",theme).putInt("widget_rows",rows).putString("widget_accent",accent).putString("widget_check_style",check).putInt("widget_radius",radius).putBoolean("show_progress",progress.isChecked).putBoolean("show_counters",counters.isChecked).putBoolean("show_message",message.isChecked).apply()
+   val celebration=celebrations.findViewById<RadioButton>(celebrations.checkedRadioButtonId)?.tag?.toString()?:currentCelebration
+   prefs.edit().putString("widget_theme",theme).putInt("widget_rows",rows).putString("widget_accent",accent).putString("widget_check_style",check).putInt("widget_radius",radius).putString("completion_style",celebration).putBoolean("show_progress",progress.isChecked).putBoolean("show_counters",counters.isChecked).putBoolean("show_message",message.isChecked).apply()
    val manager=AppWidgetManager.getInstance(this);val ids=manager.getAppWidgetIds(ComponentName(this,TasksWidgetReceiver::class.java))
    if(ids.isNotEmpty())sendBroadcast(Intent(this,TasksWidgetReceiver::class.java).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE).putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS,ids))
    Toast.makeText(this,"Widget appearance updated",Toast.LENGTH_SHORT).show()
