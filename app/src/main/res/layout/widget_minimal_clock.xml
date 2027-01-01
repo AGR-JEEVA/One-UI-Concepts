@@ -12,12 +12,12 @@
         android:gravity="center"
         android:text="21:14"
         android:textColor="#FFFFFCF5"
-        android:textSize="112sp"
+        android:textSize="132sp"
         android:fontFamily="sans-serif-condensed-light"
         android:includeFontPadding="false"
         android:singleLine="true"
         android:letterSpacing="-0.025"
-        android:scaleX="0.94"
-        android:scaleY="1.55"
+        android:scaleX="1.0"
+        android:scaleY="2.05"
         android:ellipsize="none" />
 </FrameLayout>
