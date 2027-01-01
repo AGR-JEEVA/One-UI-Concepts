@@ -444,23 +444,101 @@ class MainActivity : Activity() {
     }
 
     private fun buildAboutPage(root: LinearLayout) {
-        buildHeader(root, "ABOUT", "ONE UI CONCEPTS", "Thoughtful widgets for your Galaxy")
+        buildHeader(root, "ABOUT", "The little details", "A thoughtful companion for your Galaxy")
+        root.addView(space(20))
+
+        val brand = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(22), dp(26), dp(22), dp(24))
+            background = gradient(intArrayOf(Color.rgb(35, 58, 119), Color.rgb(78, 62, 153), Color.rgb(20, 116, 139)), 28)
+            elevation = dp(3).toFloat()
+            clipToOutline = true
+        }
+        val logo = ImageView(this).apply {
+            setImageResource(R.drawable.ic_brand_mark)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "ONE UI CONCEPTS app logo"
+        }
+        brand.addView(logo, LinearLayout.LayoutParams(dp(88), dp(88)))
+        brand.addView(space(12))
+        brand.addView(label("ONE UI CONCEPTS", 20f, Color.WHITE, true).apply { gravity = Gravity.CENTER })
+        brand.addView(space(4))
+        brand.addView(label("Small widgets. A calmer home screen.", 13f, Color.rgb(225, 235, 255)).apply {
+            gravity = Gravity.CENTER
+            textAlignment = View.TEXT_ALIGNMENT_CENTER
+        })
+        brand.addView(space(14))
+        brand.addView(pill("MADE FOR YOUR GALAXY", Color.argb(48, 255, 255, 255), Color.WHITE))
+        root.addView(brand)
+
         root.addView(space(22))
-        val brandCard = card(cardColor, 24)
-        val logo = ImageView(this).apply { setImageResource(R.drawable.ic_brand_mark); scaleType = ImageView.ScaleType.FIT_CENTER }
-        brandCard.addView(logo, LinearLayout.LayoutParams(dp(92), dp(92)).apply { gravity = Gravity.CENTER_HORIZONTAL })
-        brandCard.addView(space(12))
-        brandCard.addView(label("ONE UI CONCEPTS", 20f, textColor, true).apply { gravity = Gravity.CENTER })
-        brandCard.addView(label("A collection of practical and expressive home-screen widgets.", 14f, subColor).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER })
-        root.addView(brandCard)
+        root.addView(label("The experience", 19f, textColor, true))
+        root.addView(space(5))
+        root.addView(label("Useful at a glance, personal by design.", 13f, subColor))
+        root.addView(space(12))
+
+        val features = card(cardColor, 22)
+        val featureRows = listOf(
+            Triple("✓", "My Tasks", "Keep priorities, due dates and reminders close at hand."),
+            Triple("◷", "Bubble Clock", "A colourful clock with palettes and time-format choices."),
+            Triple("✦", "Personalisation", "Choose a look that complements your home screen.")
+        )
+        featureRows.forEachIndexed { index, item ->
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(0, dp(7), 0, dp(7))
+            }
+            val mark = label(item.first, 19f, Color.WHITE, true).apply {
+                gravity = Gravity.CENTER
+                background = gradient(
+                    if (index == 0) intArrayOf(purple, blend(purple, Color.BLACK, 0.2f))
+                    else if (index == 1) intArrayOf(teal, blend(teal, Color.BLACK, 0.2f))
+                    else intArrayOf(accent, blend(accent, Color.BLACK, 0.2f)), 13
+                )
+            }
+            row.addView(mark, LinearLayout.LayoutParams(dp(44), dp(44)))
+            val words = column().apply { setPadding(dp(13), 0, 0, 0) }
+            words.addView(label(item.second, 15f, textColor, true))
+            words.addView(label(item.third, 12f, subColor))
+            row.addView(words, LinearLayout.LayoutParams(0, -2, 1f))
+            features.addView(row)
+            if (index < featureRows.lastIndex) {
+                val line = View(this).apply { setBackgroundColor(if (darkMode) Color.rgb(48, 55, 70) else Color.rgb(237, 239, 245)) }
+                features.addView(line, LinearLayout.LayoutParams(-1, dp(1)))
+            }
+        }
+        root.addView(features)
+
         root.addView(space(14))
-        root.addView(infoCard("BUILT FOR ONE UI", "Designed with Samsung-style spacing, rounded surfaces and adaptive light or dark appearance.", "✦", null))
-        root.addView(space(10))
-        root.addView(infoCard("WIDGET COLLECTION", "My Tasks · Bubble Clock", "▦", null))
-        root.addView(space(10))
-        root.addView(infoCard("DATA NOTE", "Your task list is stored locally on this device. Reminders use Android notifications.", "i", null))
+        val privacy = infoCard("YOUR DATA, YOUR DEVICE",
+            "Your task list is stored locally on this device. Reminders are delivered through Android notifications.",
+            "⌑", null)
+        root.addView(privacy)
+
+        root.addView(space(14))
+        val details = card(cardColor, 22)
+        details.addView(label("APP DETAILS", 11f, accent, true))
+        details.addView(space(10))
+        val versionRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        versionRow.addView(label("Version", 14f, subColor), LinearLayout.LayoutParams(0, -2, 1f))
+        versionRow.addView(label("1.1", 14f, textColor, true))
+        details.addView(versionRow)
+        details.addView(space(9))
+        val divider = View(this).apply { setBackgroundColor(if (darkMode) Color.rgb(48, 55, 70) else Color.rgb(237, 239, 245)) }
+        details.addView(divider, LinearLayout.LayoutParams(-1, dp(1)))
+        details.addView(space(9))
+        val platformRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        platformRow.addView(label("Designed for", 14f, subColor), LinearLayout.LayoutParams(0, -2, 1f))
+        platformRow.addView(label("Android · One UI", 14f, textColor, true))
+        details.addView(platformRow)
+        root.addView(details)
+
         root.addView(space(18))
-        root.addView(label("ONE UI CONCEPTS · Version 1.1", 12f, subColor).apply { gravity = Gravity.CENTER })
+        root.addView(label("ONE UI CONCEPTS", 12f, subColor, true).apply { gravity = Gravity.CENTER })
+        root.addView(space(3))
+        root.addView(label("Designed to make everyday moments simpler.", 11f, subColor).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER })
     }
 
     private fun buildBottomNavigation(): View {
