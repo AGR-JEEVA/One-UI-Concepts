@@ -128,7 +128,7 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setInt(R.id.widget_card_root,"setGravity",android.view.Gravity.TOP or android.view.Gravity.START)
         views.setViewPadding(R.id.widget_card_root,(16*density).toInt(),(16*density).toInt(),(16*density).toInt(),(12*density).toInt())
         val widgetTheme=prefs.getString("widget_theme","midnight")?:"midnight"
-        val completionStyle=prefs.getString("completion_style","subtle")?:"subtle"
+        val completionStyle=prefs.getString("completion_style","aurora")?:"aurora"
         val backgroundRes=if(allDone && completionStyle!="minimal") when(completionStyle) {
             "aurora" -> when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_aurora_bg;"amoled"->R.drawable.widget_tasks_amoled_aurora_bg;else->R.drawable.widget_tasks_aurora_bg}
             else -> when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_success_bg;"amoled"->R.drawable.widget_tasks_amoled_success_bg;else->R.drawable.widget_tasks_success_bg}
