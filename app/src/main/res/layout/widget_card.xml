@@ -53,6 +53,19 @@
         android:paddingTop="7dp" />
 
     <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <TextView
         android:id="@+id/task_one"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -94,6 +107,22 @@
         android:fontFamily="sans"
         android:paddingTop="2dp"
         android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="+  Add a task"
+        android:textColor="@color/widget_tasks_text"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:background="@drawable/widget_spending_action_bg"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_marginTop="12dp"
         android:visibility="gone" />
 
     <ImageView
