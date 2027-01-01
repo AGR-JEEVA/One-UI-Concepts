@@ -50,7 +50,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         // Use Android's condensed light system face for the tall, narrow SF-style clock proportions.
-        val typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
+        val typeface = if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create("sans-serif", 100, false) else Typeface.create("sans-serif-thin", Typeface.NORMAL)
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
             textSize = 390f
@@ -70,75 +70,56 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         }
         val bounds = android.graphics.Rect()
         textPaint.getTextBounds(time, 0, time.length, bounds)
-        val horizontalScale = 0.76f
-        val verticalScale = 1.55f
+        val horizontalScale = 0.70f
+        val verticalScale = 1.48f
         canvas.save()
         canvas.scale(horizontalScale, verticalScale, width / 2f, height / 2f)
         val baseline = height / 2f - (bounds.top + bounds.bottom) / 2f
-        // A very soft halo is clipped to the glyph outline; no panel is drawn.
-        val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            this.typeface = typeface
-            textSize = 390f
-            textAlign = Paint.Align.CENTER
-            style = Paint.Style.STROKE
-            strokeWidth = 8f
-            color = Color.argb(35, 210, 238, 255)
-            setShadowLayer(8f, 0f, 0f, Color.argb(75, 190, 225, 255))
-        }
-        canvas.drawText(time, width / 2f, baseline, glowPaint)
-
-        // A fine cool inner contour makes the digits read as rounded glass.
-        val contourPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            this.typeface = typeface
-            textSize = 390f
-            textAlign = Paint.Align.CENTER
-            style = Paint.Style.STROKE
-            strokeWidth = 2.4f
-            color = Color.argb(72, 105, 157, 198)
-        }
-        canvas.drawText(time, width / 2f, baseline, contourPaint)
-
-        // A restrained cool shadow adds depth without creating a panel behind the clock.
-        val depthPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            this.typeface = typeface
-            textSize = 390f
-            textAlign = Paint.Align.CENTER
-            style = Paint.Style.STROKE
-            strokeWidth = 3.2f
-            color = Color.argb(48, 18, 42, 68)
-            setShadowLayer(3f, 1.5f, 2.5f, Color.argb(55, 20, 45, 72))
-        }
-        canvas.drawText(time, width / 2f, baseline, depthPaint)
-
-        // Translucent cool-white fill, like a softly refracting glass surface.
-        canvas.drawText(time, width / 2f, baseline, textPaint)
-
-        // Fine upper-left specular rim and a faint lower edge create the glass highlight.
-        val highlightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            this.typeface = typeface
-            textSize = 390f
-            textAlign = Paint.Align.CENTER
-            style = Paint.Style.STROKE
-            strokeWidth = 1.35f
-            color = Color.argb(145, 255, 255, 255)
-        }
-        canvas.save()
-        canvas.translate(-0.8f, -1.1f)
-        canvas.drawText(time, width / 2f, baseline, highlightPaint)
-        canvas.restore()
-
-        val lowerRimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        // Keep the glass treatment on the glyphs themselves: a clean thin fill,
+        // restrained refractive edge and tiny specular highlight (no broad glow).
+        val edgePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
             textSize = 390f
             textAlign = Paint.Align.CENTER
             style = Paint.Style.STROKE
             strokeWidth = 0.9f
-            color = Color.argb(65, 120, 175, 210)
+            color = Color.argb(85, 105, 157, 198)
+        }
+        canvas.drawText(time, width / 2f, baseline, edgePaint)
+
+        val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
+            this.typeface = typeface
+            textSize = 390f
+            textAlign = Paint.Align.CENTER
+            shader = LinearGradient(
+                0f, baseline - 270f, 0f, baseline + 270f,
+                intArrayOf(
+                    Color.argb(238, 255, 255, 255),
+                    Color.argb(218, 231, 245, 255),
+                    Color.argb(248, 255, 255, 255),
+                    Color.argb(218, 220, 239, 250)
+                ),
+                floatArrayOf(0f, 0.42f, 0.72f, 1f),
+                Shader.TileMode.CLAMP
+            )
+            setShadowLayer(1.8f, 0f, 1.2f, Color.argb(45, 25, 55, 82))
+        }
+        canvas.drawText(time, width / 2f, baseline, fillPaint)
+
+        // Hairline upper rim: glass highlight without making the numerals look bold.
+        val highlightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.typeface = typeface
+            textSize = 390f
+            textAlign = Paint.Align.CENTER
+            style = Paint.Style.STROKE
+            strokeWidth = 0.65f
+            color = Color.argb(115, 255, 255, 255)
         }
         canvas.save()
-        canvas.translate(0.7f, 1.0f)
-        canvas.drawText(time, width / 2f, baseline, lowerRimPaint)
+        canvas.translate(-0.45f, -0.65f)
+        canvas.drawText(time, width / 2f, baseline, highlightPaint)
         canvas.restore()
+
         canvas.restore()
         return bitmap
     }
