@@ -62,50 +62,43 @@ private fun render(
 }
 
 private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArray) {
-    val prefs = context.getSharedPreferences(TASK_PREFS, Context.MODE_PRIVATE)
-    val oneDone = prefs.getBoolean(TASK_ONE_DONE, false)
-    val twoDone = prefs.getBoolean(TASK_TWO_DONE, false)
-    val taskOneText = prefs.getString("task_one_text", "Review priorities") ?: "Review priorities"
-    val taskTwoText = prefs.getString("task_two_text", "Plan the day") ?: "Plan the day"
-    val remaining = (if (oneDone) 0 else 1) + (if (twoDone) 0 else 1)
-    val titleColor = context.getColor(R.color.widget_tasks_text)
-    val secondaryColor = context.getColor(R.color.widget_tasks_secondary)
-
-    ids.forEach { id ->
-        val views = RemoteViews(context.packageName, R.layout.widget_card)
-        views.setTextViewText(R.id.widget_title, "MY TASKS")
-        views.setTextViewText(R.id.widget_main, when (remaining) {
-            0 -> "All tasks completed!"
-            1 -> "1 task remaining"
-            else -> "$remaining tasks remaining"
-        })
-        views.setTextViewText(R.id.widget_footer, "Today's overview")
-        views.setViewVisibility(R.id.widget_detail, android.view.View.GONE)
-        views.setViewVisibility(R.id.task_one, android.view.View.VISIBLE)
-        views.setViewVisibility(R.id.task_two, android.view.View.VISIBLE)
-        views.setTextViewText(R.id.task_one, (if (oneDone) "☑  " else "□  ") + taskOneText)
-        views.setTextViewText(R.id.task_two, (if (twoDone) "☑  " else "□  ") + taskTwoText)
-        views.setTextColor(R.id.widget_title, titleColor)
-        views.setTextColor(R.id.widget_main, titleColor)
-        views.setTextColor(R.id.task_one, secondaryColor)
-        views.setTextColor(R.id.task_two, secondaryColor)
-        views.setTextColor(R.id.widget_footer, secondaryColor)
-        views.setInt(R.id.widget_card_root, "setBackgroundResource", R.drawable.widget_tasks_bg)
-
-        val oneIntent = Intent(context, TasksWidgetReceiver::class.java).apply {
-            action = ACTION_TOGGLE_TASK
-            putExtra(EXTRA_TASK_INDEX, 1)
+    val prefs=context.getSharedPreferences(TASK_PREFS,Context.MODE_PRIVATE)
+    var tasks=try{org.json.JSONArray(prefs.getString("tasks_json","[]")?:"[]")}catch(_:Exception){org.json.JSONArray()}
+    if(tasks.length()==0 && !prefs.getBoolean("tasks_migrated",false)){
+        tasks.put(org.json.JSONObject().put("title",prefs.getString("task_one_text","Review priorities")).put("done",prefs.getBoolean(TASK_ONE_DONE,false)).put("priority","High").put("due",0L))
+        tasks.put(org.json.JSONObject().put("title",prefs.getString("task_two_text","Plan the day")).put("done",prefs.getBoolean(TASK_TWO_DONE,false)).put("priority","Medium").put("due",0L))
+        prefs.edit().putString("tasks_json",tasks.toString()).putBoolean("tasks_migrated",true).apply()
+    }
+    val total=tasks.length()
+    var completed=0
+    for(i in 0 until total) if(tasks.optJSONObject(i)?.optBoolean("done",false)==true) completed++
+    val ordered=(0 until total).mapNotNull{i->tasks.optJSONObject(i)?.let{i to it}}.sortedWith(compareBy<Pair<Int,org.json.JSONObject>>{it.second.optBoolean("done",false)}.thenBy{when(it.second.optString("priority")){"High"->0;"Medium"->1;else->2}}.thenBy{it.second.optLong("due",Long.MAX_VALUE)})
+    ids.forEach{id->
+        val views=RemoteViews(context.packageName,R.layout.widget_card)
+        views.setTextViewText(R.id.widget_title,"MY TASKS")
+        views.setTextViewText(R.id.widget_main,if(total==0)"Your tasks" else "$completed of $total completed")
+        views.setTextViewText(R.id.widget_footer,if(total==0)"Tap to add your first task" else "Tap a task to complete · Open to manage")
+        views.setViewVisibility(R.id.widget_detail,android.view.View.GONE)
+        views.setViewVisibility(R.id.task_one,android.view.View.GONE);views.setViewVisibility(R.id.task_two,android.view.View.GONE)
+        views.setTextColor(R.id.widget_title,context.getColor(R.color.widget_tasks_text))
+        views.setTextColor(R.id.widget_main,context.getColor(R.color.widget_tasks_text))
+        views.setTextColor(R.id.widget_footer,context.getColor(R.color.widget_tasks_secondary))
+        views.setInt(R.id.widget_card_root,"setBackgroundResource",R.drawable.widget_tasks_bg)
+        val taskViews=listOf(R.id.task_one,R.id.task_two)
+        ordered.take(2).forEachIndexed{slot,pair->
+            val (index,o)=pair;val viewId=taskViews[slot]
+            val title=o.optString("title","Untitled task")
+            val done=o.optBoolean("done",false)
+            val priority=o.optString("priority","Medium")
+            views.setTextViewText(viewId,(if(done)"✓  " else "○  ")+title+"  ·  "+priority)
+            views.setTextColor(viewId,if(done)context.getColor(R.color.widget_tasks_secondary) else context.getColor(R.color.widget_tasks_text))
+            views.setViewVisibility(viewId,android.view.View.VISIBLE)
+            val toggle=Intent(context,TasksWidgetReceiver::class.java).apply{action=ACTION_TOGGLE_TASK;putExtra(EXTRA_TASK_INDEX,index)}
+            views.setOnClickPendingIntent(viewId,PendingIntent.getBroadcast(context,id*100+index+1,toggle,PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
         }
-        val twoIntent = Intent(context, TasksWidgetReceiver::class.java).apply {
-            action = ACTION_TOGGLE_TASK
-            putExtra(EXTRA_TASK_INDEX, 2)
-        }
-        val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        views.setOnClickPendingIntent(R.id.task_one,
-            PendingIntent.getBroadcast(context, id * 10 + 1, oneIntent, flags))
-        views.setOnClickPendingIntent(R.id.task_two,
-            PendingIntent.getBroadcast(context, id * 10 + 2, twoIntent, flags))
-        manager.updateAppWidget(id, views)
+        val open=PendingIntent.getActivity(context,id+8000,Intent(context,TasksActivity::class.java),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        views.setOnClickPendingIntent(R.id.widget_card_root,open)
+        manager.updateAppWidget(id,views)
     }
 }
 
@@ -137,10 +130,9 @@ class TasksWidgetReceiver : AdaptiveWidgetProvider() {
         if (intent.action == ACTION_TOGGLE_TASK) {
             val index = intent.getIntExtra(EXTRA_TASK_INDEX, 0)
             val prefs = context.getSharedPreferences(TASK_PREFS, Context.MODE_PRIVATE)
-            when (index) {
-                1 -> prefs.edit().putBoolean(TASK_ONE_DONE, !prefs.getBoolean(TASK_ONE_DONE, false)).apply()
-                2 -> prefs.edit().putBoolean(TASK_TWO_DONE, !prefs.getBoolean(TASK_TWO_DONE, false)).apply()
-            }
+            val tasks=try{org.json.JSONArray(prefs.getString("tasks_json","[]")?:"[]")}catch(_:Exception){org.json.JSONArray()}
+            if(index in 0 until tasks.length()) tasks.optJSONObject(index)?.let{it.put("done",!it.optBoolean("done",false))}
+            prefs.edit().putString("tasks_json",tasks.toString()).apply()
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, TasksWidgetReceiver::class.java))
             if (ids.isNotEmpty()) renderTasks(context, manager, ids)
