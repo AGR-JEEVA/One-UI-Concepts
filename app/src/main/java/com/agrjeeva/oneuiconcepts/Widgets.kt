@@ -136,7 +136,7 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
             val due=o.optLong("due",0L)
             val dueLabel=if(due>0L) "  ·  "+java.text.SimpleDateFormat("d MMM",Locale.getDefault()).format(java.util.Date(due)) else ""
             views.setTextViewText(checkId,if(done)"✓" else "")
-            views.setTextViewText(textId,title+"\\n"+priority+" priority"+dueLabel)
+            views.setTextViewText(textId,title+"\n"+priority+" priority"+dueLabel)
             val priorityColor=when(priority) {
                 "High" -> android.graphics.Color.rgb(255,143,132)
                 "Medium" -> android.graphics.Color.rgb(130,180,245)
