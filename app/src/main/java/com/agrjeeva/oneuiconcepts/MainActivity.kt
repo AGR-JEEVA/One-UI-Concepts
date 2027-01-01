@@ -81,7 +81,7 @@ class MainActivity : Activity() {
         }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(22), dp(20), dp(16))
+            setPadding(dp(18), dp(20), dp(18), dp(14))
         }
         scroll.addView(root)
         pageRoot = root
@@ -106,10 +106,10 @@ class MainActivity : Activity() {
             scaleType = ImageView.ScaleType.FIT_CENTER
             contentDescription = "ONE UI CONCEPTS"
         }
-        top.addView(logo, LinearLayout.LayoutParams(dp(54), dp(54)).apply { marginEnd = dp(13) })
+        top.addView(logo, LinearLayout.LayoutParams(dp(52), dp(52)).apply { marginEnd = dp(13) })
         val words = column()
         words.addView(label(eyebrow.uppercase(Locale.getDefault()), 10f, accent, true))
-        words.addView(label(heading, 26f, textColor, true))
+        words.addView(label(heading, 25f, textColor, true))
         words.addView(label(subtitle, 13f, subColor))
         top.addView(words, LinearLayout.LayoutParams(0, -2, 1f))
         top.addView(pill("BETA", if (darkMode) Color.rgb(49, 58, 91) else Color.rgb(228, 234, 255), if (darkMode) Color.rgb(174, 190, 255) else accent))
@@ -124,7 +124,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(14), dp(10), dp(14), dp(10))
-            background = rounded(if (darkMode) Color.rgb(34, 42, 64) else Color.rgb(232, 237, 255), 16)
+            background = rounded(if (darkMode) Color.rgb(35, 43, 63) else Color.rgb(232, 237, 255), 18)
         }
         quickIntro.addView(label("✦", 19f, accent, true))
         quickIntro.addView(label("  $today  ·  2 widgets ready to personalise", 12f, if (darkMode) Color.rgb(205, 214, 255) else accent, true),
@@ -134,8 +134,10 @@ class MainActivity : Activity() {
 
         val hero = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(20), dp(20), dp(20))
-            background = gradient(intArrayOf(Color.rgb(30, 54, 112), Color.rgb(81, 65, 166), Color.rgb(30, 133, 178)), 26)
+            setPadding(dp(22), dp(22), dp(22), dp(22))
+            background = gradient(intArrayOf(Color.rgb(34, 57, 119), Color.rgb(83, 65, 165), Color.rgb(28, 126, 169)), 28)
+            elevation = dp(3).toFloat()
+            clipToOutline = true
         }
         val heroTop = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val heroWords = column()
@@ -152,16 +154,16 @@ class MainActivity : Activity() {
             background = rounded(Color.argb(45, 255, 255, 255), 18)
             setPadding(dp(12), dp(12), dp(12), dp(12))
         }
-        heroTop.addView(clockText, LinearLayout.LayoutParams(dp(112), dp(78)))
+        heroTop.addView(clockText, LinearLayout.LayoutParams(dp(116), dp(82)))
         hero.addView(heroTop)
         hero.addView(space(16))
         val heroActions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val customise = actionButton("Customise clock", Color.WHITE, Color.rgb(49, 65, 135))
         customise.setOnClickListener { activeTab = TAB_THEMES; renderScreen() }
-        heroActions.addView(customise, LinearLayout.LayoutParams(0, dp(46), 1f))
+        heroActions.addView(customise, LinearLayout.LayoutParams(0, dp(50), 1f))
         val preview = actionButton("Preview", Color.argb(42, 255, 255, 255), Color.WHITE)
         preview.setOnClickListener { showClockInfo() }
-        heroActions.addView(preview, LinearLayout.LayoutParams(0, dp(46), 1f).apply { marginStart = dp(8) })
+        heroActions.addView(preview, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(10) })
         hero.addView(heroActions)
         root.addView(hero)
 
@@ -361,7 +363,9 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             setPadding(dp(8), dp(8), dp(8), dp(8))
-            background = rounded(cardColor, 22)
+            background = rounded(cardColor, 24)
+            elevation = dp(2).toFloat()
+            clipToOutline = true
         }
         val entries = listOf(Triple("▦", "Widgets", TAB_WIDGETS), Triple("◉", "Themes", TAB_THEMES), Triple("✎", "Edit", TAB_EDIT), Triple("ⓘ", "About", TAB_ABOUT))
         entries.forEach { entry ->
@@ -370,7 +374,8 @@ class MainActivity : Activity() {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
                 setPadding(dp(8), dp(8), dp(8), dp(8))
-                background = if (chosen) rounded(if (darkMode) Color.rgb(49, 57, 86) else Color.rgb(231, 236, 255), 17) else null
+                background = if (chosen) rounded(if (darkMode) Color.rgb(49, 57, 86) else Color.rgb(231, 236, 255), 19) else null
+                contentDescription = entry.second
                 isClickable = true
                 isFocusable = true
                 setOnClickListener { activeTab = entry.third; renderScreen() }
@@ -386,8 +391,10 @@ class MainActivity : Activity() {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), dp(13), dp(14), dp(13))
-            background = rounded(cardColor, 20)
+            setPadding(dp(16), dp(15), dp(16), dp(15))
+            background = rounded(cardColor, 22)
+            elevation = dp(1).toFloat()
+            clipToOutline = true
             isClickable = true
             isFocusable = true
             setOnClickListener { action() }
@@ -416,8 +423,10 @@ class MainActivity : Activity() {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16), dp(16), dp(16), dp(16))
-            background = rounded(cardColor, 20)
+            setPadding(dp(18), dp(18), dp(18), dp(18))
+            background = rounded(cardColor, 22)
+            elevation = dp(1).toFloat()
+            clipToOutline = true
             if (action != null) {
                 isClickable = true
                 isFocusable = true
@@ -512,8 +521,10 @@ class MainActivity : Activity() {
 
     private fun card(color: Int, radius: Int) = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(18), dp(18), dp(18), dp(18))
+        setPadding(dp(20), dp(20), dp(20), dp(20))
         background = rounded(color, radius)
+        elevation = dp(1).toFloat()
+        clipToOutline = true
     }
 
     private fun column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
