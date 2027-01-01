@@ -309,9 +309,12 @@ class MainActivity : Activity() {
         timeCard.addView(label("Choose how time appears on your widget.", 13f, subColor))
         timeCard.addView(space(14))
         val is24 = prefs.getBoolean("24_hour", false)
+        val now = LocalDateTime.now()
+        val twelveExample = now.format(DateTimeFormatter.ofPattern("hh:mm a", Locale.getDefault()))
+        val twentyFourExample = now.format(DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault()))
         val timeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val twelve = actionButton("12-hour  ·  07:34", if (!is24) accent else softColor, if (!is24) Color.WHITE else textColor)
-        val twentyFour = actionButton("24-hour  ·  19:34", if (is24) accent else softColor, if (is24) Color.WHITE else textColor)
+        val twelve = actionButton("12-hour  ·  $twelveExample", if (!is24) accent else softColor, if (!is24) Color.WHITE else textColor)
+        val twentyFour = actionButton("24-hour  ·  $twentyFourExample", if (is24) accent else softColor, if (is24) Color.WHITE else textColor)
         twelve.setOnClickListener { prefs.edit().putBoolean("24_hour", false).apply(); refreshClockWidget(); renderScreen() }
         twentyFour.setOnClickListener { prefs.edit().putBoolean("24_hour", true).apply(); refreshClockWidget(); renderScreen() }
         timeRow.addView(twelve, LinearLayout.LayoutParams(0, dp(50), 1f))
