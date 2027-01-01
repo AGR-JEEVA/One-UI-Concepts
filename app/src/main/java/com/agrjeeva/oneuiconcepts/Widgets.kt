@@ -84,9 +84,9 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         var dueToday=0;var overdue=0;var upcoming=0
         for(i in 0 until total){val task=tasks.optJSONObject(i)?:continue;val due=task.optLong("due",0L);if(task.optBoolean("done",false)||due==0L)continue;when{due<dayStart->overdue++;due<dayEnd->dueToday++;else->upcoming++}}
         views.setViewVisibility(R.id.task_summary_row,android.view.View.VISIBLE)
-        views.setTextViewText(R.id.task_today,"TODAY\\n$dueToday")
-        views.setTextViewText(R.id.task_upcoming,"UPCOMING\\n$upcoming")
-        views.setTextViewText(R.id.task_overdue,"OVERDUE\\n$overdue")
+        views.setTextViewText(R.id.task_today,"TODAY\n$dueToday")
+        views.setTextViewText(R.id.task_upcoming,"UPCOMING\n$upcoming")
+        views.setTextViewText(R.id.task_overdue,"OVERDUE\n$overdue")
         views.setTextColor(R.id.task_today,context.getColor(R.color.widget_tasks_secondary))
         views.setTextColor(R.id.task_upcoming,context.getColor(R.color.widget_tasks_secondary))
         views.setTextColor(R.id.task_overdue,if(overdue>0)android.graphics.Color.rgb(190,92,72) else context.getColor(R.color.widget_tasks_secondary))
