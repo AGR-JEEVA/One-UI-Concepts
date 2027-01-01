@@ -6,17 +6,20 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.text.SpannableString
-import android.text.style.RelativeSizeSpan
-import android.view.View
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.LinearGradient
+import android.graphics.Shader
+import android.graphics.Typeface
 import android.widget.RemoteViews
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Style 02: Minimal Flip.
- * Kept separate from BubbleClockWidgetReceiver and its preferences/rendering.
+ * Minimal clock with transparent widget surface and liquid-glass numerals.
  */
 class MinimalClockWidgetReceiver : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -26,12 +29,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         val time = now.format(DateTimeFormatter.ofPattern(if (use24Hour) "HH:mm" else "hh:mm", Locale.getDefault()))
         ids.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.widget_minimal_clock)
-            val styledTime = SpannableString(time).apply {
-                val colonIndex = indexOf(':')
-                if (colonIndex >= 0) setSpan(RelativeSizeSpan(1.22f), colonIndex, colonIndex + 1, SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE)
-            }
-            views.setTextViewText(R.id.minimal_clock_time, styledTime)
-            
+            views.setImageViewBitmap(R.id.minimal_clock_time, createLiquidGlassText(time))
             val open = Intent(context, MainActivity::class.java).apply {
                 putExtra(MainActivity.EXTRA_OPEN_CLOCK_STUDIO, true)
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -43,6 +41,53 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.minimal_clock_root, pending)
             manager.updateAppWidget(id, views)
         }
+    }
+
+    private fun createLiquidGlassText(time: String): Bitmap {
+        // A transparent bitmap lets the glass treatment live on the glyphs only.
+        val width = 1200
+        val height = 620
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
+        val textPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
+            this.typeface = typeface
+            textSize = 390f
+            textAlign = Paint.Align.CENTER
+            shader = LinearGradient(
+                0f, 95f, 0f, 525f,
+                intArrayOf(
+                    Color.argb(238, 255, 255, 255),
+                    Color.argb(205, 232, 247, 255),
+                    Color.argb(248, 255, 255, 255),
+                    Color.argb(190, 205, 231, 245)
+                ),
+                floatArrayOf(0f, 0.38f, 0.68f, 1f),
+                Shader.TileMode.CLAMP
+            )
+            setShadowLayer(5f, 0f, 3f, Color.argb(85, 35, 65, 90))
+        }
+        val bounds = android.graphics.Rect()
+        textPaint.getTextBounds(time, 0, time.length, bounds)
+        val availableWidth = 1080f
+        val horizontalScale = (availableWidth / textPaint.measureText(time)).coerceAtMost(1.18f)
+        canvas.save()
+        canvas.scale(horizontalScale, 1f, width / 2f, height / 2f)
+        val baseline = height / 2f - (bounds.top + bounds.bottom) / 2f
+        canvas.drawText(time, width / 2f, baseline, textPaint)
+
+        // Fine specular edge gives the numerals a refractive, glass-like rim.
+        val edgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.typeface = typeface
+            textSize = 390f
+            textAlign = Paint.Align.CENTER
+            style = Paint.Style.STROKE
+            strokeWidth = 1.6f
+            color = Color.argb(105, 255, 255, 255)
+        }
+        canvas.drawText(time, width / 2f, baseline, edgePaint)
+        canvas.restore()
+        return bitmap
     }
 
     override fun onReceive(context: Context, intent: Intent) {
