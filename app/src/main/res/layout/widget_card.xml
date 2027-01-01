@@ -4,6 +4,2647 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:gravity="top"
+    android:padding="18dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_one_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_one_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_two"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_two_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_two_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_one_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_one_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_two"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_three"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_three_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_three_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_one_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_one_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_two"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_two_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_two_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_one_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_one_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_two"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_three"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_four"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_four_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_four_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_one_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_one_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_two"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_two_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_two_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_one_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_one_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_two"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_three"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_three_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_three_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_one_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_one_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_two"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_two_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_two_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:background="@drawable/widget_tasks_bg">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="10sp"
+        android:fontFamily="sans"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/widget_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preview"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:includeFontPadding="false"
+        android:paddingTop="7dp" />
+
+    <ProgressBar
+        android:id="@+id/task_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FF238B78"
+        android:progressBackgroundTint="#FFD9E1E7"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="1dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_progress_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="11sp"
+        android:fontFamily="sans"
+        android:gravity="end"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/task_productivity_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF238B78"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:paddingTop="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_summary_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_upcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+
+        <TextView
+            android:id="@+id/task_overdue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/widget_tasks_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="7dp"
+            android:background="@drawable/widget_task_stat_bg" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="sans"
+        android:paddingTop="7dp" />
+
+    <TextView
+        android:id="@+id/task_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR PRIORITIES"
+        android:textColor="@color/widget_tasks_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:paddingTop="14dp"
+        android:paddingBottom="3dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/task_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_task_row_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/task_one_check"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#FF65D6B5"
+            android:background="@drawable/widget_task_check_bg" />
+
+        <TextView
+            android:id="@+id/task_one_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/widget_tasks_text"
+            android:textSize="15sp"
+            android:fontFamily="sans"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
     android:gravity="center_vertical"
     android:padding="10dp"
     android:background="@drawable/widget_tasks_bg">
