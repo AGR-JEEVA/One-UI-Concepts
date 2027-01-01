@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="widget_weather_bg">#287BC1</color>
-    <color name="widget_tasks_bg">#E8EDF4</color>
+    <color name="widget_tasks_bg">#FF182431</color>
     <color name="widget_spending_bg">#E3E6EB</color>
     <color name="widget_clock_bg">#BFE0FF</color>
     <color name="widget_text_primary">#FFFFFFFF</color>
     <color name="widget_text_secondary">#E6FFFFFF</color>
-    <color name="widget_tasks_text">#17212B</color>
-    <color name="widget_tasks_secondary">#536170</color>
+    <color name="widget_tasks_text">#FFF1F5F9</color>
+    <color name="widget_tasks_secondary">#FFB6C4D2</color>
     <color name="widget_clock_text">#17324D</color>
     <color name="widget_clock_secondary">#36536D</color>
     <color name="spending_text_primary">#171A20</color>
