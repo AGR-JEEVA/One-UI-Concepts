@@ -27,6 +27,8 @@ class TasksActivity : Activity() {
   val summary=panel();summary.addView(label("COMPLETION",11f,muted,true));summary.addView(label(done.toString()+" of "+a.length()+" tasks completed",20f,fg,true))
   val bar=ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply{max=100;progress=if(a.length()==0)0 else done*100/a.length();progressTintList=android.content.res.ColorStateList.valueOf(accent)}
   summary.addView(bar,LinearLayout.LayoutParams(-1,8));root.addView(summary);root.addView(space(14))
+  root.addView(Button(this).apply{text="✦  Customise widget";setOnClickListener{showWidgetSettings()}})
+  root.addView(space(8))
   root.addView(Button(this).apply{text="+  Add task";setOnClickListener{editTask(-1)}});root.addView(space(10))
   val ordered=(0 until a.length()).mapNotNull{i->a.optJSONObject(i)?.let{i to it}}.sortedWith(compareBy<Pair<Int,JSONObject>>{it.second.optBoolean("done",false)}.thenBy{when(it.second.optString("priority")){"High"->0;"Medium"->1;else->2}}.thenBy{it.second.optLong("due",Long.MAX_VALUE)})
   val filter=intent.getStringExtra("task_filter")
@@ -42,6 +44,34 @@ class TasksActivity : Activity() {
    row.addView(TextView(this).apply{text="Edit";setTextColor(accent);setPadding(12,12,4,12);setOnClickListener{editTask(index)}});p.addView(row);p.setOnLongClickListener{confirmDelete(index);true};root.addView(p);root.addView(space(8))
   }
   root.addView(label("Tap Edit to change a task. Long-press a task card to delete it.",12f,muted));setContentView(scroll)
+ }
+ private fun showWidgetSettings(){
+  val currentTheme=prefs.getString("widget_theme","midnight")?:"midnight"
+  val currentRows=prefs.getInt("widget_rows",4)
+  val box=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(22,8,22,0)}
+  box.addView(label("BACKGROUND STYLE",11f,muted,true))
+  val themes=RadioGroup(this).apply{orientation=RadioGroup.VERTICAL}
+  val themeOptions=listOf("midnight" to "Midnight · deep blue","graphite" to "Graphite · soft charcoal","amoled" to "AMOLED · true black")
+  themeOptions.forEach{(value,title)->themes.addView(RadioButton(this).apply{text=title;tag=value;setTextColor(fg);id=View.generateViewId();isChecked=value==currentTheme})}
+  box.addView(themes)
+  box.addView(space(10))
+  box.addView(label("TASKS SHOWN",11f,muted,true))
+  val rowGroup=RadioGroup(this).apply{orientation=RadioGroup.HORIZONTAL}
+  listOf(2,3,4).forEach{n->rowGroup.addView(RadioButton(this).apply{text="$n";tag=n;id=View.generateViewId();setTextColor(fg);isChecked=n==currentRows})}
+  box.addView(rowGroup)
+  box.addView(space(8))
+  val progress=Switch(this).apply{text="Show completion progress";setTextColor(fg);isChecked=prefs.getBoolean("show_progress",true)}
+  val counters=Switch(this).apply{text="Show Today / Upcoming / Overdue";setTextColor(fg);isChecked=prefs.getBoolean("show_counters",true)}
+  val message=Switch(this).apply{text="Show daily encouragement";setTextColor(fg);isChecked=prefs.getBoolean("show_message",true)}
+  box.addView(progress);box.addView(counters);box.addView(message)
+  AlertDialog.Builder(this).setTitle("Widget customisation").setView(box).setNegativeButton("Cancel",null).setPositiveButton("Save"){_,_->
+   val theme=themes.findViewById<RadioButton>(themes.checkedRadioButtonId)?.tag?.toString()?:currentTheme
+   val rows=rowGroup.findViewById<RadioButton>(rowGroup.checkedRadioButtonId)?.tag as? Int ?:currentRows
+   prefs.edit().putString("widget_theme",theme).putInt("widget_rows",rows).putBoolean("show_progress",progress.isChecked).putBoolean("show_counters",counters.isChecked).putBoolean("show_message",message.isChecked).apply()
+   val manager=AppWidgetManager.getInstance(this);val ids=manager.getAppWidgetIds(ComponentName(this,TasksWidgetReceiver::class.java))
+   if(ids.isNotEmpty())sendBroadcast(Intent(this,TasksWidgetReceiver::class.java).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE).putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS,ids))
+   Toast.makeText(this,"Widget appearance updated",Toast.LENGTH_SHORT).show()
+  }.show()
  }
  private fun editTask(index:Int){
   val a=tasks;val old=if(index>=0)a.optJSONObject(index)else null;val box=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(20,8,20,0)}
