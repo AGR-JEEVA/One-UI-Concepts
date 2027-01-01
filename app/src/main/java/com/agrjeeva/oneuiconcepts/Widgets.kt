@@ -130,6 +130,10 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         val widgetTheme=prefs.getString("widget_theme","midnight")?:"midnight"
         val backgroundRes=when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_bg;"amoled"->R.drawable.widget_tasks_amoled_bg;else->R.drawable.widget_tasks_bg}
         views.setInt(R.id.widget_card_root,"setBackgroundResource",backgroundRes)
+        val accentColor=when(prefs.getString("widget_accent","teal")){"blue"->android.graphics.Color.rgb(104,170,255);"violet"->android.graphics.Color.rgb(190,145,255);"amber"->android.graphics.Color.rgb(255,190,100);else->android.graphics.Color.rgb(101,214,181)}
+        val checkStyle=prefs.getString("widget_check_style","rounded")?:"rounded"
+        val checkBackground=when(checkStyle){"circle"->R.drawable.widget_task_check_circle;"filled"->R.drawable.widget_task_check_filled;else->R.drawable.widget_task_check_bg}
+        val radiusBackground=when(prefs.getInt("widget_radius",20)){12->R.drawable.widget_task_row_round12;28->R.drawable.widget_task_row_round28;else->R.drawable.widget_task_row_round20}
         val taskViews=listOf(R.id.task_one,R.id.task_two,R.id.task_three,R.id.task_four)
         val checkViews=listOf(R.id.task_one_check,R.id.task_two_check,R.id.task_three_check,R.id.task_four_check)
         val priorityViews=listOf(R.id.task_one_priority,R.id.task_two_priority,R.id.task_three_priority,R.id.task_four_priority)
@@ -173,8 +177,10 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
                 else -> android.graphics.Color.rgb(101,214,181)
             }
             views.setTextColor(textId,if(done)android.graphics.Color.rgb(182,199,210) else android.graphics.Color.WHITE)
-            views.setTextColor(checkId,if(done)android.graphics.Color.rgb(101,214,181) else priorityColor)
-            views.setInt(priorityId,"setBackgroundColor",if(done)android.graphics.Color.rgb(101,214,181) else priorityColor)
+            views.setTextColor(checkId,if(done)accentColor else priorityColor)
+            views.setInt(checkId,"setBackgroundResource",checkBackground)
+            views.setInt(priorityId,"setBackgroundColor",if(done)accentColor else priorityColor)
+            views.setInt(viewId,"setBackgroundResource",radiusBackground)
             views.setViewVisibility(viewId,android.view.View.VISIBLE)
             val toggle=Intent(context,TasksWidgetReceiver::class.java).apply{action=ACTION_TOGGLE_TASK;putExtra(EXTRA_TASK_INDEX,index)}
             views.setOnClickPendingIntent(viewId,PendingIntent.getBroadcast(context,id*100+index+1,toggle,PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
