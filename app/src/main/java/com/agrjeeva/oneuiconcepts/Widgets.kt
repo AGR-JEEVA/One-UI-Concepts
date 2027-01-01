@@ -128,7 +128,11 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setInt(R.id.widget_card_root,"setGravity",android.view.Gravity.TOP or android.view.Gravity.START)
         views.setViewPadding(R.id.widget_card_root,(16*density).toInt(),(16*density).toInt(),(16*density).toInt(),(12*density).toInt())
         val widgetTheme=prefs.getString("widget_theme","midnight")?:"midnight"
-        val backgroundRes=if(allDone) when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_success_bg;"amoled"->R.drawable.widget_tasks_amoled_success_bg;else->R.drawable.widget_tasks_success_bg} else when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_bg;"amoled"->R.drawable.widget_tasks_amoled_bg;else->R.drawable.widget_tasks_bg}
+        val completionStyle=prefs.getString("completion_style","subtle")?:"subtle"
+        val backgroundRes=if(allDone && completionStyle!="minimal") when(completionStyle) {
+            "aurora" -> when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_aurora_bg;"amoled"->R.drawable.widget_tasks_amoled_aurora_bg;else->R.drawable.widget_tasks_aurora_bg}
+            else -> when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_success_bg;"amoled"->R.drawable.widget_tasks_amoled_success_bg;else->R.drawable.widget_tasks_success_bg}
+        } else when(widgetTheme){"graphite"->R.drawable.widget_tasks_graphite_bg;"amoled"->R.drawable.widget_tasks_amoled_bg;else->R.drawable.widget_tasks_bg}
         views.setInt(R.id.widget_card_root,"setBackgroundResource",backgroundRes)
         val accentColor=when(prefs.getString("widget_accent","teal")){"blue"->android.graphics.Color.rgb(104,170,255);"violet"->android.graphics.Color.rgb(190,145,255);"amber"->android.graphics.Color.rgb(255,190,100);else->android.graphics.Color.rgb(101,214,181)}
         val checkStyle=prefs.getString("widget_check_style","rounded")?:"rounded"
