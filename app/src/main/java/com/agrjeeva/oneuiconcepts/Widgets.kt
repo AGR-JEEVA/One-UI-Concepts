@@ -125,20 +125,25 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setViewPadding(R.id.widget_card_root,(16*density).toInt(),(16*density).toInt(),(16*density).toInt(),(12*density).toInt())
         views.setInt(R.id.widget_card_root,"setBackgroundResource",R.drawable.widget_tasks_bg)
         val taskViews=listOf(R.id.task_one,R.id.task_two,R.id.task_three,R.id.task_four)
+        val checkViews=listOf(R.id.task_one_check,R.id.task_two_check,R.id.task_three_check,R.id.task_four_check)
+        val textViews=listOf(R.id.task_one_text,R.id.task_two_text,R.id.task_three_text,R.id.task_four_text)
         ordered.take(4).forEachIndexed{slot,pair->
             val (index,o)=pair;val viewId=taskViews[slot]
+            val checkId=checkViews[slot];val textId=textViews[slot]
             val title=o.optString("title","Untitled task")
             val done=o.optBoolean("done",false)
             val priority=o.optString("priority","Medium")
             val due=o.optLong("due",0L)
             val dueLabel=if(due>0L) "  ·  "+java.text.SimpleDateFormat("d MMM",Locale.getDefault()).format(java.util.Date(due)) else ""
-            views.setTextViewText(viewId,(if(done)"✓  " else "○  ")+title+"  ·  "+priority+dueLabel)
+            views.setTextViewText(checkId,if(done)"✓" else "")
+            views.setTextViewText(textId,title+"\\n"+priority+" priority"+dueLabel)
             val priorityColor=when(priority) {
-                "High" -> android.graphics.Color.rgb(190,92,72)
-                "Medium" -> android.graphics.Color.rgb(72,126,190)
-                else -> android.graphics.Color.rgb(66,142,112)
+                "High" -> android.graphics.Color.rgb(255,143,132)
+                "Medium" -> android.graphics.Color.rgb(130,180,245)
+                else -> android.graphics.Color.rgb(101,214,181)
             }
-            views.setTextColor(viewId,if(done)context.getColor(R.color.widget_tasks_secondary) else priorityColor)
+            views.setTextColor(textId,if(done)android.graphics.Color.rgb(182,199,210) else android.graphics.Color.WHITE)
+            views.setTextColor(checkId,if(done)android.graphics.Color.rgb(101,214,181) else priorityColor)
             views.setViewVisibility(viewId,android.view.View.VISIBLE)
             val toggle=Intent(context,TasksWidgetReceiver::class.java).apply{action=ACTION_TOGGLE_TASK;putExtra(EXTRA_TASK_INDEX,index)}
             views.setOnClickPendingIntent(viewId,PendingIntent.getBroadcast(context,id*100+index+1,toggle,PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
