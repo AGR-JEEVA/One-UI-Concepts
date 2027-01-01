@@ -50,7 +50,7 @@ class MinimalClockWidgetReceiver : AppWidgetProvider() {
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         // Use Android's condensed light system face for the tall, narrow SF-style clock proportions.
-        val typeface = if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create("sans-serif", 100, false) else Typeface.create("sans-serif-thin", Typeface.NORMAL)
+        val typeface = if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(Typeface.create("sans-serif", Typeface.NORMAL), 100, false) else Typeface.create("sans-serif-thin", Typeface.NORMAL)
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             this.typeface = typeface
             textSize = 390f
