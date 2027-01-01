@@ -87,6 +87,9 @@ private fun renderTasks(context: Context, manager: AppWidgetManager, ids: IntArr
         views.setTextColor(R.id.widget_title,context.getColor(R.color.widget_tasks_text))
         views.setTextColor(R.id.widget_main,context.getColor(R.color.widget_tasks_text))
         views.setTextColor(R.id.widget_footer,context.getColor(R.color.widget_tasks_secondary))
+        val density=context.resources.displayMetrics.density
+        views.setInt(R.id.widget_card_root,"setGravity",android.view.Gravity.TOP or android.view.Gravity.START)
+        views.setViewPadding(R.id.widget_card_root,(16*density).toInt(),(16*density).toInt(),(16*density).toInt(),(12*density).toInt())
         views.setInt(R.id.widget_card_root,"setBackgroundResource",R.drawable.widget_tasks_bg)
         val taskViews=listOf(R.id.task_one,R.id.task_two,R.id.task_three,R.id.task_four)
         ordered.take(4).forEachIndexed{slot,pair->
