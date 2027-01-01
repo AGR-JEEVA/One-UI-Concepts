@@ -8,7 +8,7 @@
     <!-- Clear seven-segment 09:41 -->
     <path android:strokeColor="#29275F" android:strokeWidth="2.5" android:strokeLineCap="round"
         android:pathData="M31,35h7 M30,36v7 M39,36v7 M31,45h7 M30,36v7 M39,36v7 M31,35h7 M31,45h7 M43,35h7 M42,36v7 M51,36v7 M43,45h7 M43,35h7 M43,45h7 M59,35h7 M58,36v7 M67,36v7 M59,45h7 M59,35h7 M59,45h7 M72,35h7 M79,36v7 M72,45h7"/>
-    <circle android:fillColor="#29275F" android:centerX="55" android:centerY="37" android:radius="1.4"/>
+    <circle android:fillColor="#29275F" android:centerX="55" android:centerY="37" android:radius="1.4dp"/>
     <circle android:fillColor="#29275F" android:centerX="55" android:centerY="44" android:radius="1.4"/>
     <!-- Lower task card -->
     <path android:fillColor="#F7F9FF" android:pathData="M29,64 Q29,59 35,59 H78 Q84,59 84,65 V82 Q84,89 77,89 H36 Q29,89 29,82 Z"/>
